@@ -228,3 +228,12 @@ export const acceptedContract = object({
 });
 export type AcceptedInvitation = ReturnType<typeof acceptedContract>;
 export const completedContract = object({ completed: bool });
+
+export const providerStatusContract = object({
+  provider: choice("gemini"),
+  model: choice("gemini-3.1-flash-lite"),
+  configured: bool,
+  storageAvailable: bool,
+  updatedAt: nullable(date),
+});
+export type ProviderStatus = ReturnType<typeof providerStatusContract>;

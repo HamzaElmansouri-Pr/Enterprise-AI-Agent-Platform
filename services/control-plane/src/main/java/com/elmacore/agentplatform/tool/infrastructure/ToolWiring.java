@@ -16,6 +16,6 @@ import org.springframework.core.env.Environment;
 public class ToolWiring {
     @Bean JdbcProposalStore proposalStore(DataSource source,ObjectMapper mapper){return new JdbcProposalStore(source,mapper);}
     @Bean ToolRegistry toolRegistry(JdbcProposalStore store){return new ToolRegistry(store::createFollowup);}
-    @Bean ProposalRuntime proposalRuntime(Environment env,ObjectMapper mapper){return new HttpProposalRuntime(env.getProperty("EXECUTION_RUNTIME_URL","http://agent-runtime:8000"),env.getProperty("EXECUTION_INTERNAL_SECRET",""),mapper);}
-    @Bean ToolGateway toolGateway(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ProposalStore store,ToolRegistry registry,ProposalRuntime runtime,RunStore quota,ExecutionAdmission admission){return new ToolGateway(auth,tx,agents,store,registry,runtime,quota,admission);}
+    @Bean ProposalRuntime proposalRuntime(Environment env,ObjectMapper mapper){return new HttpProposalRuntime(env.getProperty("EXECUTION_RUNTIME_URL","http://agent-runtime:8000"),env.getProperty("EXECUTION_INTERNAL_SECRET",""),mapper,ExecutionModels.configured(env.getProperty("EXECUTION_PROVIDER","openai"),env.getProperty("OLLAMA_MODEL","")));}
+    @Bean ToolGateway toolGateway(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ProposalStore store,ToolRegistry registry,ProposalRuntime runtime,RunStore quota,ExecutionAdmission admission,ExecutionCredentials credentials){return new ToolGateway(auth,tx,agents,store,registry,runtime,quota,admission,credentials);}
 }

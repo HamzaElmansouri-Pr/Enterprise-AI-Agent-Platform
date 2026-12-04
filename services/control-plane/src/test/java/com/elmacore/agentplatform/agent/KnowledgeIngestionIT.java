@@ -50,7 +50,7 @@ class KnowledgeIngestionIT {
     @BeforeEach void seed()throws Exception {
         embeddings.fail.set(false);embeddings.interrupt.set(false);
         try(var c=admin(DB);var s=c.createStatement()) {
-            s.execute("TRUNCATE platform.conversation_turns,platform.conversations,platform.tenant_access_audit,platform.tenant_invitations,platform.admissions_followup_tasks,platform.tool_approval_decisions,platform.tool_proposals,platform.agent_runs,platform.agent_run_daily_quota,platform.knowledge_chunks,platform.agent_documents,platform.knowledge_content,platform.knowledge_documents,platform.agent_configurations,platform.tenant_memberships,platform.users,platform.tenants");
+            s.execute("TRUNCATE platform.provider_credentials,platform.conversation_turns,platform.conversations,platform.tenant_access_audit,platform.tenant_invitations,platform.admissions_followup_tasks,platform.tool_approval_decisions,platform.tool_proposals,platform.agent_runs,platform.agent_run_daily_quota,platform.knowledge_chunks,platform.agent_documents,platform.knowledge_content,platform.knowledge_documents,platform.agent_configurations,platform.tenant_memberships,platform.users,platform.tenants");
             try(var p=c.prepareStatement("INSERT INTO platform.tenants(id,name) VALUES(?,'A'),(?,'B')")){p.setObject(1,A);p.setObject(2,B);p.executeUpdate();}
             for(UUID u:List.of(OWNER,ADMIN,MEMBER,B_OWNER,OUTSIDER)) {
                 try(var p=c.prepareStatement("INSERT INTO platform.users(id,email,password_hash) VALUES(?,?,'$argon2id$test-only-unused')")){p.setObject(1,u);p.setString(2,"u"+u+"@example.test");p.executeUpdate();}
@@ -166,7 +166,7 @@ class KnowledgeIngestionIT {
         denied("UPDATE platform.knowledge_documents SET tenant_id='"+B+"' WHERE id='"+a.id()+"'","42501");
         denied("INSERT INTO platform.agent_documents(tenant_id,document_id,agent_id) VALUES('"+A+"','"+b.id()+"','"+AGENT_A+"')","23503");
         denied("INSERT INTO platform.knowledge_content(tenant_id,document_id,source) VALUES('"+B+"','"+b.id()+"',decode('00','hex'))","42501");
-        for(String sql:List.of("DELETE FROM platform.knowledge_documents","DELETE FROM platform.knowledge_content","DELETE FROM platform.knowledge_chunks","TRUNCATE platform.knowledge_documents","ALTER TABLE platform.knowledge_content DISABLE ROW LEVEL SECURITY","SET ROLE eaap_migration","CREATE EXTENSION hstore"))denied(sql,"42501");
+        for(String sql:List.of("DELETE FROM platform.knowledge_documents","DELETE FROM platform.knowledge_content","DELETE FROM platform.knowledge_chunks","TRUNCATE platform.provider_credentials,platform.knowledge_documents","ALTER TABLE platform.knowledge_content DISABLE ROW LEVEL SECURITY","SET ROLE eaap_migration","CREATE EXTENSION hstore"))denied(sql,"42501");
         try(var c=source.getConnection();var s=c.createStatement()) {
             assertThat(number(s,"SELECT count(*) FROM pg_roles WHERE rolname=current_user AND (rolsuper OR rolbypassrls OR rolcreaterole)")).isZero();
             assertThat(number(s,"SELECT count(*) FROM pg_class WHERE oid IN ('platform.knowledge_documents'::regclass,'platform.knowledge_content'::regclass,'platform.agent_documents'::regclass,'platform.knowledge_chunks'::regclass) AND relrowsecurity AND relforcerowsecurity")).isEqualTo(4);

@@ -68,7 +68,7 @@ def latency(values):
 
 def summarize(rows, reviews=None):
     reviews = reviews or []
-    hosted = [r for r in rows if r.get("evidence") == "hosted"]
+    hosted = [r for r in rows if r.get("evidence") in {"hosted", "local"}]
     succeeded = [r for r in hosted if r.get("run", {}).get("status") == "SUCCEEDED"]
     citations = [c for r in succeeded for c in r.get("citationChecks", [])]
     reviewed = [r for r in reviews if r["correctness"] is not None]

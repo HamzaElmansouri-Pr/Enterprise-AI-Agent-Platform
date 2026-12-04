@@ -23,8 +23,15 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class Lab:
-    def __init__(self, model_dir, hosted=False):
+    def __init__(self, model_dir, hosted=False, local_relay=None):
         self.hosted = hosted
+        self.local_relay = (
+            Path(local_relay).resolve(strict=True) if local_relay else None
+        )
+        if self.local_relay and (hosted or self.local_relay.is_relative_to(ROOT)):
+            raise ValueError(
+                "Local relay must be external and separate from hosted mode"
+            )
         self.model_dir = Path(model_dir).resolve(strict=True)
         if self.model_dir.is_relative_to(ROOT):
             raise ValueError("Model must be prepared outside the repository")
@@ -176,6 +183,18 @@ class Lab:
                 "api-access": {},
             },
         }
+        if self.local_relay:
+            selected = {"EXECUTION_PROVIDER": "ollama", "OLLAMA_MODEL": "qwen3:8b"}
+            isolation["services"]["control-plane"]["environment"] = selected
+            isolation["services"]["agent-runtime"].update(
+                environment={
+                    **selected,
+                    "OPENAI_API_KEY": "",
+                    "EXECUTION_MODEL": "",
+                    "EXECUTION_PROVIDER_TIMEOUT_SECONDS": "40",
+                },
+                volumes=[str(self.local_relay) + ":/run/eaap-ollama:ro"],
+            )
         # Compose YAML tags reset inherited ports; everything else is JSON (valid YAML).
         text = json.dumps(isolation, indent=2).replace(
             '"ports": [', '"ports": !override ['
@@ -350,8 +369,8 @@ class Lab:
         raise TimeoutError("Fixture processing deadline")
 
     def mock(self):
-        if self.hosted:
-            raise ValueError("Cannot replace hosted provider")
+        if self.hosted or self.local_relay:
+            raise ValueError("Cannot replace a real provider")
         fixture = ROOT / "evaluation" / "mock_runtime.py"
         overlay = self.directory / "mock.yaml"
         overlay.write_text(

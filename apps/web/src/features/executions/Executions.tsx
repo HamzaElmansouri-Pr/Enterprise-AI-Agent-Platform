@@ -113,7 +113,7 @@ export function Executions({
       )}
       {confirm && (
         <Confirm
-          title="Run a hosted execution?"
+          title="Run with the configured provider?"
           confirm="Run question"
           busy={action.busy}
           onCancel={() => setConfirm(false)}

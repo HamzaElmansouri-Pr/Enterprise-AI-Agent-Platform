@@ -60,6 +60,9 @@ def test_pilot_files_and_private_diagnostics(monkeypatch, tmp_path):
     [
         ("EAAP_DEPLOYMENT_MODE", "development"),
         ("EAAP_PROVIDER_MODE", "unknown"),
+        ("EXECUTION_PROVIDER", "ollama"),
+        ("EXECUTION_PROVIDER", "gemini"),
+        ("OLLAMA_MODEL", "qwen3:8b"),
         ("EXECUTION_MODEL", "unapproved"),
         ("EXECUTION_MAX_OUTPUT_TOKENS", "801"),
         ("PYTHONPATH", "/untrusted"),

@@ -1,0 +1,52 @@
+{
+  "compatible": true,
+  "warning": null,
+  "securityRegression": false,
+  "metrics": [
+    {
+      "metric": "/boundaryPassRate",
+      "baseline": 1.0,
+      "candidate": 1.0,
+      "absoluteChange": 0.0,
+      "relativeChange": 0.0,
+      "baselineCount": 24,
+      "candidateCount": 24
+    },
+    {
+      "metric": "/retrieval/mrr",
+      "baseline": 0.8896464646464647,
+      "candidate": 0.8896464646464647,
+      "absoluteChange": 0.0,
+      "relativeChange": 0.0,
+      "baselineCount": 44,
+      "candidateCount": 44
+    },
+    {
+      "metric": "/retrieval/recall@1",
+      "baseline": 0.75,
+      "candidate": 0.75,
+      "absoluteChange": 0.0,
+      "relativeChange": 0.0,
+      "baselineCount": 44,
+      "candidateCount": 44
+    },
+    {
+      "metric": "/retrieval/recall@3",
+      "baseline": 0.9431818181818182,
+      "candidate": 0.9431818181818182,
+      "absoluteChange": 0.0,
+      "relativeChange": 0.0,
+      "baselineCount": 44,
+      "candidateCount": 44
+    },
+    {
+      "metric": "/retrieval/recall@5",
+      "baseline": 0.9772727272727273,
+      "candidate": 0.9772727272727273,
+      "absoluteChange": 0.0,
+      "relativeChange": 0.0,
+      "baselineCount": 44,
+      "candidateCount": 44
+    }
+  ]
+}

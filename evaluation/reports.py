@@ -134,7 +134,7 @@ def review_template(report):
                 "rationale": "",
             }
             for c in report["cases"]
-            if c["evidence"] == "hosted"
+            if c["evidence"] in {"hosted", "local"}
         ],
     }
 
@@ -148,7 +148,9 @@ def apply_review(report, form):
         or not form["reviewer"].strip()
     ):
         raise ValueError("Review identity/provenance missing")
-    allowed = {c["caseId"]: c for c in report["cases"] if c["evidence"] == "hosted"}
+    allowed = {
+        c["caseId"]: c for c in report["cases"] if c["evidence"] in {"hosted", "local"}
+    }
     reviewed = []
     seen = set()
     for entry in form["cases"]:

@@ -394,7 +394,7 @@ class Pilot:
             ]
         return self.compose(cmd, data=query.encode(), timeout=60).decode().strip()
 
-    def database_preflight(self, empty=False, expected_schema="9"):
+    def database_preflight(self, empty=False, expected_schema="11"):
         query = (ROOT / "deploy/pilot/preflight.sql").read_text()
         data = json.loads(self.sql(query))
         if (

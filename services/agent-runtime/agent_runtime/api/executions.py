@@ -59,7 +59,10 @@ async def run_execution(request, x_execution_secret, contract):
         raise HTTPException(400, "invalid_execution") from None
     start = time.monotonic()
     try:
-        result = await service.execute(payload)
+        provider_key = request.headers.get("x-gemini-api-key", "")
+        if len(provider_key) > 256:
+            raise ExecutionFailure("MODEL_UNAVAILABLE", 503)
+        result = await service.execute(payload, provider_key)
         log.info(
             "execution_completed run_id=%s correlation_id=%s status=SUCCEEDED "
             "model=%s duration_ms=%d input_tokens=%s output_tokens=%s",
@@ -128,7 +131,10 @@ async def propose(request: Request, x_execution_secret: str = Header(default="")
         raise HTTPException(400, "invalid_proposal_request") from None
     start = time.monotonic()
     try:
-        result = await service.propose(payload)
+        provider_key = request.headers.get("x-gemini-api-key", "")
+        if len(provider_key) > 256:
+            raise ExecutionFailure("MODEL_UNAVAILABLE", 503)
+        result = await service.propose(payload, provider_key)
         log.info(
             "proposal_generated request_id=%s correlation_id=%s model=%s "
             "duration_ms=%d input_tokens=%s output_tokens=%s",

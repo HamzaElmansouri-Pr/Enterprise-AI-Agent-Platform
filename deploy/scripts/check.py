@@ -29,6 +29,8 @@ def main():
                 raise ValueError("Private signing material in source: " + name)
             if re.search(rb"\bsk-(?:proj-)?[A-Za-z0-9_-]{40,}", raw):
                 raise ValueError("Possible provider credential in source: " + name)
+            if re.search(rb"\bAIza[A-Za-z0-9_-]{35}\b", raw):
+                raise ValueError("Possible Gemini credential in source: " + name)
     config = (ROOT / "deploy/pilot/nginx.conf").read_text()
     assert "listen 8443 ssl" in config
     assert "proxy_pass http://control-plane:8080" in config

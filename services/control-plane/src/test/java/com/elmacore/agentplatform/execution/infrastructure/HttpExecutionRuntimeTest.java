@@ -39,6 +39,27 @@ class HttpExecutionRuntimeTest {
         var json=mapper.readTree(body.get());assertThat(json.size()).isEqualTo(5);assertThat(json.has("tenantId")).isFalse();assertThat(json.has("userId")).isFalse();
         assertThat(json.path("passages").get(0).size()).isEqualTo(2);
     }
+    @Test void configuredLocalIdentityIsAcceptedAndOtherProviderIsRejected() {
+        reply("{\"answer\":\"passport\",\"sourceIds\":[\"S1\"],\"modelId\":\"ollama:qwen3:8b\",\"usage\":{\"inputTokens\":42,\"outputTokens\":9}}",200);
+        assertThat(new HttpExecutionRuntime(address,"x".repeat(40),mapper,"ollama:qwen3:8b").execute(input()).modelId()).isEqualTo("ollama:qwen3:8b");
+        assertThatThrownBy(()->client().execute(input())).isInstanceOf(RunFailure.class);
+    }
+    @Test void geminiCredentialTravelsOnlyInPrivateHeaderAndMissingKeysFailClosed() {
+        String key="synthetic-tenant-credential-123456789";
+        var header=new AtomicReference<String>();var calls=new java.util.concurrent.atomic.AtomicInteger();
+        server.createContext("/internal/executions",exchange->{
+            calls.incrementAndGet();header.set(exchange.getRequestHeaders().getFirst("X-Gemini-API-Key"));
+            body.set(new String(exchange.getRequestBody().readAllBytes(),StandardCharsets.UTF_8));
+            byte[] bytes="{\"answer\":\"passport\",\"sourceIds\":[\"S1\"],\"modelId\":\"gemini-3.1-flash-lite\",\"usage\":{\"inputTokens\":42,\"outputTokens\":9}}".getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200,bytes.length);try(var out=exchange.getResponseBody()){out.write(bytes);}
+        });server.start();
+        var gemini=new HttpExecutionRuntime(address,"x".repeat(40),mapper,"gemini-3.1-flash-lite");
+        assertThat(gemini.execute(input(),key).modelId()).isEqualTo("gemini-3.1-flash-lite");
+        assertThat(header.get()).isEqualTo(key);assertThat(body.get()).doesNotContain(key,"apiKey");
+        assertThatThrownBy(()->gemini.execute(input())).hasMessage("MODEL_UNAVAILABLE");
+        assertThatThrownBy(()->client().execute(input(),key)).hasMessage("MODEL_UNAVAILABLE");
+        assertThat(calls.get()).isEqualTo(1);
+    }
     @Test void multiTurnUsesDedicatedRouteAndBoundedHistoryWithoutCustomerIdentity()throws Exception {
         var path=new AtomicReference<String>();
         server.createContext("/internal/executions/conversation",exchange->{

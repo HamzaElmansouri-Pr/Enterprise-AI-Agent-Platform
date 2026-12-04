@@ -30,6 +30,21 @@ class Provider(Protocol):
     async def complete(self, messages: list[dict[str, str]]) -> Completion: ...
 
 
+def configured_provider():
+    selection = os.environ.get("EXECUTION_PROVIDER", "openai")
+    if selection == "openai":
+        return OpenAIProvider()
+    if selection == "gemini":
+        from agent_runtime.execution.gemini import GeminiProvider
+
+        return GeminiProvider()
+    if selection == "ollama":
+        from agent_runtime.execution.ollama import OllamaProvider
+
+        return OllamaProvider()
+    raise ValueError("Unsupported execution provider")
+
+
 class OpenAIProvider:
     def __init__(self):
         self.key = secret("OPENAI_API_KEY")

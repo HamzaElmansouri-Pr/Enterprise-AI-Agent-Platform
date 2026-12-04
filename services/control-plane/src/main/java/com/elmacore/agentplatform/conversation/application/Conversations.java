@@ -13,7 +13,9 @@ import java.util.*;
 import java.util.function.Supplier;
 public final class Conversations {
  private final MembershipAuthorization auth;private final TenantTransactions tx;private final AgentStore agents;private final ConversationStore store;private final RunStore runs;private final Knowledge knowledge;private final ConversationRuntime runtime;private final ExecutionAdmission admission;
- public Conversations(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ConversationStore store,RunStore runs,Knowledge knowledge,ConversationRuntime runtime,ExecutionAdmission admission){this.auth=auth;this.tx=tx;this.agents=agents;this.store=store;this.runs=runs;this.knowledge=knowledge;this.runtime=runtime;this.admission=admission;}
+ private final ExecutionCredentials credentials;
+    public Conversations(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ConversationStore store,RunStore runs,Knowledge knowledge,ConversationRuntime runtime,ExecutionAdmission admission) {this(auth,tx,agents,store,runs,knowledge,runtime,admission,ExecutionCredentials.NONE);}
+    public Conversations(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ConversationStore store,RunStore runs,Knowledge knowledge,ConversationRuntime runtime,ExecutionAdmission admission,ExecutionCredentials credentials){this.auth=auth;this.tx=tx;this.agents=agents;this.store=store;this.runs=runs;this.knowledge=knowledge;this.runtime=runtime;this.admission=admission;this.credentials=credentials;}
  private AgentConfiguration agent(UUID tenant,UUID agent,boolean draft){var a=agents.find(tenant,agent).orElseThrow(AgentNotFound::new);if(draft&&a.status()!=AgentStatus.DRAFT)throw new AgentArchived();return a;}
  private <T>T in(UUID user,UUID tenant,UUID agent,Supplier<T> work){var scope=auth.authorize(user,tenant);return tx.execute(scope,()->{store.context(user);agent(tenant,agent,false);return work.get();});}
  private static long offset(int page,int size){if(page<0||size<1||size>100||(long)page*size>10000)throw new IllegalArgumentException("Invalid pagination");return (long)page*size;}
@@ -42,7 +44,7 @@ public final class Conversations {
     var config=in(u,t,a,()->agent(t,a,true));
     var history=in(u,t,a,()->{store.get(t,a,u,c,false);return store.history(t,c);});
     var evidence=GroundedAnswer.prepare(matches);
-    var output=runtime.converse(new ConversationRuntime.Request(run,correlation,config.details().systemInstructions(),question,evidence.passages(),history));
+    var output=runtime.converse(new ConversationRuntime.Request(run,correlation,config.details().systemInstructions(),question,evidence.passages(),history),credentials.forTenant(u,t));
     terminal(u,t,a,GroundedAnswer.result(run,a,elapsed(started),output,evidence));
    }catch(RunFailure failure){
     terminal(u,t,a,new RunResult(run,a,"FAILED",null,List.of(),failure.usage(),elapsed(started),failure.code(),failure.modelId()));

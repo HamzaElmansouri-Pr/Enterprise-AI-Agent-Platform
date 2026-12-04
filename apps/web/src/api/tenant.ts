@@ -1,5 +1,6 @@
 import { ApiClient } from "./client";
 import {
+  providerStatusContract,
   memberContract,
   invitationContract,
   issuedContract,
@@ -34,6 +35,31 @@ export class TenantApi {
   constructor(client: ApiClient, tenant: string) {
     this.client = client;
     this.base = `/api/v1/tenants/${uuid(tenant)}`;
+  }
+  providerStatus(signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/settings/provider`,
+      providerStatusContract,
+      { signal },
+    );
+  }
+  saveProvider(apiKey: string, signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/settings/provider`,
+      providerStatusContract,
+      {
+        method: "PUT",
+        json: { apiKey },
+        signal,
+      },
+    );
+  }
+  removeProvider(signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/settings/provider`,
+      providerStatusContract,
+      { method: "DELETE", signal },
+    );
   }
   agents(page = 0, status = "", signal?: AbortSignal) {
     return this.client.request(

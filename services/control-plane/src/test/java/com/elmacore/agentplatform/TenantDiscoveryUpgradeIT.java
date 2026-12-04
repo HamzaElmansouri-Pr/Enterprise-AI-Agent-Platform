@@ -45,7 +45,7 @@ class TenantDiscoveryUpgradeIT {
         }
         var latest = Flyway.configure().dataSource(DB.getJdbcUrl(),"eaap_migration",MIGRATION)
                 .schemas("platform").defaultSchema("platform").createSchemas(false).load();
-        assertThat(latest.migrate().migrationsExecuted).isEqualTo(1); latest.validate();
+        assertThat(latest.migrate().migrationsExecuted).isEqualTo(3); latest.validate();
         assertThat(latest.migrate().migrationsExecuted).isZero();
         try (var connection = DriverManager.getConnection(DB.getJdbcUrl(),"eaap_runtime",RUNTIME);
              var statement = connection.prepareStatement("SELECT * FROM platform.discover_tenants(?,21,0)")) {

@@ -173,3 +173,24 @@ See [onboarding operations](docs/engineering/onboarding-and-tenant-operations.md
 no paid inference is authorized by this milestone.
 
 EAAP-014 adds the fictional Atlas Learning Center scenario: [reproducible HTTPS browser operations](docs/engineering/business-pilot-operations.md), [usability and product gaps](docs/product/pilot-usability-assessment.md), [architecture boundaries](docs/architecture/decisions/0013-business-pilot-and-product-validation.md) and [delivery evidence](docs/tasks/EAAP-014.md). It uses disposable tenant data, actual local semantic retrieval and explicitly synthetic model responses; it does not establish hosted answer quality or human usability.
+
+
+## Tenant Gemini configuration
+
+EAAP-016 now uses **Gemini 3.1 Flash-Lite** with tenant-specific encrypted keys.
+Sign in, select your organization, then open **Settings** as OWNER/ADMIN to save
+or replace its API key. Saved keys are never returned to the browser; saving does
+not invoke the model. Deliberate agent requests send authorized context to Google
+and may incur charges.
+
+Use the [Gemini operations runbook](docs/engineering/gemini-operations.md) to
+configure the external master key and the opt-in `compose.gemini.yaml` overlay.
+V11 is required. Existing authorization, knowledge, conversation privacy, quotas,
+citations and separate-manager approval remain in force. The default without
+this overlay remains the existing explicitly configured provider.
+
+See [ADR 0016](docs/architecture/decisions/0016-tenant-gemini-credentials.md) and
+[EAAP-016 evidence](docs/tasks/EAAP-016.md). Live Gemini acceptance and delivery
+remain pending. The earlier [Ollama operations](docs/engineering/local-ollama-operations.md)
+and [ADR 0015](docs/architecture/decisions/0015-local-ollama-inference.md) preserve
+the unsuccessful local-model investigation; no new local model is downloaded.

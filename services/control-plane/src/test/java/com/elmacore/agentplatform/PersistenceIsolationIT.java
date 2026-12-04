@@ -60,7 +60,7 @@ class PersistenceIsolationIT {
                 .dataSource(POSTGRES.getJdbcUrl(), "eaap_migration", MIGRATION_PASSWORD)
                 .schemas("platform").defaultSchema("platform").createSchemas(false)
                 .cleanDisabled(true).load();
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(9);
+        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(11);
 
         // Administrator only seeds deterministic fixtures; tenant access tests always use runtime.
         try (var admin = admin(); var statement = admin.createStatement()) {
@@ -107,7 +107,7 @@ class PersistenceIsolationIT {
     void migrationHistoryRemainsValidAndRepeatedMigrationIsANoOp() {
         flyway.validate();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
-        assertThat(flyway.info().applied()).hasSize(9);
+        assertThat(flyway.info().applied()).hasSize(11);
         try (var context = new SpringApplicationBuilder(ControlPlaneApplication.class)
                 .profiles("migration")
                 .initializers(application -> application.getEnvironment().getPropertySources().addFirst(
@@ -117,7 +117,7 @@ class PersistenceIsolationIT {
                 .run()) {
             assertThat(context).isNotInstanceOf(WebServerApplicationContext.class);
             assertThat(context.containsBean("entityManagerFactory")).isFalse();
-            assertThat(context.getBean(Flyway.class).info().applied()).hasSize(9);
+            assertThat(context.getBean(Flyway.class).info().applied()).hasSize(11);
             assertThat(context.getBean(HikariDataSource.class).getUsername()).isEqualTo("eaap_migration");
         }
     }
@@ -228,7 +228,7 @@ class PersistenceIsolationIT {
             assertSqlState(connection, "CREATE TABLE platform.forbidden(id integer)", "42501");
             assertSqlState(connection, "CREATE TABLE public.forbidden(id integer)", "42501");
             assertSqlState(connection, "ALTER TABLE platform.isolation_fixture DISABLE ROW LEVEL SECURITY", "42501");
-            assertSqlState(connection, "TRUNCATE platform.isolation_fixture", "42501");
+            assertSqlState(connection, "TRUNCATE platform.provider_credentials,platform.isolation_fixture", "42501");
             assertSqlState(connection, "SET ROLE eaap_migration", "42501");
             assertSqlState(connection, "SELECT * FROM platform.flyway_schema_history", "42501");
             assertSqlState(connection, "DELETE FROM platform.flyway_schema_history", "42501");

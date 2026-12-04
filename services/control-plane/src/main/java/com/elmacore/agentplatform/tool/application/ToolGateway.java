@@ -14,8 +14,10 @@ public final class ToolGateway {
     private final MembershipAuthorization auth;private final TenantTransactions tx;private final AgentStore agents;
     private final ProposalStore store;private final ToolRegistry registry;private final ProposalRuntime runtime;
     private final RunStore quota;private final ExecutionAdmission admission;
-    public ToolGateway(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ProposalStore store,ToolRegistry registry,ProposalRuntime runtime,RunStore quota,ExecutionAdmission admission) {
-        this.auth=auth;this.tx=tx;this.agents=agents;this.store=store;this.registry=registry;this.runtime=runtime;this.quota=quota;this.admission=admission;
+    private final ExecutionCredentials credentials;
+    public ToolGateway(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ProposalStore store,ToolRegistry registry,ProposalRuntime runtime,RunStore quota,ExecutionAdmission admission) {this(auth,tx,agents,store,registry,runtime,quota,admission,ExecutionCredentials.NONE);}
+    public ToolGateway(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ProposalStore store,ToolRegistry registry,ProposalRuntime runtime,RunStore quota,ExecutionAdmission admission,ExecutionCredentials credentials) {
+        this.auth=auth;this.tx=tx;this.agents=agents;this.store=store;this.registry=registry;this.runtime=runtime;this.quota=quota;this.admission=admission;this.credentials=credentials;
     }
     private AuthorizedTenant scope(UUID user,UUID tenant,boolean manage){
         var scope=auth.authorize(user,tenant);if(manage && scope.role()==Role.MEMBER)throw new IdentityFailure(IdentityFailure.Reason.FORBIDDEN);return scope;
@@ -35,8 +37,8 @@ public final class ToolGateway {
         UUID requestId=UUID.randomUUID();long start=System.nanoTime();
         try {
             var config=tx.execute(scope,()->{var current=draft(tenant,agent);quota.admit(tenant);return current;});
-            var response=runtime.generate(new ProposalRuntime.Request(requestId,correlation,config.details().systemInstructions(),intent));
-            if(response==null || response.proposal()==null || !ExecutionRuntime.MODEL.equals(response.modelId()) || response.usage()==null
+            var response=runtime.generate(new ProposalRuntime.Request(requestId,correlation,config.details().systemInstructions(),intent),credentials.forTenant(user,tenant));
+            if(response==null || response.proposal()==null || !com.elmacore.agentplatform.execution.application.ExecutionModels.supported(response.modelId()) || response.usage()==null
                 || bad(response.usage().inputTokens(),1000000) || bad(response.usage().outputTokens(),800))throw new RunFailure("INVALID_MODEL_OUTPUT",502);
             var result=create(scope(user,tenant,false),agent,requestId,response.proposal(),correlation);
             org.slf4j.LoggerFactory.getLogger(ToolGateway.class).info("proposal_generated proposal_id={} correlation_id={} model={} duration_ms={} input_tokens={} output_tokens={}",result.id(),correlation,response.modelId(),(System.nanoTime()-start)/1_000_000,response.usage().inputTokens(),response.usage().outputTokens());

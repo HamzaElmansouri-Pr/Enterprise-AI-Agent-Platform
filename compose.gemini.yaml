@@ -1,0 +1,20 @@
+# Opt-in tenant Gemini provider; merge after auth, knowledge and execution overlays.
+# Only Spring reads the external master key. API keys never enter Compose/env files.
+services:
+  control-plane:
+    environment:
+      EXECUTION_PROVIDER: gemini
+      PROVIDER_MASTER_KEY_FILE: /run/eaap-provider/master.key
+    volumes:
+      - type: bind
+        source: ${PROVIDER_KEYS_DIR:?Set an absolute protected directory outside the repository}
+        target: /run/eaap-provider
+        read_only: true
+  agent-runtime:
+    ports: !reset []
+    environment:
+      EXECUTION_PROVIDER: gemini
+      OPENAI_API_KEY: ''
+      EXECUTION_MODEL: ''
+      EXECUTION_MAX_OUTPUT_TOKENS: '800'
+      EXECUTION_PROVIDER_TIMEOUT_SECONDS: '30'

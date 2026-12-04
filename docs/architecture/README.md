@@ -77,3 +77,7 @@ The `decisions/` directory contains [ADR 0001](decisions/0001-postgresql-tenant-
 - [ADR 0013 — Business pilot and product validation](decisions/0013-business-pilot-and-product-validation.md)
 
 - [ADR 0014 — Guided onboarding and tenant discovery](decisions/0014-guided-onboarding-and-tenant-discovery.md)
+
+- [ADR 0015 — Historical local Ollama investigation](decisions/0015-local-ollama-inference.md)
+
+- [ADR 0016 — Tenant Gemini credentials](decisions/0016-tenant-gemini-credentials.md).

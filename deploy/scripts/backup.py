@@ -181,7 +181,7 @@ def unpack(source, directory):
                 output.write(chunk)
     if (
         manifest.get("format") != FORMAT
-        or manifest.get("schemaVersion") not in ("8", "9")
+        or manifest.get("schemaVersion") not in ("8", "9", "10", "11")
         or manifest.get("postgresMajor") != 17
         or manifest.get("vectorVersion") != "0.8.7"
         or sha(target) != manifest.get("dumpSha256")

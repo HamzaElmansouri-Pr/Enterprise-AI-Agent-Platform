@@ -171,9 +171,10 @@ export function Confirm({
 export function CostNotice() {
   return (
     <p className="alert">
-      This may invoke a paid hosted model and consumes the shared daily
-      execution budget. Provider configuration is required. A timeout may still
-      incur charges. Requests are never retried automatically.
+      This uses the configured provider and consumes the shared daily execution
+      budget. Local inference uses your machine’s resources; hosted inference may
+      incur charges, including after a timeout. Provider configuration is required.
+      Requests are never retried automatically.
     </p>
   );
 }

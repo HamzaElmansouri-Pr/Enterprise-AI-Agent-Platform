@@ -194,3 +194,25 @@ See [ADR 0016](docs/architecture/decisions/0016-tenant-gemini-credentials.md) an
 remain pending. The earlier [Ollama operations](docs/engineering/local-ollama-operations.md)
 and [ADR 0015](docs/architecture/decisions/0015-local-ollama-inference.md) preserve
 the unsuccessful local-model investigation; no new local model is downloaded.
+
+## Advanced RAG
+
+Knowledge Search supports **Dense** (the preserved default), **Lexical** (PostgreSQL
+full text) and **Hybrid** (bounded reciprocal rank fusion). Optional deterministic
+token coverage reranking preserves original citation identity; neural reranking is
+deferred. All modes enforce current membership, agent associations and FORCE RLS.
+No additional search service or paid API is needed. The existing console shows
+retrieval mode, ranking, original source/chunk IDs and measured search latency.
+
+[EAAP-017](docs/tasks/EAAP-017.md) records the architecture, actual core-v1 quality
+and latency comparisons, regressions, security evidence and synthetic demonstration.
+Reproduce with existing pinned local E5 assets:
+
+```sh
+python3 -m evaluation.advanced_rag --model-dir /path/to/prepared/e5-model \
+  --output /tmp/advanced-rag-demo
+```
+
+Existing documents are preserved by a forward expression-index migration.
+Execution/conversation retrieval can opt into hybrid with
+`KNOWLEDGE_EXECUTION_RETRIEVAL_MODE=HYBRID`; citation validators remain unchanged.

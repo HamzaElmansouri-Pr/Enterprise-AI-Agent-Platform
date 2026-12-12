@@ -72,7 +72,7 @@ class BackupTest(unittest.TestCase):
         self.assertNotIn(b"synthetic-test-only", self.archive.read_bytes())
 
     def test_reviewed_v8_v9_v10_manifests_remain_readable(self):
-        for version in ("8", "9", "10", "11"):
+        for version in ("8", "9", "10", "11", "12"):
             with (
                 self.subTest(version=version),
                 tempfile.TemporaryDirectory() as destination,
@@ -131,7 +131,7 @@ class BackupTest(unittest.TestCase):
 
     def test_schema_extension_version_and_digest_rejected(self):
         for name, value in (
-            ("schemaVersion", "12"),
+            ("schemaVersion", "13"),
             ("schemaVersion", ["9"]),
             ("schemaVersion", None),
             ("postgresMajor", 18),

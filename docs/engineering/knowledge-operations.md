@@ -144,3 +144,28 @@ Normal automated suites are offline with respect to model artifacts and use disp
 ```
 
 The separate real CPU model smoke command above requires prepared assets; it never downloads them itself. Deterministic vectors establish pgvector ranking/isolation, not model semantic quality. No paid calls, OCR, generated answers, source deletion, frontend connectivity or agent execution are provided.
+
+## Advanced retrieval (EAAP-017)
+
+Apply forward migration V12 using the existing migration profile before enabling
+the new lexical/hybrid modes. It creates a GIN expression index over current and
+future chunk text; existing READY documents, embeddings and citation IDs stay
+unchanged. Back up first and schedule a writer maintenance window. Index creation
+is transactional with a 5-second lock acquisition timeout. On failure, rollback
+preserves data; retry the normal migration after resolving contention. Do not reset
+volumes or modify accepted migration files. Archive compatibility now accepts V12.
+
+Knowledge Search accepts optional `mode` (`DENSE`, `LEXICAL`, `HYBRID`) and
+`rerank` (boolean, only for HYBRID). Existing requests default to DENSE. Response
+`results` is preserved, with added mode, reranking status, candidate count and
+search latency. Dense scores are cosine similarity; lexical scores are normalized
+full-text rank; hybrid scores are RRF contributions. Coverage reranking changes
+order while retaining the original fusion score.
+
+Optional internal execution/conversation configuration:
+`KNOWLEDGE_EXECUTION_RETRIEVAL_MODE=HYBRID`. With Compose, add this environment
+entry to the control-plane service in an operator-owned override; merely exporting
+a variable does not inject it into the service. Default remains DENSE. Preserve
+all citation validators and tenant boundaries. Neural reranking is deferred.
+The measured hybrid aggregate MRR is lower than dense; review the tradeoff before
+enabling. [Measured results and reproduction](../tasks/EAAP-017.md).

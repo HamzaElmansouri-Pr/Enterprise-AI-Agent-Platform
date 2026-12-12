@@ -1,6 +1,7 @@
 package com.elmacore.agentplatform.knowledge.infrastructure;
 
 import com.elmacore.agentplatform.knowledge.application.KnowledgeStore;
+import com.elmacore.agentplatform.knowledge.application.RetrievalRanking;
 import com.elmacore.agentplatform.knowledge.domain.*;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
@@ -87,6 +88,30 @@ public final class JdbcKnowledgeStore implements KnowledgeStore {
         transaction();int changed=jdbc.update("UPDATE platform.knowledge_documents SET status='FAILED',chunk_count=0,claim_token=NULL,lease_until=NULL,failure_code=?,updated_at=clock_timestamp() WHERE tenant_id=? AND id=? AND status='PROCESSING'",code,tenant,document);
         com.elmacore.agentplatform.operations.OperationalSignals.committed(
             com.elmacore.agentplatform.operations.OperationalSignals.Event.KNOWLEDGE_FAILED,changed);
+    }
+    @Override public List<Match> lexical(UUID tenant,UUID agent,String query,int limit) {
+        transaction();
+        if(limit<1 || limit>RetrievalRanking.CANDIDATES_PER_MODE) throw new IllegalArgumentException("Candidate bound exceeded");
+        return jdbc.query("""
+            WITH terms AS (
+                SELECT term FROM unnest(tsvector_to_array(to_tsvector('simple'::regconfig, ?))) term
+                ORDER BY term LIMIT 64
+            ), q AS (
+                SELECT to_tsquery('simple'::regconfig, string_agg(quote_literal(term), ' | ')) AS query FROM terms
+            )
+            SELECT d.id,d.filename,c.id AS chunk_id,c.text,c.source_page,
+                ts_rank_cd(to_tsvector('simple'::regconfig,c.text),q.query,32) AS score
+            FROM platform.knowledge_chunks c
+            JOIN platform.knowledge_documents d ON d.tenant_id=c.tenant_id AND d.id=c.document_id
+            JOIN platform.agent_documents a ON a.tenant_id=d.tenant_id AND a.document_id=d.id
+            CROSS JOIN q
+            WHERE c.tenant_id=? AND a.agent_id=? AND d.status='READY'
+                AND c.embedding_model=? AND d.embedding_model=?
+                AND to_tsvector('simple'::regconfig,c.text) @@ q.query
+            ORDER BY score DESC,d.id,c.ordinal,c.id LIMIT ?
+            """,(r,n)->new Match(r.getObject("id",UUID.class),r.getString("filename"),r.getObject("chunk_id",UUID.class),
+                r.getString("text"),r.getDouble("score"),r.getObject("source_page",Integer.class)),
+                query,tenant,agent,EmbeddingVector.MODEL,EmbeddingVector.MODEL,limit);
     }
     @Override public List<Match> search(UUID tenant,UUID agent,EmbeddingVector vector,int topK) {
         transaction();return jdbc.query("""

@@ -299,6 +299,33 @@ describe("knowledge", () => {
     );
     await waitFor(() => expect(calls("/retry")).toHaveLength(1));
   });
+  it("submits hybrid options and shows measured retrieval metadata", async () => {
+    override = (path) =>
+      path.endsWith("/knowledge/search")
+        ? response({
+            results: [],
+            mode: "HYBRID",
+            rerankingStatus: "DETERMINISTIC_COVERAGE",
+            latencyMs: 12.5,
+            candidateCount: 30,
+          })
+        : undefined;
+    render(<Search api={api} />);
+    await chooseAgent();
+    fireEvent.change(screen.getByLabelText("Retrieval mode"), {
+      target: { value: "HYBRID" },
+    });
+    fireEvent.click(screen.getByLabelText("Deterministic token coverage reranking"));
+    fireEvent.change(screen.getByLabelText(/Search query/), {
+      target: { value: "passport" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Search knowledge" }));
+    await screen.findByText("HYBRID · DETERMINISTIC_COVERAGE · 12.5 ms · 30 candidates");
+    const request = fetcher.mock.calls.find(([path]) => path.endsWith("/knowledge/search"));
+    expect(JSON.parse(request![1].body as string)).toEqual({
+      query: "passport", topK: 5, mode: "HYBRID", rerank: true,
+    });
+  });
   it("shows real passage/filename/score and no invented page or HTML", async () => {
     override = (p) =>
       p.endsWith("/knowledge/search")

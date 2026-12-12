@@ -12,8 +12,9 @@ public final class Knowledge {
     private final TenantTransactions transactions;
     private final KnowledgeStore store;
     private final Embeddings embeddings;
-    public Knowledge(MembershipAuthorization authorization,TenantTransactions transactions,KnowledgeStore store,Embeddings embeddings) {
-        this.authorization=authorization;this.transactions=transactions;this.store=store;this.embeddings=embeddings;
+    private final RetrievalMode executionMode;
+    public Knowledge(MembershipAuthorization authorization,TenantTransactions transactions,KnowledgeStore store,Embeddings embeddings,RetrievalMode executionMode) {
+        this.authorization=authorization;this.transactions=transactions;this.store=store;this.embeddings=embeddings;this.executionMode=executionMode;
     }
     private AuthorizedTenant authorize(UUID user,UUID tenant,boolean write) {
         var scope=authorization.authorize(user,tenant);
@@ -61,14 +62,48 @@ public final class Knowledge {
             return store.get(tenant,document);
         });
     }
+    private final java.util.concurrent.Semaphore searches = new java.util.concurrent.Semaphore(4);
+    private final PassageReranker reranker = new QueryCoverageReranker();
+    public record SearchResult(List<KnowledgeStore.Match> results, RetrievalMode mode, String rerankingStatus,
+            int candidateCount, double latencyMs) {
+        @Override public String toString() { return "KnowledgeSearchResult[redacted]"; }
+    }
     public List<KnowledgeStore.Match> search(UUID user,UUID tenant,UUID agent,String query,Integer count) {
+        return search(user,tenant,agent,query,count,executionMode,false).results();
+    }
+    public SearchResult search(UUID user,UUID tenant,UUID agent,String query,Integer count,RetrievalMode mode,boolean rerank) {
+        long started=System.nanoTime();
         int topK=count==null?5:count;
-        if(query==null || query.codePointCount(0,query.length())>1000 || query.indexOf(0)>=0 || query.codePoints().allMatch(c->Character.isWhitespace(c)||Character.isSpaceChar(c)) || topK<1 || topK>10) throw new IllegalArgumentException("Invalid search");
+        if(query==null || query.codePointCount(0,query.length())>1000 || query.indexOf(0)>=0 || query.codePoints().allMatch(c->Character.isWhitespace(c)||Character.isSpaceChar(c)) || topK<1 || topK>10 || mode==null || (rerank && mode!=RetrievalMode.HYBRID)) throw new IllegalArgumentException("Invalid search");
         if(!java.nio.charset.StandardCharsets.UTF_8.newEncoder().canEncode(query)) throw new IllegalArgumentException("Invalid query Unicode");
         var scope=authorize(user,tenant,false);
-        transactions.execute(scope,()-> {store.draftAgent(tenant,agent);return null;});
-        var vector=embeddings.embed("query",List.of(query)).getFirst();
-        // No transaction is held during inference. Recheck lifecycle/associations at actual retrieval.
-        return transactions.execute(scope,()-> {store.draftAgent(tenant,agent);return store.search(tenant,agent,vector,topK);});
+        if(!searches.tryAcquire()) throw new KnowledgeFailure("search_busy",503);
+        try {
+            transactions.execute(scope,()-> {store.draftAgent(tenant,agent);return null;});
+            var vector=mode==RetrievalMode.LEXICAL?null:embeddings.embed("query",List.of(query)).getFirst();
+            // No transaction during inference; current membership and lifecycle checked again before ranking.
+            var current=authorize(user,tenant,false);
+            var candidates=transactions.execute(current,()-> {
+                store.draftAgent(tenant,agent);
+                return switch(mode) {
+                    case DENSE -> store.search(tenant,agent,vector,topK);
+                    case LEXICAL -> store.lexical(tenant,agent,query,RetrievalRanking.CANDIDATES_PER_MODE);
+                    case HYBRID -> RetrievalRanking.fuse(
+                        store.search(tenant,agent,vector,RetrievalRanking.CANDIDATES_PER_MODE),
+                        store.lexical(tenant,agent,query,RetrievalRanking.CANDIDATES_PER_MODE));
+                };
+            });
+            int candidateCount=candidates.size();
+            String status="DISABLED";
+            if(rerank) {
+                long before=System.nanoTime();
+                var ranked=reranker.rerank(query,candidates);
+                // Fixed local work (<=60 passages, each <=1200 code points); no threads, IO or downloads.
+                if(System.nanoTime()-before<=50_000_000L) {candidates=ranked;status="DETERMINISTIC_COVERAGE";}
+                else status="FALLBACK_TIMEOUT";
+            }
+            return new SearchResult(List.copyOf(candidates.subList(0,Math.min(topK,candidates.size()))),mode,status,
+                candidateCount,(System.nanoTime()-started)/1_000_000.0);
+        } finally {searches.release();}
     }
 }

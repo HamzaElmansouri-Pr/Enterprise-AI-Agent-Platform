@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-12",
+  "java": {
+    "knowledge.RetrievalRankingTest": {
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "knowledge.KnowledgeDomainTest": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "AuthenticationIT": {
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "TenantDiscoveryUpgradeIT": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "PersistenceIsolationIT": {
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "agent.KnowledgeIngestionIT": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "agent.LexicalIndexUpgradeIT": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "agent.ControlledAgentExecutionIT": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "agent.ConversationIT": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "pythonExecutionConversation": {
+    "passed": 48
+  },
+  "evaluationUnit": {
+    "passed": 52
+  },
+  "deploymentCompatibilityUnit": {
+    "passed": 19
+  },
+  "webFeature": {
+    "passed": 32
+  },
+  "frontendBuildAndLint": "passed",
+  "sourceSecretAndWhitespaceGates": "passed",
+  "liveProviderCalls": 0,
+  "guiAcceptance": "skipped as requested",
+  "dependencyChanges": false,
+  "newLiveAdvisoryScan": "not run"
+}

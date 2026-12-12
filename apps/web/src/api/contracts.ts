@@ -102,7 +102,15 @@ export const matchContract = object({
   score: number,
   sourcePage: nullable(integer),
 });
-export const searchContract = object({ results: array(matchContract, 10) });
+export type RetrievalMode = "DENSE" | "LEXICAL" | "HYBRID";
+export const searchContract = object({
+  results: array(matchContract, 10),
+  mode: (v: unknown) =>
+    v === undefined ? ("DENSE" as const) : choice("DENSE", "LEXICAL", "HYBRID")(v),
+  rerankingStatus: (v: unknown) => (v === undefined ? "DISABLED" : text(v)),
+  latencyMs: (v: unknown) => (v === undefined ? null : number(v)),
+  candidateCount: (v: unknown) => (v === undefined ? null : integer(v)),
+});
 export type Match = ReturnType<typeof matchContract>;
 const citationContract = object({
   documentId: uuid,

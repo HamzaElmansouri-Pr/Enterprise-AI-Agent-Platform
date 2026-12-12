@@ -81,3 +81,5 @@ The `decisions/` directory contains [ADR 0001](decisions/0001-postgresql-tenant-
 - [ADR 0015 — Historical local Ollama investigation](decisions/0015-local-ollama-inference.md)
 
 - [ADR 0016 — Tenant Gemini credentials](decisions/0016-tenant-gemini-credentials.md).
+
+- [ADR 0017 — Bounded PostgreSQL hybrid retrieval](decisions/0017-advanced-rag-retrieval.md).

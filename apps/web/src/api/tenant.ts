@@ -132,11 +132,17 @@ export class TenantApi {
       { method: remove ? "DELETE" : "POST", signal },
     );
   }
-  search(agent: string, query: string, signal?: AbortSignal) {
+  search(
+    agent: string,
+    query: string,
+    signal?: AbortSignal,
+    mode: "DENSE" | "LEXICAL" | "HYBRID" = "DENSE",
+    rerank = false,
+  ) {
     return this.client.request(
       `${this.base}/agents/${uuid(agent)}/knowledge/search`,
       searchContract,
-      { method: "POST", json: { query, topK: 5 }, signal },
+      { method: "POST", json: { query, topK: 5, mode, rerank }, signal },
     );
   }
   run(agent: string, message: string, signal?: AbortSignal) {

@@ -3,7 +3,7 @@
 Current direction: Gemini 3.1 Flash-Lite with tenant-specific encrypted API keys,
 approved on 2026-11-28. See the operator-direction and Gemini validation sections
 below. Earlier Ollama sections are retained as historical investigation evidence.
-Live Gemini acceptance, commit, push and PR remain pending.
+Live Gemini acceptance remains deferred; the offline checkpoint below supersedes earlier delivery gates.
 
 ## Baseline discovery before implementation
 
@@ -468,3 +468,33 @@ Then complete bounded real Spring → LangGraph → Gemini acceptance and indepe
 semantic review. Finish the final delivery checks, commit, push and open the PR
 against master only after successful live acceptance. Stop after EAAP-016 for
 independent review. No EAAP-017 implementation has started.
+
+
+## EAAP-017 prerequisite checkpoint — 2026-12-12
+
+The current approved task explicitly permits delivery with **live Gemini inference
+deferred**, superseding the earlier live-acceptance delivery gate above. No hosted
+calls were made and no real-model quality or integration acceptance is claimed.
+Encrypted tenant credentials, Settings and provider boundaries are preserved.
+
+Fetched origin: master remains `04672591927245a3a143d5f19a5df0f86842d0ec`.
+Implementation was already committed as
+`2c3b1abb8ff26d9a63697de8480f6694d7cb3307`, and both remote EAAP-016 branches
+already point to it. The working tree was clean. No untracked sensitive files were
+found; ignored `.env` is preserved. `python3 -m deploy.scripts.check` passed.
+
+Focused offline validation (same tool paths as section F):
+
+- `services/agent-runtime/.venv/bin/python -m pytest services/agent-runtime/tests/test_gemini.py -q`: 22 passed.
+- Maven `-o -B -ntp -Dmaven.repo.local=$TOOLS/m2 -Dtest=ProviderKeyCipherTest,LocalModelIdentityTest,HttpExecutionRuntimeTest -Dit.test=ProviderSettingsIT clean verify`: 15 unit and 5 PostgreSQL integration tests passed.
+- Dataset validation: `python3 -m evaluation validate --dataset evaluation/datasets/core-v1` passed.
+
+The first sandbox run could not open local sockets. A subsequent run exposed a
+stale generated V12 migration from an unrelated branch; clean verify removed that
+build artifact and passed without changing tracked code or weakening tests.
+GUI, paid model calls and unrelated deployment rehearsals were skipped as requested.
+
+This documentation checkpoint is delivered separately on the existing EAAP-016
+branch. EAAP-017 will use a documented stacked branch based on this checkpoint;
+neither PR is to be merged automatically. Earlier statements that no commit exists
+or that live inference is required before opening a PR are historical evidence.

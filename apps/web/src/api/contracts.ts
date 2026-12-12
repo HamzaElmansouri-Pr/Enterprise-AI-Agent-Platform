@@ -245,3 +245,15 @@ export const providerStatusContract = object({
   updatedAt: nullable(date),
 });
 export type ProviderStatus = ReturnType<typeof providerStatusContract>;
+
+export const toolDemoContract = object({
+  planning: choice("DETERMINISTIC_NO_LLM"),
+  traceId: uuid,
+  steps: array(object({ tool: text, status: text, durationMs: number }), 3),
+  passages: array(matchContract, 3),
+  total: text,
+  proposalId: uuid,
+  taskId: nullable(uuid),
+  status: choice("PENDING_APPROVAL", "SUCCEEDED", "FAILED"),
+});
+export type ToolDemoResult = ReturnType<typeof toolDemoContract>;

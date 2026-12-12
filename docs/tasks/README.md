@@ -82,3 +82,5 @@ EAAP-000–013 are accepted. [Implementation and verification evidence](EAAP-014
 - [EAAP-016 — Gemini inference and tenant Settings](EAAP-016.md)
 
 - [EAAP-017 — Advanced RAG retrieval](EAAP-017.md): stacked on unmerged EAAP-016; independent review required.
+
+- [EAAP-018 — Three typed tools and deterministic demo](EAAP-018.md): portfolio MVP; pending independent review.

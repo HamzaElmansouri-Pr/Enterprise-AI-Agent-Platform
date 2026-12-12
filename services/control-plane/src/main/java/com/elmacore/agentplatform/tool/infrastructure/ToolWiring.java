@@ -14,6 +14,8 @@ import org.springframework.core.env.Environment;
 @Configuration(proxyBeanMethods=false)
 @ConditionalOnWebApplication(type=ConditionalOnWebApplication.Type.SERVLET)
 public class ToolWiring {
+    @Bean TypedToolRegistry typedTools(com.elmacore.agentplatform.knowledge.application.Knowledge knowledge,ToolGateway gateway,MembershipAuthorization auth) {return new TypedToolRegistry(knowledge,gateway,auth);}
+    @Bean ToolDemo toolDemo(TypedToolRegistry tools,MembershipAuthorization auth) {return new ToolDemo(tools,auth);}
     @Bean JdbcProposalStore proposalStore(DataSource source,ObjectMapper mapper){return new JdbcProposalStore(source,mapper);}
     @Bean ToolRegistry toolRegistry(JdbcProposalStore store){return new ToolRegistry(store::createFollowup);}
     @Bean ProposalRuntime proposalRuntime(Environment env,ObjectMapper mapper){return new HttpProposalRuntime(env.getProperty("EXECUTION_RUNTIME_URL","http://agent-runtime:8000"),env.getProperty("EXECUTION_INTERNAL_SECRET",""),mapper,ExecutionModels.configured(env.getProperty("EXECUTION_PROVIDER","openai"),env.getProperty("OLLAMA_MODEL","")));}

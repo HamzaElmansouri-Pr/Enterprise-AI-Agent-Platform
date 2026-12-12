@@ -9,6 +9,7 @@ import { Executions } from "../features/executions/Executions";
 import { Approvals } from "../features/approvals/Approvals";
 import { Conversations } from "../features/conversations/Conversations";
 import { Team } from "../features/team/Team";
+import { ToolDemo } from "../features/tools/ToolDemo";
 import { Tasks } from "../features/admissions/Tasks";
 import { ProviderSettings } from "../features/settings/ProviderSettings";
 const pages = [
@@ -22,6 +23,7 @@ const pages = [
   ["team", "Team & Access", "08"],
   ["conversations", "Conversations", "09"],
   ["settings", "Settings", "10"],
+  ["tools", "Three-tool demo", "11"],
 ];
 export function Console({
   onContext,
@@ -67,7 +69,7 @@ export function Console({
         <p className="nav-label">WORKSPACE</p>
         <nav aria-label="Workspace navigation">
           {pages
-            .filter(([key]) => key !== "settings" || manager)
+            .filter(([key]) => !["settings", "tools"].includes(key) || manager)
             .map(([key, label, number]) => (
               <button
                 key={key}
@@ -134,6 +136,8 @@ export function Console({
               onAcknowledge={onAcknowledge}
               pending={pendingTurns}
             />
+          ) : page === "tools" && manager ? (
+            <ToolDemo api={api} />
           ) : page === "settings" && manager ? (
             <ProviderSettings key={context.tenantId} api={api} />
           ) : page === "team" ? (

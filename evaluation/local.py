@@ -11,9 +11,10 @@ import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
+from pilot.dataset import SCENARIO, validate
+
 from evaluation.environment import ROOT, Lab
 from evaluation.reports import review_template, write
-from pilot.dataset import SCENARIO, validate
 
 LOCAL_ID = "ollama:qwen3:8b"
 

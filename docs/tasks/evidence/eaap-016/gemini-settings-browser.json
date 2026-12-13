@@ -1,0 +1,15 @@
+{
+  "existingLauncherBrowserLogin": "pass",
+  "tenantDiscovery": "pass",
+  "ownerSettingsPage": "pass",
+  "encryptedStorageAvailable": true,
+  "apiKeyInput": "password",
+  "browserStorage": {
+    "local": 0,
+    "session": 0
+  },
+  "mobileHorizontalOverflow": false,
+  "signOut": "pass",
+  "uncaughtBrowserErrors": 0,
+  "modelRequests": 0
+}

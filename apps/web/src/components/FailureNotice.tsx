@@ -16,6 +16,8 @@ const guidance: Record<string, string> = {
     "Processing did not finish. Ask an operator to check the service before using Retry processing.",
   MODEL_UNAVAILABLE:
     "No answer was produced because the model is unavailable. Ask an operator to check provider configuration.",
+  CONTEXT_LIMIT:
+    "The request exceeds the configured model’s context limit. Ask an operator to review its size. Evidence and conversation history were not silently shortened; do not resend automatically.",
   RUNTIME_FAILURE:
     "The agent response could not be completed or validated. No successful answer was produced. Ask an operator to review the saved outcome before a new attempt.",
   RUNTIME_UNAVAILABLE:

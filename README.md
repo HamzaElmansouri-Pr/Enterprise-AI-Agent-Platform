@@ -1,5 +1,9 @@
 # Enterprise AI Agent Platform
 
+An AI engineering **portfolio showcase**, not a production SaaS. From EAAP-018
+onward, each milestone delivers a small working demo, minimal UI and focused
+offline tests while preserving existing security controls.
+
 AI agent orchestration and management platform. The Spring control plane provides tenant-authorized agents, knowledge ingestion/retrieval, controlled LangGraph question answering and human-approved tool execution. EAAP-008 adds the functional React tenant operations console: login, tenant verification, agents, documents/search, single-turn execution, proposals/approvals and follow-up tasks. See [console setup and walkthrough](docs/engineering/web-console-operations.md) and [ADR 0007](docs/architecture/decisions/0007-tenant-operations-console.md). EAAP-009 adds invite-only accounts and Team & Access membership administration; see [tenant access operations](docs/engineering/tenant-access-operations.md) and [ADR 0008](docs/architecture/decisions/0008-tenant-invitations-and-access-management.md). EAAP-010 adds private persistent multi-turn conversations with bounded history and durable request-id replay protection; see [conversation operations](docs/engineering/conversation-operations.md). Unrestricted public signup, external business integrations, billing and production hosting remain outside scope.
 
 ## Run the complete local project
@@ -173,3 +177,74 @@ See [onboarding operations](docs/engineering/onboarding-and-tenant-operations.md
 no paid inference is authorized by this milestone.
 
 EAAP-014 adds the fictional Atlas Learning Center scenario: [reproducible HTTPS browser operations](docs/engineering/business-pilot-operations.md), [usability and product gaps](docs/product/pilot-usability-assessment.md), [architecture boundaries](docs/architecture/decisions/0013-business-pilot-and-product-validation.md) and [delivery evidence](docs/tasks/EAAP-014.md). It uses disposable tenant data, actual local semantic retrieval and explicitly synthetic model responses; it does not establish hosted answer quality or human usability.
+
+
+## Tenant Gemini configuration
+
+EAAP-016 now uses **Gemini 3.1 Flash-Lite** with tenant-specific encrypted keys.
+Sign in, select your organization, then open **Settings** as OWNER/ADMIN to save
+or replace its API key. Saved keys are never returned to the browser; saving does
+not invoke the model. Deliberate agent requests send authorized context to Google
+and may incur charges.
+
+Use the [Gemini operations runbook](docs/engineering/gemini-operations.md) to
+configure the external master key and the opt-in `compose.gemini.yaml` overlay.
+V11 is required. Existing authorization, knowledge, conversation privacy, quotas,
+citations and separate-manager approval remain in force. The default without
+this overlay remains the existing explicitly configured provider.
+
+See [ADR 0016](docs/architecture/decisions/0016-tenant-gemini-credentials.md) and
+[EAAP-016 evidence](docs/tasks/EAAP-016.md). Live Gemini acceptance and delivery
+remain pending. The earlier [Ollama operations](docs/engineering/local-ollama-operations.md)
+and [ADR 0015](docs/architecture/decisions/0015-local-ollama-inference.md) preserve
+the unsuccessful local-model investigation; no new local model is downloaded.
+
+## Advanced RAG
+
+Knowledge Search supports **Dense** (the preserved default), **Lexical** (PostgreSQL
+full text) and **Hybrid** (bounded reciprocal rank fusion). Optional deterministic
+token coverage reranking preserves original citation identity; neural reranking is
+deferred. All modes enforce current membership, agent associations and FORCE RLS.
+No additional search service or paid API is needed. The existing console shows
+retrieval mode, ranking, original source/chunk IDs and measured search latency.
+
+[EAAP-017](docs/tasks/EAAP-017.md) records the architecture, actual core-v1 quality
+and latency comparisons, regressions, security evidence and synthetic demonstration.
+Reproduce with existing pinned local E5 assets:
+
+```sh
+python3 -m evaluation.advanced_rag --model-dir /path/to/prepared/e5-model \
+  --output /tmp/advanced-rag-demo
+```
+
+Existing documents are preserved by a forward expression-index migration.
+Execution/conversation retrieval can opt into hybrid with
+`KNOWLEDGE_EXECUTION_RETRIEVAL_MODE=HYBRID`; citation validators remain unchanged.
+
+## Three typed tools — EAAP-018
+
+The **Ask an agent → Show simulated tool workflow** view (also **Three-tool demo**)
+connects dense `knowledge.search`, four-operation `utility.calculate`, and the
+existing human-approved follow-up action. A fixed, explicitly simulated plan reads
+250 MAD and 3 applicants from a synthetic admission document, calculates 750 MAD,
+and creates exactly one task after a different manager approves. Calls, arguments,
+results and approval status are visible. No paid API or database migration.
+[Reproduce the offline demo and inspect its actual trace](docs/tasks/EAAP-018.md).
+
+## Multi-agent orchestration — EAAP-019
+
+**Multi-Agent Demo** runs a real LangGraph: Researcher → Analyst → Reviewer, with
+at most one revision for invalid or missing citations. It reuses authorized dense
+knowledge search and original source identities. The three roles are explicitly
+deterministic simulation; real model collaboration is deferred. The console shows
+each contribution, uncertainty, the final cited answer and an execution timeline.
+[Run the offline demo and inspect successful/rejected-citation traces](docs/tasks/EAAP-019.md).
+
+## Visual Workflow Builder — EAAP-020
+
+**Workflow Builder** provides a draggable React Flow canvas, display-label editing,
+validated tenant-local save/load and JSON import/export. Only the supported
+Researcher → Analyst → Reviewer template can run through the existing EAAP-019
+API. Returned citations, verdict and timeline appear beside completed-node highlights.
+Layouts do not change the fixed deterministic backend or enable arbitrary execution.
+[Demo, schema, focused checks and limitations](docs/tasks/EAAP-020.md).

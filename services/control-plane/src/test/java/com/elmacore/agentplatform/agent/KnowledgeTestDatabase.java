@@ -53,10 +53,10 @@ final class KnowledgeTestDatabase {
         assertThat(v2.migrate().migrationsExecuted).isEqualTo(3);
         var latest = Flyway.configure().dataSource(database.getJdbcUrl(), "eaap_migration", MIGRATION)
                 .schemas("platform").defaultSchema("platform").createSchemas(false).load();
-        assertThat(latest.migrate().migrationsExecuted).isEqualTo(6);
+        assertThat(latest.migrate().migrationsExecuted).isEqualTo(9);
         latest.validate();
         assertThat(latest.migrate().migrationsExecuted).isZero();
-        assertThat(latest.info().applied()).hasSize(9);
+        assertThat(latest.info().applied()).hasSize(12);
         properties.add("spring.datasource.url", database::getJdbcUrl);
         properties.add("spring.datasource.password", () -> RUNTIME);
         properties.add("spring.datasource.hikari.maximum-pool-size", () -> "2");
@@ -73,6 +73,13 @@ final class KnowledgeTestDatabase {
         return DriverManager.getConnection(database.getJdbcUrl(), settings);
     }
     static void deleteKeys() throws Exception { Files.deleteIfExists(PRIVATE); Files.deleteIfExists(PUBLIC); }
+    // Keys are shared by every IT using this helper, so their lifecycle is owned here rather than
+    // by one test class: a per-class @AfterAll would delete keys another class still needs.
+    static {
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try { deleteKeys(); } catch (Exception ignored) { }
+        }));
+    }
     private static KeyPair rsa() {
         try { var generator = KeyPairGenerator.getInstance("RSA"); generator.initialize(2048); return generator.generateKeyPair(); }
         catch (Exception error) { throw new IllegalStateException("Cannot generate test-only signing key", error); }

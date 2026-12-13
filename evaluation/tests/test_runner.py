@@ -1,6 +1,7 @@
 """Boundary and opt-in execution plumbing with test-only transports."""
 
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -175,6 +176,41 @@ class RunnerTest(unittest.TestCase):
         self.assertEqual(
             {c["check"] for c in load(DATASET)["cases"] if c["check"]}, CHECKS
         )
+
+
+class LocalModeControlsTest(unittest.TestCase):
+    def test_runtime_measurement_counts_execution_routes_and_bounds_logs(self):
+        from types import SimpleNamespace
+
+        from evaluation.local import runtime_dispatch_count
+
+        logs = (
+            b'agent-runtime | "POST /internal/executions HTTP/1.1" 200 OK\n'
+            b'runtime | "POST /internal/executions/conversation HTTP/1.1" 504 Timeout\n'
+            b'agent-runtime | "POST /internal/embeddings HTTP/1.1" 200 OK\n'
+        )
+        self.assertEqual(
+            2, runtime_dispatch_count(SimpleNamespace(compose=lambda _: logs))
+        )
+        with self.assertRaises(ValueError):
+            runtime_dispatch_count(
+                SimpleNamespace(compose=lambda _: b"x" * (1024 * 1024 + 1))
+            )
+
+    def test_local_generation_requires_explicit_opt_in_and_exact_model(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        from evaluation.local import run_local
+
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaises(ValueError):
+                run_local(SimpleNamespace(model="qwen3:8b"))
+        with patch.dict(os.environ, {"EAAP_EVAL_ALLOW_LOCAL": "true"}, clear=True):
+            with self.assertRaises(ValueError):
+                run_local(SimpleNamespace(model="arbitrary"))
+            with self.assertRaises(ValueError):
+                run_local(SimpleNamespace(model="qwen3:8b", max_attempts=17))
 
 
 if __name__ == "__main__":

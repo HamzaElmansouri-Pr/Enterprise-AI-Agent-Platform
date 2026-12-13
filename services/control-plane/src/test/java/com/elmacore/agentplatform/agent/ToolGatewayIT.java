@@ -49,7 +49,7 @@ class ToolGatewayIT {
     @BeforeEach void seed()throws Exception {
         runtime.calls.set(0);runtime.failure=null;runtime.model=ExecutionRuntime.MODEL;effects.fail.set(false);effects.sqlFail.set(false);
         try(var c=admin(DB);var s=c.createStatement()) {
-            s.execute("TRUNCATE platform.conversation_turns,platform.conversations,platform.tenant_access_audit,platform.tenant_invitations,platform.admissions_followup_tasks,platform.tool_approval_decisions,platform.tool_proposals,platform.agent_runs,platform.agent_run_daily_quota,platform.knowledge_chunks,platform.agent_documents,platform.knowledge_content,platform.knowledge_documents,platform.agent_configurations,platform.tenant_memberships,platform.users,platform.tenants");
+            s.execute("TRUNCATE platform.provider_credentials,platform.conversation_turns,platform.conversations,platform.tenant_access_audit,platform.tenant_invitations,platform.admissions_followup_tasks,platform.tool_approval_decisions,platform.tool_proposals,platform.agent_runs,platform.agent_run_daily_quota,platform.knowledge_chunks,platform.agent_documents,platform.knowledge_content,platform.knowledge_documents,platform.agent_configurations,platform.tenant_memberships,platform.users,platform.tenants");
             try(var p=c.prepareStatement("INSERT INTO platform.tenants(id,name) VALUES(?,'A'),(?,'B')")){p.setObject(1,A);p.setObject(2,B);p.executeUpdate();}
             for(UUID u:List.of(OWNER,ADMIN,MEMBER,B_OWNER,OUTSIDER)) {
                 try(var p=c.prepareStatement("INSERT INTO platform.users(id,email,password_hash) VALUES(?,?,'$argon2id$test-only-unused')")){p.setObject(1,u);p.setString(2,"u"+u+"@example.test");p.executeUpdate();}
@@ -245,7 +245,7 @@ class ToolGatewayIT {
         try(var c=source.getConnection();var s=c.createStatement()){
             for(String table:List.of("tool_proposals","tool_approval_decisions","admissions_followup_tasks")) {
                 try(var r=s.executeQuery("SELECT count(*) FROM platform."+table)){r.next();assertThat(r.getInt(1)).isZero();}
-                for(String sql:List.of("DELETE FROM platform."+table,"TRUNCATE platform."+table,"ALTER TABLE platform."+table+" DISABLE ROW LEVEL SECURITY"))assertThatThrownBy(()->s.execute(sql)).isInstanceOf(SQLException.class);
+                for(String sql:List.of("DELETE FROM platform."+table,"TRUNCATE platform.provider_credentials,platform."+table,"ALTER TABLE platform."+table+" DISABLE ROW LEVEL SECURITY"))assertThatThrownBy(()->s.execute(sql)).isInstanceOf(SQLException.class);
             }
             for(String sql:List.of("UPDATE platform.tool_proposals SET arguments='{}'","UPDATE platform.tool_proposals SET created_by=gen_random_uuid()","UPDATE platform.tool_approval_decisions SET decision='APPROVED'","UPDATE platform.admissions_followup_tasks SET title='changed'"))assertThatThrownBy(()->s.execute(sql)).isInstanceOf(SQLException.class);
             c.setAutoCommit(false);PostgresTenantContext.apply(c,B);try(var r=s.executeQuery("SELECT count(*) FROM platform.tool_proposals")){r.next();assertThat(r.getInt(1)).isZero();}c.rollback();

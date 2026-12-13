@@ -13,6 +13,12 @@ from evaluation.runner import execute
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    local = commands.add_parser("local")
+    local.add_argument("--model-dir", required=True)
+    local.add_argument("--relay-dir", required=True)
+    local.add_argument("--model", required=True)
+    local.add_argument("--max-attempts", type=int, required=True)
+    local.add_argument("--output", required=True)
     validate = commands.add_parser("validate")
     validate.add_argument("--dataset", required=True)
     run = commands.add_parser("run")
@@ -43,6 +49,20 @@ def main():
     comparison.add_argument("--output", required=True)
     args = parser.parse_args()
     try:
+        if args.command == "local":
+            from evaluation.local import run_local
+
+            report = run_local(args)
+            print(
+                json.dumps(
+                    {
+                        "status": report["status"],
+                        "localDispatches": report["executionRequestsDispatched"],
+                        "paidCalls": 0,
+                    }
+                )
+            )
+            return 0 if report["status"] == "COMPLETE" else 1
         if args.command == "validate":
             dataset = load(args.dataset)
             print(

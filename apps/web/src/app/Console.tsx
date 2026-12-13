@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import type { ApiClient } from "../api/client";
 import type { TenantContext } from "../api/contracts";
 import { TenantApi } from "../api/tenant";
@@ -9,7 +9,11 @@ import { Executions } from "../features/executions/Executions";
 import { Approvals } from "../features/approvals/Approvals";
 import { Conversations } from "../features/conversations/Conversations";
 import { Team } from "../features/team/Team";
+import { MultiAgentDemo } from "../features/executions/MultiAgentDemo";
+import { ToolDemo } from "../features/tools/ToolDemo";
 import { Tasks } from "../features/admissions/Tasks";
+import { ProviderSettings } from "../features/settings/ProviderSettings";
+const WorkflowBuilder = lazy(() => import("../features/workflows/WorkflowBuilder").then((module) => ({ default: module.WorkflowBuilder })));
 const pages = [
   ["dashboard", "Overview", "01"],
   ["agents", "Agents", "02"],
@@ -20,6 +24,10 @@ const pages = [
   ["tasks", "Follow-up tasks", "07"],
   ["team", "Team & Access", "08"],
   ["conversations", "Conversations", "09"],
+  ["settings", "Settings", "10"],
+  ["tools", "Three-tool demo", "11"],
+  ["multi-agent", "Multi-Agent Demo", "12"],
+  ["workflows", "Workflow Builder", "13"],
 ];
 export function Console({
   onContext,
@@ -64,16 +72,18 @@ export function Console({
         </div>
         <p className="nav-label">WORKSPACE</p>
         <nav aria-label="Workspace navigation">
-          {pages.map(([key, label, number]) => (
-            <button
-              key={key}
-              aria-current={page === key ? "page" : undefined}
-              onClick={() => setPage(key)}
-            >
-              <span aria-hidden="true">{number}</span>
-              {label}
-            </button>
-          ))}
+          {pages
+            .filter(([key]) => !["settings", "tools"].includes(key) || manager)
+            .map(([key, label, number]) => (
+              <button
+                key={key}
+                aria-current={page === key ? "page" : undefined}
+                onClick={() => setPage(key)}
+              >
+                <span aria-hidden="true">{number}</span>
+                {label}
+              </button>
+            ))}
         </nav>
         <div className="sidebar-footer">
           <span className="live-dot" /> Controlled operations
@@ -130,6 +140,14 @@ export function Console({
               onAcknowledge={onAcknowledge}
               pending={pendingTurns}
             />
+          ) : page === "workflows" ? (
+            <Suspense fallback={<p role="status">Loading workflow editor…</p>}><WorkflowBuilder api={api} /></Suspense>
+          ) : page === "multi-agent" ? (
+            <MultiAgentDemo api={api} />
+          ) : page === "tools" && manager ? (
+            <ToolDemo api={api} />
+          ) : page === "settings" && manager ? (
+            <ProviderSettings key={context.tenantId} api={api} />
           ) : page === "team" ? (
             <Team api={api} onContext={onContext} />
           ) : (

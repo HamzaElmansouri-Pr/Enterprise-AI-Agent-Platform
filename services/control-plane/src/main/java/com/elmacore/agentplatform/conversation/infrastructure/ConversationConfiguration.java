@@ -13,5 +13,5 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplicat
 @ConditionalOnWebApplication(type=ConditionalOnWebApplication.Type.SERVLET)
 public class ConversationConfiguration {
  @Bean ConversationStore conversationStore(DataSource source,RunStore runs,ObjectMapper mapper){return new JdbcConversationStore(source,runs,mapper);}
- @Bean Conversations conversations(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ConversationStore store,RunStore runs,Knowledge knowledge,ConversationRuntime runtime,ExecutionAdmission admission){return new Conversations(auth,tx,agents,store,runs,knowledge,runtime,admission);}
+ @Bean Conversations conversations(MembershipAuthorization auth,TenantTransactions tx,AgentStore agents,ConversationStore store,RunStore runs,Knowledge knowledge,ConversationRuntime runtime,ExecutionAdmission admission,ExecutionCredentials credentials){return new Conversations(auth,tx,agents,store,runs,knowledge,runtime,admission,credentials);}
 }

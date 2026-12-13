@@ -19,5 +19,6 @@ public interface KnowledgeStore {
     byte[] source(UUID tenant,UUID document);
     void ready(UUID tenant,UUID document,List<TextChunking.Chunk> chunks,List<EmbeddingVector> vectors);
     void failed(UUID tenant,UUID document,String code);
+    List<Match> lexical(UUID tenant,UUID agent,String query,int limit);
     List<Match> search(UUID tenant,UUID agent,EmbeddingVector query,int topK);
 }

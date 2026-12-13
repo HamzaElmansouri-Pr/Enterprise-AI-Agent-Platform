@@ -16,7 +16,7 @@ public class KnowledgeWiring {
     @Bean KnowledgeJobs knowledgeJobs(DataSource source) {return new JdbcKnowledgeJobs(source);}
     @Bean DocumentExtraction documentExtraction() {return new PdfBoxExtraction();}
     @Bean @ConditionalOnMissingBean(Embeddings.class) Embeddings embeddings(@Value("${EMBEDDING_URL:http://agent-runtime:8000}")String url,@Value("${EMBEDDING_SECRET:}")String secret,ObjectMapper mapper) {return new HttpEmbeddings(url,secret,mapper);}
-    @Bean Knowledge knowledge(MembershipAuthorization auth,TenantTransactions transactions,KnowledgeStore store,Embeddings embeddings) {return new Knowledge(auth,transactions,store,embeddings);}
+    @Bean Knowledge knowledge(MembershipAuthorization auth,TenantTransactions transactions,KnowledgeStore store,Embeddings embeddings,@Value("${KNOWLEDGE_EXECUTION_RETRIEVAL_MODE:DENSE}") com.elmacore.agentplatform.knowledge.domain.RetrievalMode mode) {return new Knowledge(auth,transactions,store,embeddings,mode);}
     @Bean KnowledgeProcessor processor(KnowledgeJobs jobs,KnowledgeStore store,DocumentExtraction extraction,Embeddings embeddings) {return new KnowledgeProcessor(jobs,store,extraction,embeddings);}
     @Bean(destroyMethod="close")
     @ConditionalOnProperty(name="knowledge.worker.enabled",havingValue="true")

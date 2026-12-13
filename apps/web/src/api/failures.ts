@@ -1,6 +1,7 @@
 export function safeFailure(code: string | null) {
   const allowed = [
     "MODEL_UNAVAILABLE",
+    "CONTEXT_LIMIT",
     "PROVIDER_TIMEOUT",
     "RUNTIME_UNAVAILABLE",
     "RUNTIME_FAILURE",

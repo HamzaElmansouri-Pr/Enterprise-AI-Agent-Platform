@@ -1,6 +1,6 @@
 # Backup and disaster recovery
 
-Scope: PostgreSQL 17, pgvector 0.8.7, Flyway V9 with reviewed V8 archive compatibility. [ADR 0011](../architecture/decisions/0011-operational-security-and-recovery.md) explains the encryption/ownership model. These commands never target development Compose. Restore is an administrative action for trusted archives, not an API capability.
+Scope: PostgreSQL 17, pgvector 0.8.7, Flyway V11 with reviewed V8/V9/V10 archive compatibility. [ADR 0011](../architecture/decisions/0011-operational-security-and-recovery.md) explains the encryption/ownership model. These commands never target development Compose. Restore is an administrative action for trusted archives, not an API capability.
 
 ## Key custody and backup
 
@@ -68,3 +68,28 @@ migrates development/customer data. See [EAAP-015](../tasks/EAAP-015.md).
 Restoring old data can resurrect approved post-snapshot revocations/erasures;
 reconcile under operator approval before reopening ingress. No deletion ledger
 or automatic reconciliation is implemented.
+
+
+## EAAP-016 model identity compatibility
+
+Current startup requires V10. Reviewed V8/V9/V10 manifests remain readable; the
+manifest's actual version is checked after restore with applications stopped.
+Explicitly migrate old archives through V10 before current startup. V10 expands
+only the run model-identity CHECK; no source, identity, RLS or approval/replay row
+is rewritten. Older binaries must not be assumed compatible with local model
+results. Preserve old archives and use a new independent empty cluster for the
+required compatibility rehearsal. See [EAAP-016](../tasks/EAAP-016.md).
+
+## Tenant Gemini credentials (V11)
+
+Current preflight requires V11. Reviewed V8–V11 manifests remain readable and
+retain their actual schema version. V11 adds tenant-scoped encrypted provider
+credentials and the Gemini run identity without rewriting developer data.
+Credential ciphertext is included in database snapshots; the external master key
+is deliberately excluded. Back it up separately under operator custody and verify
+that it decrypts a synthetic credential after restore. Never regenerate the master
+on restart or assume a restored database alone can recover saved credentials.
+See [Gemini operations](gemini-operations.md). The [V11 independent recovery evidence](../tasks/evidence/eaap-016/gemini-v11-recovery.json)
+records exact synthetic comparisons across 19 tables. A separate credential-row
+restore test verifies external-master decryption; neither establishes live Gemini
+quality. The earlier V10 report remains historical.

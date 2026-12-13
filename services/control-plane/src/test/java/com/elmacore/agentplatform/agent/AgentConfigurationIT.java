@@ -302,7 +302,7 @@ class AgentConfigurationIT {
         denied("UPDATE platform.agent_configurations SET tenant_id = '" + B + "' WHERE id = '" + AGENT_A + "'", "42501");
         denied("UPDATE platform.agent_configurations SET id = gen_random_uuid()", "42501");
         denied("UPDATE platform.agent_configurations SET created_at = CURRENT_TIMESTAMP", "42501");
-        for (String sql : List.of("DELETE FROM platform.agent_configurations", "TRUNCATE platform.agent_configurations",
+        for (String sql : List.of("DELETE FROM platform.agent_configurations", "TRUNCATE platform.provider_credentials,platform.agent_configurations",
                 "ALTER TABLE platform.agent_configurations DISABLE ROW LEVEL SECURITY", "DROP POLICY agents_tenant_read ON platform.agent_configurations",
                 "CREATE TABLE platform.forbidden_agent_table(id integer)", "SET ROLE eaap_migration")) denied(sql, "42501");
         try (var connection = source.getConnection(); var statement = connection.createStatement()) {

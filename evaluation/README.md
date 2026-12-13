@@ -24,3 +24,23 @@ Suites: `retrieval` runs 48 searches (44 with relevant-document labels); `securi
 Hosted mode is disabled by default, requires explicit CLI bounds, the exact existing model/provider and `EAAP_EVAL_ALLOW_HOSTED=true`. It uses only Spring conversation execution APIs; there is no second provider client. No paid hosted calls are authorized or needed for this milestone. See operations before explicitly authorizing a future experiment.
 
 Synthetic reports are safe to inspect, but runtime credentials/keys remain temporary and are never report fields. Do not commit arbitrary external reports. Committed examples below reports/ contain only this project's owned synthetic fixtures. Direct RLS checks remain in the existing real PostgreSQL Java integration suite; the CLI does not acquire runtime SQL authority.
+
+## Real local model evaluation
+
+EAAP-016 adds an explicit local experiment, separate from the unchanged core-v1
+offline benchmark. See [the local operations runbook](../docs/engineering/local-ollama-operations.md)
+for the installed-model digest, private host relay and resource prerequisites.
+
+```sh
+EAAP_EVAL_ALLOW_LOCAL=true python3 -m evaluation local \
+  --model qwen3:8b --max-attempts 18 \
+  --model-dir "$EMBEDDING_MODEL_DIR" --relay-dir "$OLLAMA_RELAY_DIR" \
+  --output /tmp/eaap-local-evaluation-new
+```
+
+The synthetic Atlas experiment includes actual Ask an Agent, persistent turns,
+follow-up, replay and inert proposal generation. It records local outputs and
+available token counts without hosted calls. Its blank review form uses the
+existing human rubric: schema/citation identity checks do not establish factual
+support, correct abstention or multilingual fluency. Never count model failures
+as correct abstentions. The default test suite requires no running model.

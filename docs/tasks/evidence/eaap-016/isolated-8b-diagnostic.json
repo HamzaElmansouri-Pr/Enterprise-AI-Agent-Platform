@@ -1,0 +1,66 @@
+{
+  "model": "qwen3:8b",
+  "caseId": "L02",
+  "comparison": "Same recorded Atlas evidence/question and existing graph; isolated native diagnostic, not application acceptance",
+  "messageSchemaBytes": 3463,
+  "evidenceCharacters": 2018,
+  "timeoutSeconds": 40,
+  "paidCalls": 0,
+  "explicitPreload": {
+    "httpStatus": 200,
+    "wallSeconds": 21.256446466999478,
+    "load_duration": null,
+    "prompt_eval_count": null,
+    "prompt_eval_duration": null,
+    "eval_count": null,
+    "eval_duration": null,
+    "done_reason": "load",
+    "done": true
+  },
+  "warmChat": {
+    "errorCategory": "ReadTimeout",
+    "wallSeconds": 40.04105894499844
+  },
+  "requestVariant": "Single-turn existing graph with the L02 question and same six recorded passages; prior L02 used the conversation graph with empty history.",
+  "environment": {
+    "ollamaVersion": "0.34.4",
+    "concurrentHeavyExperiments": 0,
+    "availableRamBefore": "approximately 10 GiB",
+    "availableRamAfter": "approximately 5 GiB",
+    "loadedMemoryBytes": 6662882590,
+    "sizeVramBytes": 0,
+    "contextLength": 8192,
+    "swapUsedAfter": "approximately 4.0 GiB",
+    "oneSecondSwapSampleKiBPerSecond": {
+      "in": 72,
+      "out": 0
+    },
+    "sampleLimitation": "One vmstat interval, not a sustained paging profile."
+  },
+  "priorConversationPromptSizes": [
+    {
+      "caseId": "L01",
+      "evidenceCharacters": 1889,
+      "messageSchemaBytes": 3497,
+      "method": "Reconstructed saved synthetic conversation input, empty history; no model invocation"
+    },
+    {
+      "caseId": "L02",
+      "evidenceCharacters": 2018,
+      "messageSchemaBytes": 3700,
+      "method": "Reconstructed saved synthetic conversation input, empty history; no model invocation"
+    },
+    {
+      "caseId": "L03",
+      "evidenceCharacters": 1889,
+      "messageSchemaBytes": 3488,
+      "method": "Reconstructed saved synthetic conversation input, empty history; no model invocation"
+    },
+    {
+      "caseId": "L04",
+      "evidenceCharacters": 1973,
+      "messageSchemaBytes": 3652,
+      "method": "Reconstructed saved synthetic conversation input, empty history; no model invocation"
+    }
+  ]
+}

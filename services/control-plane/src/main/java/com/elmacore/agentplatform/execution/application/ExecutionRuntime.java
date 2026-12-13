@@ -16,4 +16,5 @@ public interface ExecutionRuntime {
         @Override public String toString(){return "ExecutionResponse[redacted]";}
     }
     Response execute(Request request);
+    default Response execute(Request request,String credential) {if(!credential.isEmpty())throw new com.elmacore.agentplatform.execution.domain.RunFailure("MODEL_UNAVAILABLE",503);return execute(request);}
 }

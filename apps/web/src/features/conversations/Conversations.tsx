@@ -403,7 +403,7 @@ function Chat({
         <Confirm
           title={
             confirm === "send"
-              ? "Send to hosted provider?"
+              ? "Send to the configured provider?"
               : "Close this conversation?"
           }
           confirm={confirm === "send" ? "Send message" : "Close conversation"}

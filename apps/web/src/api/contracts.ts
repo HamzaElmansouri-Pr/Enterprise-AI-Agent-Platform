@@ -102,7 +102,15 @@ export const matchContract = object({
   score: number,
   sourcePage: nullable(integer),
 });
-export const searchContract = object({ results: array(matchContract, 10) });
+export type RetrievalMode = "DENSE" | "LEXICAL" | "HYBRID";
+export const searchContract = object({
+  results: array(matchContract, 10),
+  mode: (v: unknown) =>
+    v === undefined ? ("DENSE" as const) : choice("DENSE", "LEXICAL", "HYBRID")(v),
+  rerankingStatus: (v: unknown) => (v === undefined ? "DISABLED" : text(v)),
+  latencyMs: (v: unknown) => (v === undefined ? null : number(v)),
+  candidateCount: (v: unknown) => (v === undefined ? null : integer(v)),
+});
 export type Match = ReturnType<typeof matchContract>;
 const citationContract = object({
   documentId: uuid,
@@ -228,3 +236,65 @@ export const acceptedContract = object({
 });
 export type AcceptedInvitation = ReturnType<typeof acceptedContract>;
 export const completedContract = object({ completed: bool });
+
+export const providerStatusContract = object({
+  provider: choice("gemini"),
+  model: choice("gemini-3.1-flash-lite"),
+  configured: bool,
+  storageAvailable: bool,
+  updatedAt: nullable(date),
+});
+export type ProviderStatus = ReturnType<typeof providerStatusContract>;
+
+export const toolDescriptionContract = object({
+  name: text,
+  version: integer,
+  description: text,
+  readOnly: bool,
+  approvalRequired: bool,
+  approvalPolicy: text,
+  timeoutMs: integer,
+});
+export const toolDemoContract = object({
+  planning: choice("DETERMINISTIC_NO_LLM"),
+  traceId: uuid,
+  steps: array(object({
+    tool: text,
+    toolVersion: (v: unknown) => v === undefined ? 1 : integer(v),
+    status: text,
+    durationMs: number,
+    states: (v: unknown) => v === undefined ? [] : array(text, 8)(v),
+    proposedArguments: (v: unknown) => v ?? null,
+  }), 3),
+  passages: array(matchContract, 3),
+  total: text,
+  proposalId: uuid,
+  taskId: nullable(uuid),
+  status: choice("PENDING_APPROVAL", "APPROVED", "REJECTED", "EXECUTING", "SUCCEEDED", "FAILED"),
+});
+export type ToolDemoResult = ReturnType<typeof toolDemoContract>;
+
+const specialistFindingContract = object({ text, sourceIds: array(text, 3) });
+export const multiAgentContract = object({
+  workflow: object({
+    requestId: uuid,
+    mode: choice("DETERMINISTIC"),
+    researcherOutput: array(specialistFindingContract, 3),
+    analystOutput: object({ findings: array(specialistFindingContract, 3), uncertainty: array(text, 3) }),
+    reviewerFeedback: object({ verdict: choice("PASS", "NEEDS_REVISION"), issues: array(text, 6) }),
+    finalAnswer: text,
+    sourceIds: array(text, 3),
+    complete: bool,
+    revisionCount: integer,
+    currentStep: choice("END"),
+    trace: array(object({ role: choice("Researcher", "Analyst", "Reviewer"), revision: integer, status: text, sourceIds: array(text, 9) }), 5),
+  }),
+  citations: (value: unknown) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) invalid();
+    const entries = Object.entries(value as Record<string, unknown>);
+    if (entries.length > 3 || entries.some(([id]) => !/^S[1-3]$/.test(id))) invalid();
+    return Object.fromEntries(entries.map(([id, citation]) => [id, citationContract(citation)]));
+  },
+  durationMs: integer,
+});
+export type MultiAgentResult = ReturnType<typeof multiAgentContract>;

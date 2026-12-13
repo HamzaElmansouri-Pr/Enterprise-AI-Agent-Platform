@@ -1,3 +1,4 @@
+import { ToolDemo } from "../tools/ToolDemo";
 import { FailureNotice } from "../../components/FailureNotice";
 import { useState } from "react";
 import { ApiError } from "../../api/client";
@@ -31,6 +32,7 @@ export function Executions({
     [runId, setRunId] = useState(""),
     [confirm, setConfirm] = useState(false);
   const action = useAction();
+  const [showTools, setShowTools] = useState(false);
   function start() {
     setConfirm(false);
     onAcknowledge();
@@ -52,6 +54,8 @@ export function Executions({
         title="Ask an agent"
         description="A single-turn answer grounded in the selected agent’s knowledge."
       />
+      <button type="button" onClick={() => setShowTools(!showTools)}>{showTools ? "Hide tool demo" : "Show simulated tool workflow"}</button>
+      {showTools && <ToolDemo api={api} />}
       <form
         className="card form-width"
         onSubmit={(e) => {
@@ -113,7 +117,7 @@ export function Executions({
       )}
       {confirm && (
         <Confirm
-          title="Run a hosted execution?"
+          title="Run with the configured provider?"
           confirm="Run question"
           busy={action.busy}
           onCancel={() => setConfirm(false)}

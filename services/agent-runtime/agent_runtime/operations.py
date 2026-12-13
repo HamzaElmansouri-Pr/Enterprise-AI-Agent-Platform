@@ -76,6 +76,10 @@ def validate_pilot():
                 raise ValueError()
         from agent_runtime.execution.provider import MODEL
 
+        if os.environ.get("EXECUTION_PROVIDER", "openai") != "openai" or any(
+            name.startswith("OLLAMA_") for name in os.environ
+        ):
+            raise ValueError()
         mode = os.environ.get("EAAP_PROVIDER_MODE")
         if mode == "disabled":
             if secret("OPENAI_API_KEY") or os.environ.get("EXECUTION_MODEL"):

@@ -16,10 +16,13 @@ public final class AgentRuns {
     private final RunStore store;
     private final ExecutionRuntime runtime;
     private final ExecutionAdmission admission;
+    private final ExecutionCredentials credentials;
     public AgentRuns(MembershipAuthorization authorization,TenantTransactions transactions,AgentStore agents,
-                     Knowledge knowledge,RunStore store,ExecutionRuntime runtime,ExecutionAdmission admission) {
+                     Knowledge knowledge,RunStore store,ExecutionRuntime runtime,ExecutionAdmission admission) {this(authorization,transactions,agents,knowledge,store,runtime,admission,ExecutionCredentials.NONE);}
+    public AgentRuns(MembershipAuthorization authorization,TenantTransactions transactions,AgentStore agents,
+                     Knowledge knowledge,RunStore store,ExecutionRuntime runtime,ExecutionAdmission admission,ExecutionCredentials credentials) {
         this.authorization=authorization;this.transactions=transactions;this.agents=agents;
-        this.knowledge=knowledge;this.store=store;this.runtime=runtime;this.admission=admission;
+        this.knowledge=knowledge;this.store=store;this.runtime=runtime;this.admission=admission;this.credentials=credentials;
     }
     private AgentConfiguration agent(UUID tenant,UUID id,boolean draft) {
         var agent=agents.find(tenant,id).orElseThrow(AgentNotFound::new);
@@ -48,7 +51,7 @@ public final class AgentRuns {
             run=id;
             if(matches.isEmpty()) throw new RunFailure("INSUFFICIENT_KNOWLEDGE",422);
             var context=GroundedAnswer.prepare(matches);
-            var output=runtime.execute(new ExecutionRuntime.Request(id,correlation,config.details().systemInstructions(),input.message(),context.passages()));
+            var output=runtime.execute(new ExecutionRuntime.Request(id,correlation,config.details().systemInstructions(),input.message(),context.passages()),credentials.forTenant(user,tenant));
             var result=GroundedAnswer.result(id,agent,elapsed(started),output,context);
             terminal(user,tenant,agent,result);
             return result;

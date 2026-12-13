@@ -1,0 +1,770 @@
+{
+  "paidProviderCalls": 0,
+  "checks": {
+    "databaseAbsentAtStartup": "pass",
+    "sourceDiscoveryExcludesOtherTenant": "pass",
+    "httpsBusinessFlows": "pass",
+    "sourceLogRedaction": "pass",
+    "nonemptyPublicExtensionCustomSchemaRejected": "pass",
+    "missingTargetRoleRejected": "pass",
+    "interruptedRestoreTransactionRolledBack": "pass",
+    "sourceClusterRestoreRejected": "pass",
+    "independentClusterExactRows": "pass",
+    "restoredDiscoveryAndNarrowIdentityPrivileges": "pass",
+    "restoredAuthenticationKnowledgeHistoryApprovals": "pass",
+    "httpsIngressHeadersPrivateEndpoints": "pass",
+    "missingSecretInvalidJwtRejected": "pass",
+    "failedMigrationPreservesSchema": "pass",
+    "runtimeOutageCoreIdentityAvailable": "pass",
+    "unhealthyContainerObserved": "pass",
+    "databaseInterruptionReadinessRecovery": "pass",
+    "runtimeForcedRlsWithoutContext": "pass",
+    "controlledRestartPersistentIdentity": "pass",
+    "restoredLogRedaction": "pass"
+  },
+  "identityIngress": {
+    "topology": "Non-root helper sharing only Nginx network namespace; bound loopback /8 TCP sources, verified TLS. Separate ingress-only helper tests private network denial. No forwarded identity or random-address assumption.",
+    "checks": {
+      "independentPeerBuckets": "pass",
+      "sixLegitimateLoginsOnePeer": "pass",
+      "twoLegitimateClientsConcurrent": "pass",
+      "spoofHeaders": "pass",
+      "staticRequestsUnthrottled": "pass",
+      "globalBudget": "pass",
+      "concurrency": "pass",
+      "nginxRestartResets": "pass",
+      "springRestartResets": "pass"
+    },
+    "unauthorizedNetwork": {
+      "control-plane:8080": "denied",
+      "control-plane:9090": "denied",
+      "agent-runtime:8000": "denied",
+      "postgres:5432": "denied"
+    },
+    "legitimateSuccesses": 8,
+    "legitimateFalseThrottles": 0,
+    "expectedIdentityContentionThrottles": 1,
+    "expectedHashOverloadThrottles": 6,
+    "workloadObservations": {
+      "sequentialLegitimate": {
+        "count": 6,
+        "successfulLogins": 6,
+        "statuses": {
+          "200": 6
+        },
+        "medianMs": 323.51083349931287,
+        "p95Ms": null
+      },
+      "concurrentLegitimateWithinCap": {
+        "count": 2,
+        "successfulLogins": 2,
+        "statuses": {
+          "200": 2
+        },
+        "medianMs": 732.4343754999063,
+        "p95Ms": null
+      },
+      "sameIdentityContention": {
+        "count": 2,
+        "successfulLogins": 1,
+        "statuses": {
+          "429": 1,
+          "200": 1
+        },
+        "medianMs": 520.7150189999084,
+        "p95Ms": null
+      },
+      "distinctIdentityHashOverload": {
+        "count": 8,
+        "successfulLogins": 0,
+        "statuses": {
+          "429": 6,
+          "401": 2
+        },
+        "medianMs": 249.0406790002453,
+        "p95Ms": null
+      },
+      "wrongAndUnknown": {
+        "count": 2,
+        "successfulLogins": 0,
+        "statuses": {
+          "401": 2
+        },
+        "medianMs": 333.1051015002231,
+        "p95Ms": null
+      }
+    },
+    "successfulLoginsAcrossAllScenarios": 11,
+    "statusDistribution": {
+      "200": 23,
+      "400": 25,
+      "429": 14,
+      "403": 1,
+      "401": 4
+    },
+    "rejectedByLayer": {
+      "ingress": 6,
+      "application": 8
+    },
+    "peakHashConcurrency": 2,
+    "counters": {
+      "EXECUTION_FAILED": 0,
+      "EXECUTION_RECOVERED": 0,
+      "EXECUTION_SUCCEEDED": 0,
+      "KNOWLEDGE_FAILED": 0,
+      "LOGIN_GLOBAL_LIMITED": 0,
+      "LOGIN_HASH_BUSY": 6,
+      "LOGIN_HASH_PEAK": 2,
+      "LOGIN_IDENTITY_BUSY": 1,
+      "RATE_LIMITED": 7,
+      "REQUEST_DENIED": 4,
+      "REQUEST_FAILED": 0,
+      "REQUEST_OK": 4,
+      "TOOL_FAILED": 0
+    },
+    "latencyMs": {
+      "samples": 67,
+      "median": 38.713033000021824,
+      "p95": 731.7436880002788
+    },
+    "samples": [
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 882.7173270001367
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 478.0819120005617
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 233.8852799985034
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 211.10727499944915
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 413.13638700012234
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 179.10712599950784
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 46.1551740008872
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 38.713033000021824
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 20.803900999453617
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 17.55661199968017
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 429,
+        "layer": "ingress",
+        "retryAfter": "6",
+        "validToken": false,
+        "ms": 31.950504999258555
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 429,
+        "layer": "ingress",
+        "retryAfter": "6",
+        "validToken": false,
+        "ms": 9.57238800037885
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 429,
+        "layer": "ingress",
+        "retryAfter": "6",
+        "validToken": false,
+        "ms": 8.628059998954996
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 429,
+        "layer": "ingress",
+        "retryAfter": "6",
+        "validToken": false,
+        "ms": 8.671200999742723
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 429,
+        "layer": "ingress",
+        "retryAfter": "6",
+        "validToken": false,
+        "ms": 27.84205499847303
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 429,
+        "layer": "ingress",
+        "retryAfter": "6",
+        "validToken": false,
+        "ms": 7.263896000949899
+      },
+      {
+        "source": "127.0.0.3",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 125.40044699926511
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 20.9625480001705
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 6.563025001014466
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 46.650441001474974
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 9.096346999285743
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 9.425893000297947
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 9.79916199867148
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 8.695366999745602
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 9.697411000161082
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 8.757391999097308
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 9.217123000780703
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 8.997842998724082
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 7.799658998919767
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 403,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 49.4115490000695
+      },
+      {
+        "source": "127.0.0.2",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 89.73871399939526
+      },
+      {
+        "source": "127.0.1.1",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 126.7837139985204
+      },
+      {
+        "source": "127.0.1.2",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 18.57253399975889
+      },
+      {
+        "source": "127.0.1.3",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 70.14375499966263
+      },
+      {
+        "source": "127.0.1.4",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 15.375961000245297
+      },
+      {
+        "source": "127.0.1.5",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 23.42925499942794
+      },
+      {
+        "source": "127.0.1.6",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 63.38527499974589
+      },
+      {
+        "source": "127.0.1.7",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 20.540538000204833
+      },
+      {
+        "source": "127.0.1.8",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 72.32286500038754
+      },
+      {
+        "source": "127.0.1.9",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 21.884392999709235
+      },
+      {
+        "source": "127.0.1.10",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 14.514988999508205
+      },
+      {
+        "source": "127.0.1.11",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 14.328049001051113
+      },
+      {
+        "source": "127.0.1.12",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 57.713738999154884
+      },
+      {
+        "source": "127.0.1.13",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 14.631267000368098
+      },
+      {
+        "source": "127.0.1.14",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 15.595371000017622
+      },
+      {
+        "source": "127.0.1.15",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 20.910911000100896
+      },
+      {
+        "source": "127.0.1.16",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 48.00861299918324
+      },
+      {
+        "source": "127.0.1.17",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 21.088764000523952
+      },
+      {
+        "source": "127.0.1.18",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 16.469387999677565
+      },
+      {
+        "source": "127.0.1.19",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 15.674119000323117
+      },
+      {
+        "source": "127.0.1.20",
+        "status": 400,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 45.515847001297516
+      },
+      {
+        "source": "127.0.1.21",
+        "status": 429,
+        "layer": "application",
+        "retryAfter": "60",
+        "validToken": false,
+        "ms": 26.768936000735266
+      },
+      {
+        "source": "127.0.2.1",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 867.2702069998195
+      },
+      {
+        "source": "127.0.2.2",
+        "status": 401,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 442.7405619990168
+      },
+      {
+        "source": "127.0.2.3",
+        "status": 401,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 223.4696410014294
+      },
+      {
+        "source": "127.0.2.4",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 733.1250629995338
+      },
+      {
+        "source": "127.0.2.5",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 731.7436880002788
+      },
+      {
+        "source": "127.0.4.1",
+        "status": 429,
+        "layer": "application",
+        "retryAfter": "60",
+        "validToken": false,
+        "ms": 379.8961190004775
+      },
+      {
+        "source": "127.0.4.2",
+        "status": 200,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": true,
+        "ms": 661.5339189993392
+      },
+      {
+        "source": "127.0.3.1",
+        "status": 429,
+        "layer": "application",
+        "retryAfter": "60",
+        "validToken": false,
+        "ms": 250.46089199895505
+      },
+      {
+        "source": "127.0.3.2",
+        "status": 429,
+        "layer": "application",
+        "retryAfter": "60",
+        "validToken": false,
+        "ms": 247.16091499976756
+      },
+      {
+        "source": "127.0.3.3",
+        "status": 429,
+        "layer": "application",
+        "retryAfter": "60",
+        "validToken": false,
+        "ms": 247.62046600153553
+      },
+      {
+        "source": "127.0.3.4",
+        "status": 429,
+        "layer": "application",
+        "retryAfter": "60",
+        "validToken": false,
+        "ms": 242.8702239994891
+      },
+      {
+        "source": "127.0.3.5",
+        "status": 401,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 511.3142369991692
+      },
+      {
+        "source": "127.0.3.6",
+        "status": 401,
+        "layer": "",
+        "retryAfter": "",
+        "validToken": false,
+        "ms": 513.0735510010709
+      },
+      {
+        "source": "127.0.3.7",
+        "status": 429,
+        "layer": "application",
+        "retryAfter": "60",
+        "validToken": false,
+        "ms": 297.8394949986978
+      },
+      {
+        "source": "127.0.3.8",
+        "status": 429,
+        "layer": "application",
+        "retryAfter": "60",
+        "validToken": false,
+        "ms": 225.98186300092493
+      }
+    ]
+  },
+  "backup": {
+    "bytes": 164607,
+    "sha256": "6b02232abf5869865bf8941c6143459e18e96afaaa6eaa687978ee5f3a513d80",
+    "durationSeconds": 0.4092914410011872,
+    "format": "CMS-AuthEnvelopedData-AES-256-GCM-RSA-OAEP-SHA256-v1"
+  },
+  "restoreSeconds": 1.6258597140003985,
+  "tables": {
+    "admissions_followup_tasks": {
+      "rows": 1,
+      "sha256": "87c0949037ea1dde99401b2197334071e6fe3e63a6e16d26927f705ceb0720c3"
+    },
+    "agent_configurations": {
+      "rows": 1,
+      "sha256": "a71d8d9361ebacf6210d88b07e2cab2c3723a9de7322e74b68cda4780aeefe26"
+    },
+    "agent_documents": {
+      "rows": 1,
+      "sha256": "5f56a45cb5caa5676d519130ab5eacd254c79d85f7b8cb896aed5f0fdf5aaadd"
+    },
+    "agent_run_daily_quota": {
+      "rows": 1,
+      "sha256": "6685d18d84df447cbd15d0ec9e7003283d8608a229969ee9bcd8f70aed9af954"
+    },
+    "agent_runs": {
+      "rows": 1,
+      "sha256": "8331f23081b27e3a2fb98b23ecd4aa93afff48ed8888aaac6ef6cf5d22f8647d"
+    },
+    "conversation_turns": {
+      "rows": 1,
+      "sha256": "2738ee88b989ddf7108f833362e982a5cebd0fe9f43083205f8d591b0ed05dcb"
+    },
+    "conversations": {
+      "rows": 1,
+      "sha256": "f9223f2d524a60c7b3d98728a3b3637f57565ce3448006221a96f382dfa86570"
+    },
+    "flyway_schema_history": {
+      "rows": 10,
+      "sha256": "ad81da43f07c87bb6199503e2188a3cb4bf0fcd80eb4dde24c6ed574b37ac844"
+    },
+    "knowledge_chunks": {
+      "rows": 1,
+      "sha256": "e558851c7456497be37b1a47f282afa8506a8235425b7daa1035de9ccd53acc2"
+    },
+    "knowledge_content": {
+      "rows": 1,
+      "sha256": "d75cf4e937d986cd489d9bea75c111ad47ec35f6d8b4cf47d4903b4b5f159804"
+    },
+    "knowledge_documents": {
+      "rows": 1,
+      "sha256": "c2fb6616e39d2900fe2e873e3d4721eb242bc32d5686863b29510538361d6a09"
+    },
+    "tenant_access_audit": {
+      "rows": 4,
+      "sha256": "fc3e12e01758310948c03d778f444da28530475783add616c530dbba995ddf53"
+    },
+    "tenant_invitations": {
+      "rows": 2,
+      "sha256": "6cc2288e4db5190bae4ad91cfcd873dcd014dcfb5c4fa1a41ee8326090de71a1"
+    },
+    "tenant_memberships": {
+      "rows": 4,
+      "sha256": "ec152cbe73c212dbf166768c65ecfe3191fa784008d2b6b98b09be1f5ad5fad9"
+    },
+    "tenants": {
+      "rows": 2,
+      "sha256": "68b517bf079a88aaddf0db534d1b3d1add952ff0ac4fb372696b5988195c3f1f"
+    },
+    "tool_approval_decisions": {
+      "rows": 1,
+      "sha256": "3c6f1f4c77f73b10909ff13a455d82add08552afa2c2dddd0bd227f2bfecd0a0"
+    },
+    "tool_proposals": {
+      "rows": 1,
+      "sha256": "29d9a4bd8a93fc6ef38622b3b5383203579e865fd0b6827c3595407df2929a71"
+    },
+    "users": {
+      "rows": 4,
+      "sha256": "1fbecdf7b390b9e1ead58c5320244c1d7fa460f6f980a7461eb4ec8612c8cc8e"
+    }
+  },
+  "operations": {
+    "uptimeSeconds": 5,
+    "counters": {
+      "EXECUTION_FAILED": 0,
+      "EXECUTION_RECOVERED": 0,
+      "EXECUTION_SUCCEEDED": 0,
+      "KNOWLEDGE_FAILED": 0,
+      "LOGIN_GLOBAL_LIMITED": 0,
+      "LOGIN_HASH_BUSY": 0,
+      "LOGIN_HASH_PEAK": 0,
+      "LOGIN_IDENTITY_BUSY": 0,
+      "RATE_LIMITED": 0,
+      "REQUEST_DENIED": 0,
+      "REQUEST_FAILED": 0,
+      "REQUEST_OK": 1,
+      "TOOL_FAILED": 0
+    },
+    "revision": "04672591927245a3a143d5f19a5df0f86842d0ec"
+  },
+  "durationSeconds": 532.2491768769996
+}

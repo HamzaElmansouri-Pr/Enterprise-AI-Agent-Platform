@@ -78,3 +78,13 @@ guided onboarding and controlled pilot preparation. It does not authorize paid
 inference, deletion or EAAP-016; independent review remains required.
 
 EAAP-000–013 are accepted. [Implementation and verification evidence](EAAP-014.md) covers the fictional Atlas Learning Center, reproducible HTTPS Chromium workflows, local retrieval, bounded synthetic model contracts, persisted approval/execution and focused demonstrated UX fixes. [ADR 0013](../architecture/decisions/0013-business-pilot-and-product-validation.md) preserves existing boundaries. Independent product, architecture and security review is required; no EAAP-015 or paid-provider experiment is authorized.
+
+- [EAAP-016 — Gemini inference and tenant Settings](EAAP-016.md)
+
+- [EAAP-017 — Advanced RAG retrieval](EAAP-017.md): stacked on unmerged EAAP-016; independent review required.
+
+- [EAAP-018 — Three typed tools and deterministic demo](EAAP-018.md): portfolio MVP; pending independent review.
+
+- [EAAP-019 — Multi-agent orchestration MVP](EAAP-019.md): real bounded LangGraph, deterministic specialists; stacked on EAAP-018, pending independent review.
+
+- [EAAP-020 — Visual Workflow Builder MVP](EAAP-020.md): local layout editing and validation over the existing fixed EAAP-019 runtime; pending review.

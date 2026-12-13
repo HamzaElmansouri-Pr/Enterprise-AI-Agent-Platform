@@ -48,7 +48,7 @@ class ControlledAgentExecutionIT {
     @BeforeEach void seed()throws Exception {
         runtime.reset();
         try(var c=admin(DB);var s=c.createStatement()) {
-            s.execute("TRUNCATE platform.conversation_turns,platform.conversations,platform.tenant_access_audit,platform.tenant_invitations,platform.admissions_followup_tasks,platform.tool_approval_decisions,platform.tool_proposals,platform.agent_runs,platform.agent_run_daily_quota,platform.knowledge_chunks,platform.agent_documents,platform.knowledge_content,platform.knowledge_documents,platform.agent_configurations,platform.tenant_memberships,platform.users,platform.tenants");
+            s.execute("TRUNCATE platform.provider_credentials,platform.conversation_turns,platform.conversations,platform.tenant_access_audit,platform.tenant_invitations,platform.admissions_followup_tasks,platform.tool_approval_decisions,platform.tool_proposals,platform.agent_runs,platform.agent_run_daily_quota,platform.knowledge_chunks,platform.agent_documents,platform.knowledge_content,platform.knowledge_documents,platform.agent_configurations,platform.tenant_memberships,platform.users,platform.tenants");
             try(var p=c.prepareStatement("INSERT INTO platform.tenants(id,name) VALUES(?,'A'),(?,'B')")){p.setObject(1,A);p.setObject(2,B);p.executeUpdate();}
             for(UUID u:List.of(OWNER,ADMIN,MEMBER,B_OWNER,OUTSIDER)) {
                 try(var p=c.prepareStatement("INSERT INTO platform.users(id,email,password_hash) VALUES(?,?,'$argon2id$test-only-unused')")){p.setObject(1,u);p.setString(2,"u"+u+"@example.test");p.executeUpdate();}
@@ -89,6 +89,14 @@ class ControlledAgentExecutionIT {
         assertThat(attempts()).isEqualTo(3);assertThat(runtime.calls.get()).isEqualTo(3);
         assertThat(runtime.last.instructions()).isEqualTo("Stored instructions");
         assertThat(logs.getAll()).doesNotContain(PRIVATE,"Bounded fixture answer");
+    }
+    @Test void localModelResultPersistsWithRealCitationAndCreatorIsolation() throws Exception {
+        UUID doc=ready(OWNER,A,AGENT_A,PRIVATE); runtime.model=ExecutionModels.OLLAMA;
+        var result=execute(OWNER);
+        assertThat(result.modelId()).isEqualTo(ExecutionModels.OLLAMA);
+        assertThat(result.citations().getFirst().documentId()).isEqualTo(doc);
+        assertThat(runs.get(OWNER,A,AGENT_A,result.runId()).modelId()).isEqualTo(ExecutionModels.OLLAMA);
+        assertThatThrownBy(()->runs.get(ADMIN,A,AGENT_A,result.runId())).isInstanceOf(RunFailure.class);
     }
     @Test void authorizationRevocationAndAgentLifecycleAreEnforced()throws Exception {
         ready(OWNER,A,AGENT_A,PRIVATE);
@@ -199,7 +207,7 @@ class ControlledAgentExecutionIT {
         assertThat(tx.execute(auth.authorize(OWNER,A),()->store.finish(A,AGENT_A,OWNER,result))).isFalse();
         try(var c=source.getConnection();var s=c.createStatement()) {
             try(var r=s.executeQuery("SELECT count(*) FROM platform.agent_runs")){r.next();assertThat(r.getInt(1)).isZero();}
-            for(String sql:List.of("DELETE FROM platform.agent_runs","TRUNCATE platform.conversation_turns,platform.conversations,platform.tenant_access_audit,platform.tenant_invitations,platform.admissions_followup_tasks,platform.tool_approval_decisions,platform.tool_proposals,platform.agent_runs","UPDATE platform.agent_runs SET question='bad'","UPDATE platform.agent_runs SET user_id=gen_random_uuid()","ALTER TABLE platform.agent_runs DISABLE ROW LEVEL SECURITY")) {
+            for(String sql:List.of("DELETE FROM platform.agent_runs","TRUNCATE platform.provider_credentials,platform.conversation_turns,platform.conversations,platform.tenant_access_audit,platform.tenant_invitations,platform.admissions_followup_tasks,platform.tool_approval_decisions,platform.tool_proposals,platform.agent_runs","UPDATE platform.agent_runs SET question='bad'","UPDATE platform.agent_runs SET user_id=gen_random_uuid()","ALTER TABLE platform.agent_runs DISABLE ROW LEVEL SECURITY")) {
                 assertThatThrownBy(()->s.execute(sql)).isInstanceOf(SQLException.class).satisfies(e->assertThat(((SQLException)e).getSQLState()).isEqualTo("42501"));
             }
             c.setAutoCommit(false);PostgresTenantContext.apply(c,B);
@@ -267,13 +275,14 @@ class ControlledAgentExecutionIT {
     static final class FakeRuntime implements ExecutionRuntime {
         final AtomicInteger calls=new AtomicInteger();volatile Request last;volatile List<String> refs;
         volatile RunFailure failure;volatile CountDownLatch entered,release;volatile Runnable afterCall;volatile RunResult.Usage usage;
-        void reset(){calls.set(0);last=null;refs=List.of("S1");failure=null;entered=null;release=null;afterCall=null;usage=new RunResult.Usage(37,9);}
+        String model=MODEL;
+        void reset(){model=MODEL;calls.set(0);last=null;refs=List.of("S1");failure=null;entered=null;release=null;afterCall=null;usage=new RunResult.Usage(37,9);}
         @Override public Response execute(Request request){
             assertThat(org.springframework.transaction.support.TransactionSynchronizationManager.isActualTransactionActive()).isFalse();
             last=request;calls.incrementAndGet();
             if(entered!=null){entered.countDown();try{if(!release.await(10,TimeUnit.SECONDS))throw new AssertionError("release timeout");}catch(InterruptedException e){Thread.currentThread().interrupt();throw new IllegalStateException(e);}}
             if(afterCall!=null)afterCall.run();if(failure!=null)throw failure;
-            return new Response("Bounded fixture answer",refs,MODEL,usage);
+            return new Response("Bounded fixture answer",refs,model,usage);
         }
     }
 }

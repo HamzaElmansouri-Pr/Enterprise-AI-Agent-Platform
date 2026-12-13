@@ -49,16 +49,18 @@ public class KnowledgeController {
     public KnowledgeDocument remove(@PathVariable UUID tenantId,@PathVariable UUID documentId,@PathVariable UUID agentId,@AuthenticationPrincipal Jwt jwt,HttpServletRequest request)throws IOException {
         noBody(request);return knowledge.associate(UUID.fromString(jwt.getSubject()),tenantId,documentId,agentId,true);
     }
-    public record Search(String query,Integer topK) { @Override public String toString(){return "KnowledgeSearch[redacted]";} }
+    public record Search(String query,Integer topK,RetrievalMode mode,Boolean rerank) { @Override public String toString(){return "KnowledgeSearch[redacted]";} }
     public record Results(List<KnowledgeStore.Match> results) { @Override public String toString(){return "KnowledgeResults[redacted]";} }
     @PostMapping(value="/agents/{agentId}/knowledge/search",consumes=MediaType.APPLICATION_JSON_VALUE)
-    public Results search(@PathVariable UUID tenantId,@PathVariable UUID agentId,@AuthenticationPrincipal Jwt jwt,HttpServletRequest request)throws IOException {
+    public Knowledge.SearchResult search(@PathVariable UUID tenantId,@PathVariable UUID agentId,@AuthenticationPrincipal Jwt jwt,HttpServletRequest request)throws IOException {
         byte[] body=request.getInputStream().readNBytes(16385);
         if(body.length>16384) throw new IllegalArgumentException("Search too large");
         var json=mapper.readTree(body);
         if(json==null || !json.isObject() || !json.path("query").isTextual() || (!json.path("topK").isMissingNode() && (!json.path("topK").isIntegralNumber() || !json.path("topK").canConvertToInt()))) throw new IllegalArgumentException("Invalid search");
+        if((json.has("mode") && !json.path("mode").isTextual()) || (json.has("rerank") && !json.path("rerank").isBoolean())) throw new IllegalArgumentException("Invalid retrieval options");
         var payload=mapper.treeToValue(json,Search.class);
-        return new Results(knowledge.search(UUID.fromString(jwt.getSubject()),tenantId,agentId,payload.query(),payload.topK()));
+        return knowledge.search(UUID.fromString(jwt.getSubject()),tenantId,agentId,payload.query(),payload.topK(),
+            payload.mode()==null?RetrievalMode.DENSE:payload.mode(),Boolean.TRUE.equals(payload.rerank()));
     }
     private void noBody(HttpServletRequest request)throws IOException {if(request.getInputStream().read()!=-1) throw new IllegalArgumentException("No body accepted");}
 }

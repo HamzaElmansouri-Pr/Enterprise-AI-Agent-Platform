@@ -32,6 +32,9 @@ public class SecurityConfiguration {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http, JwtTokens tokens, IdentityStore identities) throws Exception {
         var paths = PathPatternRequestMatcher.withDefaults();
+        var providerWrites = new OrRequestMatcher(
+                paths.matcher(HttpMethod.PUT,"/api/v1/tenants/*/settings/provider"),
+                paths.matcher(HttpMethod.DELETE,"/api/v1/tenants/*/settings/provider"));
         var conversationWrites = new OrRequestMatcher(
                 paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/conversations"),
                 paths.matcher(HttpMethod.PUT,"/api/v1/tenants/*/agents/*/conversations/*"),
@@ -45,6 +48,9 @@ public class SecurityConfiguration {
                 paths.matcher(HttpMethod.PUT,"/api/v1/tenants/*/members/*/role"),
                 paths.matcher(HttpMethod.DELETE,"/api/v1/tenants/*/members/*"));
         var toolWrites = new OrRequestMatcher(
+                paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tools/calls"),
+                paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/multi-agent-demo"),
+                paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tool-demo"),
                 paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tool-proposals"),
                 paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tool-proposals/generate"),
                 paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/tool-proposals/*/approve"),
@@ -70,6 +76,8 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.GET,"/api/v1/tenants/*/members","/api/v1/tenants/*/invitations").authenticated()
                         .requestMatchers(HttpMethod.PUT,"/api/v1/tenants/*/members/*/role").authenticated()
                         .requestMatchers(HttpMethod.DELETE,"/api/v1/tenants/*/members/*").authenticated()
+                        .requestMatchers(HttpMethod.GET,"/api/v1/tenants/*/settings/provider").authenticated()
+                        .requestMatchers(providerWrites).authenticated()
                         .requestMatchers(conversationWrites).authenticated()
                         .requestMatchers(HttpMethod.GET,"/api/v1/tenants/*/agents/*/conversations","/api/v1/tenants/*/agents/*/conversations/*","/api/v1/tenants/*/agents/*/conversations/*/messages","/api/v1/tenants/*/agents/*/conversations/*/requests/*").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/me/tenants", "/api/v1/tenants/*/context").authenticated()
@@ -81,13 +89,14 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/tenants/*/knowledge/documents/*/agents/*").authenticated()
                         .requestMatchers(HttpMethod.POST, "/api/v1/tenants/*/agents/*/runs").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/tenants/*/agents/*/runs/*").authenticated()
-                        .requestMatchers(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tool-proposals","/api/v1/tenants/*/agents/*/tool-proposals/generate","/api/v1/tenants/*/tool-proposals/*/approve","/api/v1/tenants/*/tool-proposals/*/reject","/api/v1/tenants/*/tool-proposals/*/execute").authenticated()
+                        .requestMatchers(HttpMethod.GET,"/api/v1/tenants/*/agents/*/tools").authenticated()
+                        .requestMatchers(HttpMethod.POST,"/api/v1/tenants/*/agents/*/multi-agent-demo","/api/v1/tenants/*/agents/*/tools/calls","/api/v1/tenants/*/agents/*/tool-demo","/api/v1/tenants/*/agents/*/tool-proposals","/api/v1/tenants/*/agents/*/tool-proposals/generate","/api/v1/tenants/*/tool-proposals/*/approve","/api/v1/tenants/*/tool-proposals/*/reject","/api/v1/tenants/*/tool-proposals/*/execute").authenticated()
                         .requestMatchers(HttpMethod.GET,"/api/v1/tenants/*/tool-proposals","/api/v1/tenants/*/tool-proposals/*","/api/v1/tenants/*/admissions/followup-tasks").authenticated()
                         .anyRequest().denyAll())
                 // Only approved stateless login/agent/knowledge writes are exempt: authentication uses bearer
                 // Authorization headers, never cookies or sessions. All other routes retain CSRF.
                 .csrf(csrf -> csrf.ignoringRequestMatchers(request -> "POST".equals(request.getMethod())
-                        && (request.getContextPath() + "/api/v1/auth/login").equals(request.getRequestURI()), agentWrites, knowledgeWrites, runWrites, toolWrites, accessWrites, conversationWrites))
+                        && (request.getContextPath() + "/api/v1/auth/login").equals(request.getRequestURI()), agentWrites, knowledgeWrites, runWrites, toolWrites, accessWrites, conversationWrites, providerWrites))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .requestCache(cache -> cache.disable())
                 .oauth2ResourceServer(oauth -> oauth.jwt(jwt -> jwt.decoder(tokens).jwtAuthenticationConverter(token -> {

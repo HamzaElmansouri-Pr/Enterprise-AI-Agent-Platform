@@ -1,0 +1,1 @@
+{"result": {"answer": "The required documents for registration are a registration form, passport copy, and academic transcripts.", "sourceIds": ["S1"], "modelId": "ollama:qwen3:8b", "usage": {"inputTokens": 187, "outputTokens": 30}}, "seconds": 22.018836936999833, "transport": "real Unix socket from network-none Docker container"}

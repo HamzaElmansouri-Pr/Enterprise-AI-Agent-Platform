@@ -3,7 +3,7 @@ import { FailureNotice } from "../../components/FailureNotice";
 import { safeFailure } from "../../api/failures";
 import { validateFile } from "./validation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { KnowledgeDocument, Match } from "../../api/contracts";
+import type { KnowledgeDocument, Match, RetrievalMode } from "../../api/contracts";
 import type { TenantApi } from "../../api/tenant";
 import { AgentSelect } from "../../components/AgentSelect";
 import { useAction, useRemote } from "../../components/hooks";
@@ -332,6 +332,9 @@ export function Search({ api }: { api: TenantApi }) {
   const [agent, setAgent] = useState(""),
     [query, setQuery] = useState(""),
     [matches, setMatches] = useState<Match[] | null>(null);
+  const [mode, setMode] = useState<RetrievalMode>("DENSE");
+  const [rerank, setRerank] = useState(false);
+  const [metadata, setMetadata] = useState("");
   const action = useAction();
   return (
     <>
@@ -345,8 +348,15 @@ export function Search({ api }: { api: TenantApi }) {
           e.preventDefault();
           setMatches(null);
           void action.act(
-            (signal) => api.search(agent, query, signal),
-            (r) => setMatches(r.results),
+            (signal) => api.search(agent, query, signal, mode, rerank),
+            (r) => {
+              setMatches(r.results);
+              setMetadata(
+                `${r.mode} · ${r.rerankingStatus}` +
+                (r.latencyMs === null ? "" : ` · ${r.latencyMs.toFixed(1)} ms`) +
+                (r.candidateCount === null ? "" : ` · ${r.candidateCount} candidates`),
+              );
+            },
           );
         }}
       >
@@ -359,6 +369,30 @@ export function Search({ api }: { api: TenantApi }) {
               setMatches(null);
             }}
           />
+          <Field label="Retrieval mode">
+            <select
+              value={mode}
+              onChange={(e) => {
+                setMode(e.target.value as RetrievalMode);
+                setRerank(false);
+                setMatches(null);
+              }}
+            >
+              <option value="DENSE">Dense</option>
+              <option value="LEXICAL">Lexical</option>
+              <option value="HYBRID">Hybrid</option>
+            </select>
+          </Field>
+          {mode === "HYBRID" && (
+            <label>
+              <input
+                type="checkbox"
+                checked={rerank}
+                onChange={(e) => setRerank(e.target.checked)}
+              />
+              Deterministic token coverage reranking
+            </label>
+          )}
           <Field label="Search query" hint="Up to 1,000 characters.">
             <textarea
               required
@@ -379,9 +413,11 @@ export function Search({ api }: { api: TenantApi }) {
       {matches && (
         <section aria-live="polite">
           <h2>Relevant passages</h2>
+          <p>{metadata}</p>
           <p>
-            Cosine similarity measures semantic closeness, not factual
-            confidence.
+            Dense scores measure cosine similarity; lexical scores measure token
+            matching; hybrid scores use reciprocal ranks. Scores do not measure
+            factual confidence.
           </p>
           {!matches.length && (
             <Empty>No matching READY passages were returned.</Empty>
@@ -391,10 +427,13 @@ export function Search({ api }: { api: TenantApi }) {
               <h3>{m.filename}</h3>
               <p className="preserve">{m.text}</p>
               <p>
-                Similarity: {m.score.toFixed(4)}
+                {mode === "DENSE" ? "Similarity" : "Ranking score"}: {m.score.toFixed(4)}
                 {m.sourcePage !== null && ` · Page ${m.sourcePage}`}
               </p>
               <Id value={m.documentId} />
+              <small>
+                Chunk: <Id value={m.chunkId} />
+              </small>
             </article>
           ))}
         </section>

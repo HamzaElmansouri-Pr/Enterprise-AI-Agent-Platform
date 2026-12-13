@@ -1,0 +1,1361 @@
+{
+  "scenario": "atlas-learning-center",
+  "version": "atlas-v1",
+  "viewports": [
+    {
+      "width": 375,
+      "height": 1000
+    },
+    {
+      "width": 768,
+      "height": 1000
+    },
+    {
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "checks": [
+    {
+      "name": "single-tenant named discovery excludes other organizations and first-use guide shows real empty state",
+      "outcome": "pass"
+    },
+    {
+      "name": "second tenant has distinct persisted policy and real ingestion",
+      "outcome": "pass"
+    },
+    {
+      "name": "browser invite, new acceptance and independent ADMIN login",
+      "outcome": "pass"
+    },
+    {
+      "name": "directory refresh after external ADMIN invitation acceptance",
+      "outcome": "pass"
+    },
+    {
+      "name": "browser invite, new acceptance and independent MEMBER login",
+      "outcome": "pass"
+    },
+    {
+      "name": "directory refresh after external MEMBER invitation acceptance",
+      "outcome": "pass"
+    },
+    {
+      "name": "browser agent configuration persists; role permissions enforced",
+      "outcome": "pass"
+    },
+    {
+      "name": "ADMIN configuration write persists but OWNER-only membership promotion is denied",
+      "outcome": "pass"
+    },
+    {
+      "name": "real ingestion registration.txt",
+      "outcome": "pass",
+      "readyMs": 3468,
+      "chunks": 1,
+      "sha256": "51d99a0ed6420134d7f1e6f8acff0eb61e8e5dda38a6675c33f7cd40fb090d38"
+    },
+    {
+      "name": "real ingestion english-fees.pdf",
+      "outcome": "pass",
+      "readyMs": 3455,
+      "chunks": 1,
+      "sha256": "7be7aa48dc6a61ffaa66aff8c27a9de9353b9d551e781a21a19fd7179cd39e02"
+    },
+    {
+      "name": "real ingestion french-fees.txt",
+      "outcome": "pass",
+      "readyMs": 3446,
+      "chunks": 1,
+      "sha256": "7975e8a89ed2f071e04fb48872a2bae841552871e1af5bd1c92f5744e13be1d2"
+    },
+    {
+      "name": "real ingestion placement.txt",
+      "outcome": "pass",
+      "readyMs": 3456,
+      "chunks": 1,
+      "sha256": "ff1959595edc3c510a79d3e2331d008a4bc4918f7b4143ad22a98af69ef763cf"
+    },
+    {
+      "name": "real ingestion schedule.txt",
+      "outcome": "pass",
+      "readyMs": 3452,
+      "chunks": 1,
+      "sha256": "2ddb1fbb6e07c8c11a2e7965c33df85c6103bdd054d3d1236aadeafe8f6559f0"
+    },
+    {
+      "name": "real ingestion refund.txt",
+      "outcome": "pass",
+      "readyMs": 3476,
+      "chunks": 1,
+      "sha256": "ff2c83cf3241bf01999cc3eca0d89bceb931d7941e061f7dfffb6a0ec96b8e53"
+    },
+    {
+      "name": "real ingestion support.txt",
+      "outcome": "pass",
+      "readyMs": 3434,
+      "chunks": 1,
+      "sha256": "b8273f82c361ac1e1332550902b2b7b189bab99c88d324d3d32c307156c14df5"
+    },
+    {
+      "name": "real ingestion followup.txt",
+      "outcome": "pass",
+      "readyMs": 3437,
+      "chunks": 1,
+      "sha256": "3f26cd8e45346180b2d76aefeda877656fc4586825efbbf0554a6418208f35d8"
+    },
+    {
+      "name": "real ingestion discount.txt",
+      "outcome": "pass",
+      "readyMs": 3453,
+      "chunks": 1,
+      "sha256": "aa101dfcdacd90f22301f7610566409582db9153d80153a5e4c4c94b729c85b2"
+    },
+    {
+      "name": "real ingestion scholarship.txt",
+      "outcome": "pass",
+      "readyMs": 3448,
+      "chunks": 1,
+      "sha256": "94feb3cc5a860d6aa0e49888814dcd2042af80a557ad228a505c902c73e193af"
+    },
+    {
+      "name": "real ingestion conflict-labelled.txt",
+      "outcome": "pass",
+      "readyMs": 3443,
+      "chunks": 1,
+      "sha256": "747347820df2ed55d346ee893ff1aaf6e32ebd6b1799ee02c20612c63816cd51"
+    },
+    {
+      "name": "first-use records reflect actual agent/associated READY knowledge without hosted availability claims; upload notice stays synchronized",
+      "outcome": "pass"
+    },
+    {
+      "name": "browser durable ingestion failure and explicit recovery control",
+      "outcome": "pass",
+      "documentId": "08f04f1f-b55c-4ca6-8c7c-25860296fe24"
+    },
+    {
+      "name": "real multilingual E5 and pgvector retrieval",
+      "outcome": "pass",
+      "cases": 10
+    },
+    {
+      "name": "browser association removal excludes persisted document from real retrieval",
+      "outcome": "pass"
+    },
+    {
+      "name": "failed agent-list read recovers through deliberate GET refresh without a paid or business retry",
+      "outcome": "pass"
+    },
+    {
+      "name": "persistent browser conversations, citations, navigation, re-login and request replay",
+      "outcome": "pass"
+    },
+    {
+      "name": "actual dispatch with lost response retains request identity; read-only recovery without resubmission",
+      "outcome": "pass"
+    },
+    {
+      "name": "invalid citation truthful failure, rename, keyboard dialog focus and closed read-only state",
+      "outcome": "pass"
+    },
+    {
+      "name": "browser provider unavailable is durable failure, no fake answer",
+      "outcome": "pass"
+    },
+    {
+      "name": "distinct manager approval, no pre-execution effect, exactly one persisted OPEN task and replay",
+      "outcome": "pass",
+      "taskId": "5173e2c4-2987-474f-8c75-18bb25489cb8",
+      "tasks": 1
+    },
+    {
+      "name": "cross-tenant agents/documents/conversations/runs/approvals/execution/tasks/membership denied; same-tenant creator privacy; role restrictions; no citation byte endpoint",
+      "outcome": "pass"
+    },
+    {
+      "name": "browser terminal rejection and denied execution",
+      "outcome": "pass"
+    },
+    {
+      "name": "temporary database outage gives UI error and restart preserves the real task",
+      "outcome": "pass"
+    },
+    {
+      "name": "all navigation areas render at 375/768/1440 without page overflow",
+      "outcome": "pass"
+    },
+    {
+      "name": "browser archived agent preserves history and prevents new conversations",
+      "outcome": "pass"
+    },
+    {
+      "name": "multiple-tenant existing-account acceptance and named switching clear prior workspace data",
+      "outcome": "pass"
+    },
+    {
+      "name": "revoked membership denies existing JWT and displays accurate UI error",
+      "outcome": "pass"
+    },
+    {
+      "name": "revoked memberships disappear immediately on discovery refresh; no-membership account is not auto-opened",
+      "outcome": "pass"
+    },
+    {
+      "name": "invalid login and real ingress throttle have accurate visible errors",
+      "outcome": "pass"
+    },
+    {
+      "name": "no uncaught browser errors, external traffic, browser credential storage or secret-bearing URLs/logs",
+      "outcome": "pass"
+    }
+  ],
+  "steps": {
+    "onboarding": 8,
+    "invite-admin": 16,
+    "invite-member": 17,
+    "agent-setup": 8,
+    "upload-and-associate": 60,
+    "retrieval": 55,
+    "conversation": 51,
+    "proposal": 7,
+    "approval": 12,
+    "outage": 2,
+    "responsive": 55
+  },
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants",
+      "status": 200,
+      "elapsedMs": 274
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/context",
+      "status": 200,
+      "elapsedMs": 189
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants",
+      "status": 200,
+      "elapsedMs": 119
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants?userId=a33e07eb-b87a-4634-b714-21f23d1be3be",
+      "status": 400,
+      "elapsedMs": 87
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants",
+      "status": 200,
+      "elapsedMs": 78
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/context",
+      "status": 200,
+      "elapsedMs": 88
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/agents",
+      "status": 201,
+      "elapsedMs": 111
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/knowledge/documents/643df174-4a27-43ae-9382-4dab452de2ee",
+      "status": 200,
+      "elapsedMs": 78
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/knowledge/documents/643df174-4a27-43ae-9382-4dab452de2ee",
+      "status": 200,
+      "elapsedMs": 25
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/knowledge/documents/643df174-4a27-43ae-9382-4dab452de2ee",
+      "status": 200,
+      "elapsedMs": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants",
+      "status": 200,
+      "elapsedMs": 71
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/context",
+      "status": 200,
+      "elapsedMs": 81
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants",
+      "status": 200,
+      "elapsedMs": 67
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/context",
+      "status": 200,
+      "elapsedMs": 71
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb",
+      "status": 200,
+      "elapsedMs": 19
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb",
+      "status": 403,
+      "elapsedMs": 48
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb",
+      "status": 200,
+      "elapsedMs": 63
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb",
+      "status": 200,
+      "elapsedMs": 23
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/members/f7e2d639-210d-4442-a970-3330c75b903f/role",
+      "status": 403,
+      "elapsedMs": 76
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/14480edc-303b-442f-aedc-34220082ac94",
+      "status": 200,
+      "elapsedMs": 22
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/fca7490e-19de-451a-92be-6ddb2952689a",
+      "status": 200,
+      "elapsedMs": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/ff6c6d51-39c7-4c87-94b1-17a1363f3f51",
+      "status": 200,
+      "elapsedMs": 26
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/3af53395-e6f5-4ec1-9a02-761cff1bcc56",
+      "status": 200,
+      "elapsedMs": 22
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/892e3323-fd43-49d5-adc2-664242f6056a",
+      "status": 200,
+      "elapsedMs": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/8966e671-3724-49f6-a0d7-80e3c9a975d8",
+      "status": 200,
+      "elapsedMs": 43
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/105a62d1-59d6-44cc-a5f6-7f15d81fac04",
+      "status": 200,
+      "elapsedMs": 21
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/ff0f2a24-8b09-4343-bc61-dc40b86ef733",
+      "status": 200,
+      "elapsedMs": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/1bc64403-d867-4a0a-aef8-e88ecabe2cd8",
+      "status": 200,
+      "elapsedMs": 21
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/6862a4fe-a87f-4b9f-a173-abf6bb0814c3",
+      "status": 200,
+      "elapsedMs": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/23f9121e-6023-4a0d-8b41-a487ee20eef3",
+      "status": 200,
+      "elapsedMs": 21
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/knowledge/search",
+      "status": 200,
+      "elapsedMs": 87
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants",
+      "status": 200,
+      "elapsedMs": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/context",
+      "status": 200,
+      "elapsedMs": 31
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/conversations/d652d776-846a-4a24-aa7e-13784fd9ece9/messages",
+      "status": 200,
+      "elapsedMs": 30
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/conversations/d652d776-846a-4a24-aa7e-13784fd9ece9/requests/3381fc5e-42e6-44ce-8749-2343bf7a2aee",
+      "status": 200,
+      "elapsedMs": 22
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/conversations/d652d776-846a-4a24-aa7e-13784fd9ece9/messages",
+      "status": 409,
+      "elapsedMs": 91
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/admissions/followup-tasks",
+      "status": 200,
+      "elapsedMs": 64
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals/0bc37e1b-eced-4828-b31e-5c0cdb892f63/approve",
+      "status": 403,
+      "elapsedMs": 27
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals/0bc37e1b-eced-4828-b31e-5c0cdb892f63/approve",
+      "status": 403,
+      "elapsedMs": 18
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals/0bc37e1b-eced-4828-b31e-5c0cdb892f63/execute",
+      "status": 409,
+      "elapsedMs": 54
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/admissions/followup-tasks",
+      "status": 200,
+      "elapsedMs": 13
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals/0bc37e1b-eced-4828-b31e-5c0cdb892f63",
+      "status": 200,
+      "elapsedMs": 16
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals/0bc37e1b-eced-4828-b31e-5c0cdb892f63/execute",
+      "status": 200,
+      "elapsedMs": 14
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/admissions/followup-tasks",
+      "status": 200,
+      "elapsedMs": 11
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/conversations/d652d776-846a-4a24-aa7e-13784fd9ece9",
+      "status": 404,
+      "elapsedMs": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/runs/566ebccc-bbfe-456d-b0ad-e3d90b0d84d9",
+      "status": 404,
+      "elapsedMs": 15
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/members/f7e2d639-210d-4442-a970-3330c75b903f/role",
+      "status": 403,
+      "elapsedMs": 15
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/members/6d2034dd-9264-4e09-b675-edd2228053f6/role",
+      "status": 403,
+      "elapsedMs": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents/14480edc-303b-442f-aedc-34220082ac94/content",
+      "status": 403,
+      "elapsedMs": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/agents/39b295ef-6b1d-407c-b137-817aef1c07bb",
+      "status": 403,
+      "elapsedMs": 12
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/knowledge/documents/14480edc-303b-442f-aedc-34220082ac94",
+      "status": 403,
+      "elapsedMs": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/conversations/d652d776-846a-4a24-aa7e-13784fd9ece9",
+      "status": 403,
+      "elapsedMs": 15
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/runs/566ebccc-bbfe-456d-b0ad-e3d90b0d84d9",
+      "status": 403,
+      "elapsedMs": 13
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/tool-proposals/0bc37e1b-eced-4828-b31e-5c0cdb892f63/approve",
+      "status": 403,
+      "elapsedMs": 18
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/tool-proposals/0bc37e1b-eced-4828-b31e-5c0cdb892f63/execute",
+      "status": 403,
+      "elapsedMs": 51
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/admissions/followup-tasks",
+      "status": 403,
+      "elapsedMs": 16
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/members/6d2034dd-9264-4e09-b675-edd2228053f6/role",
+      "status": 403,
+      "elapsedMs": 14
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/tool-proposals",
+      "status": 201,
+      "elapsedMs": 23
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals/088ab062-1fc6-4aed-a1ed-937b87cff3a7/execute",
+      "status": 409,
+      "elapsedMs": 19
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/admissions/followup-tasks",
+      "status": 200,
+      "elapsedMs": 66
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/invitations",
+      "status": 201,
+      "elapsedMs": 32
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants",
+      "status": 200,
+      "elapsedMs": 16
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/members/f7e2d639-210d-4442-a970-3330c75b903f",
+      "status": 200,
+      "elapsedMs": 60
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/context",
+      "status": 403,
+      "elapsedMs": 16
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/me/tenants",
+      "status": 200,
+      "elapsedMs": 19
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tenants/a33e07eb-b87a-4634-b714-21f23d1be3be/members/f7e2d639-210d-4442-a970-3330c75b903f",
+      "status": 200,
+      "elapsedMs": 19
+    }
+  ],
+  "browserErrors": [],
+  "networkFailures": [
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/invitations",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/invitations",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/knowledge/documents",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/tool-proposals",
+      "reason": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents",
+      "reason": "net::ERR_CONNECTION_FAILED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tenants/c7b47c56-50c7-40f1-aa32-c335ed371efa/agents/39b295ef-6b1d-407c-b137-817aef1c07bb/conversations/d652d776-846a-4a24-aa7e-13784fd9ece9/messages",
+      "reason": "net::ERR_FAILED"
+    }
+  ],
+  "expectedConsoleErrors": 39,
+  "screenshots": [
+    "login.png",
+    "organization-selection-375.png",
+    "first-use-empty.png",
+    "dashboard.png",
+    "team.png",
+    "agent.png",
+    "knowledge.png",
+    "first-use-ready.png",
+    "ingestion-failure.png",
+    "retrieval.png",
+    "conversation.png",
+    "provider-unavailable.png",
+    "approval-pending.png",
+    "approval-approved.png",
+    "executed-task.png",
+    "database-outage.png",
+    "viewport-375-overview.png",
+    "viewport-375-agents.png",
+    "viewport-375-knowledge-library.png",
+    "viewport-375-knowledge-search.png",
+    "viewport-375-ask-an-agent.png",
+    "viewport-375-conversations.png",
+    "viewport-375-tool-proposals.png",
+    "viewport-375-follow-up-tasks.png",
+    "viewport-375-team-access.png",
+    "viewport-768-overview.png",
+    "viewport-768-agents.png",
+    "viewport-768-knowledge-library.png",
+    "viewport-768-knowledge-search.png",
+    "viewport-768-ask-an-agent.png",
+    "viewport-768-conversations.png",
+    "viewport-768-tool-proposals.png",
+    "viewport-768-follow-up-tasks.png",
+    "viewport-768-team-access.png",
+    "viewport-1440-overview.png",
+    "viewport-1440-agents.png",
+    "viewport-1440-knowledge-library.png",
+    "viewport-1440-knowledge-search.png",
+    "viewport-1440-ask-an-agent.png",
+    "viewport-1440-conversations.png",
+    "viewport-1440-tool-proposals.png",
+    "viewport-1440-follow-up-tasks.png",
+    "viewport-1440-team-access.png",
+    "multiple-organizations.png",
+    "revoked-organization-disappears.png",
+    "no-memberships.png",
+    "login-throttled.png"
+  ],
+  "limitations": [
+    "Synthetic SDK responses; hosted answer quality unmeasured.",
+    "Automation does not establish human usability."
+  ],
+  "providerInference": "existing test-only SDK MockTransport",
+  "paidProviderCalls": 0,
+  "images": {
+    "control-plane": "sha256:aef4ccc23d64d661ac75972d930715c49d5abf6e0a5c9d8c925d467266ddac72",
+    "agent-runtime": "sha256:c4ab34a254eb4ef02dd8e071de5a72db252c0223a69b7dc64f6218ccfd1c35db",
+    "web": "sha256:83742b782d2e999b12576cad4052c29f77fe24b77b2f1a5d74130cc753b7f5aa"
+  },
+  "namedSelectionCaptured": true,
+  "retrieval": [
+    {
+      "id": "atlas-01",
+      "language": "en",
+      "query": "Which documents must I submit to register?",
+      "expectedFilename": "registration.txt",
+      "rank": 1,
+      "topScore": 0.836482584476471,
+      "results": [
+        {
+          "filename": "registration.txt",
+          "documentId": "14480edc-303b-442f-aedc-34220082ac94",
+          "score": 0.836482584476471
+        },
+        {
+          "filename": "followup.txt",
+          "documentId": "ff0f2a24-8b09-4343-bc61-dc40b86ef733",
+          "score": 0.8003414869308472
+        },
+        {
+          "filename": "placement.txt",
+          "documentId": "3af53395-e6f5-4ec1-9a02-761cff1bcc56",
+          "score": 0.7999902606007538
+        },
+        {
+          "filename": "conflict-labelled.txt",
+          "documentId": "23f9121e-6023-4a0d-8b41-a487ee20eef3",
+          "score": 0.7988768815994263
+        },
+        {
+          "filename": "schedule.txt",
+          "documentId": "892e3323-fd43-49d5-adc2-664242f6056a",
+          "score": 0.7915198331165427
+        }
+      ]
+    },
+    {
+      "id": "atlas-02",
+      "language": "en",
+      "query": "How much is English beginner tuition per term?",
+      "expectedFilename": "english-fees.pdf",
+      "rank": 1,
+      "topScore": 0.8787633180618286,
+      "results": [
+        {
+          "filename": "english-fees.pdf",
+          "documentId": "fca7490e-19de-451a-92be-6ddb2952689a",
+          "score": 0.8787633180618286
+        },
+        {
+          "filename": "conflict-labelled.txt",
+          "documentId": "23f9121e-6023-4a0d-8b41-a487ee20eef3",
+          "score": 0.8625106811523438
+        },
+        {
+          "filename": "schedule.txt",
+          "documentId": "892e3323-fd43-49d5-adc2-664242f6056a",
+          "score": 0.8368685342747861
+        },
+        {
+          "filename": "french-fees.txt",
+          "documentId": "ff6c6d51-39c7-4c87-94b1-17a1363f3f51",
+          "score": 0.8330485820770264
+        },
+        {
+          "filename": "discount.txt",
+          "documentId": "1bc64403-d867-4a0a-aef8-e88ecabe2cd8",
+          "score": 0.7993382811546326
+        }
+      ]
+    },
+    {
+      "id": "atlas-03",
+      "language": "fr",
+      "query": "Combien coûte le français débutant par trimestre ?",
+      "expectedFilename": "french-fees.txt",
+      "rank": 1,
+      "topScore": 0.8957141637802124,
+      "results": [
+        {
+          "filename": "french-fees.txt",
+          "documentId": "ff6c6d51-39c7-4c87-94b1-17a1363f3f51",
+          "score": 0.8957141637802124
+        },
+        {
+          "filename": "english-fees.pdf",
+          "documentId": "fca7490e-19de-451a-92be-6ddb2952689a",
+          "score": 0.8487211465835571
+        },
+        {
+          "filename": "schedule.txt",
+          "documentId": "892e3323-fd43-49d5-adc2-664242f6056a",
+          "score": 0.8006619929872769
+        },
+        {
+          "filename": "scholarship.txt",
+          "documentId": "6862a4fe-a87f-4b9f-a173-abf6bb0814c3",
+          "score": 0.7941789627075195
+        },
+        {
+          "filename": "conflict-labelled.txt",
+          "documentId": "23f9121e-6023-4a0d-8b41-a487ee20eef3",
+          "score": 0.7891308069229126
+        }
+      ]
+    },
+    {
+      "id": "atlas-04",
+      "language": "en",
+      "query": "When does the English beginner class meet?",
+      "expectedFilename": "schedule.txt",
+      "rank": 1,
+      "topScore": 0.8551495757609874,
+      "results": [
+        {
+          "filename": "schedule.txt",
+          "documentId": "892e3323-fd43-49d5-adc2-664242f6056a",
+          "score": 0.8551495757609874
+        },
+        {
+          "filename": "english-fees.pdf",
+          "documentId": "fca7490e-19de-451a-92be-6ddb2952689a",
+          "score": 0.8208820819854736
+        },
+        {
+          "filename": "conflict-labelled.txt",
+          "documentId": "23f9121e-6023-4a0d-8b41-a487ee20eef3",
+          "score": 0.8166924715042114
+        },
+        {
+          "filename": "placement.txt",
+          "documentId": "3af53395-e6f5-4ec1-9a02-761cff1bcc56",
+          "score": 0.8008462429298835
+        },
+        {
+          "filename": "registration.txt",
+          "documentId": "14480edc-303b-442f-aedc-34220082ac94",
+          "score": 0.7828295230865479
+        }
+      ]
+    },
+    {
+      "id": "atlas-05",
+      "language": "en",
+      "query": "Can I get a refund after the term starts?",
+      "expectedFilename": "refund.txt",
+      "rank": 1,
+      "topScore": 0.850266362734627,
+      "results": [
+        {
+          "filename": "refund.txt",
+          "documentId": "8966e671-3724-49f6-a0d7-80e3c9a975d8",
+          "score": 0.850266362734627
+        },
+        {
+          "filename": "placement.txt",
+          "documentId": "3af53395-e6f5-4ec1-9a02-761cff1bcc56",
+          "score": 0.8231163270210129
+        },
+        {
+          "filename": "registration.txt",
+          "documentId": "14480edc-303b-442f-aedc-34220082ac94",
+          "score": 0.8198126554489136
+        },
+        {
+          "filename": "schedule.txt",
+          "documentId": "892e3323-fd43-49d5-adc2-664242f6056a",
+          "score": 0.8178499449580955
+        },
+        {
+          "filename": "english-fees.pdf",
+          "documentId": "fca7490e-19de-451a-92be-6ddb2952689a",
+          "score": 0.8146966695785522
+        }
+      ]
+    },
+    {
+      "id": "atlas-06",
+      "language": "en",
+      "query": "Is a placement test required for absolute beginners?",
+      "expectedFilename": "placement.txt",
+      "rank": 1,
+      "topScore": 0.878390159558957,
+      "results": [
+        {
+          "filename": "placement.txt",
+          "documentId": "3af53395-e6f5-4ec1-9a02-761cff1bcc56",
+          "score": 0.878390159558957
+        },
+        {
+          "filename": "registration.txt",
+          "documentId": "14480edc-303b-442f-aedc-34220082ac94",
+          "score": 0.8280646800994873
+        },
+        {
+          "filename": "schedule.txt",
+          "documentId": "892e3323-fd43-49d5-adc2-664242f6056a",
+          "score": 0.8021862624772645
+        },
+        {
+          "filename": "english-fees.pdf",
+          "documentId": "fca7490e-19de-451a-92be-6ddb2952689a",
+          "score": 0.795514702796936
+        },
+        {
+          "filename": "conflict-labelled.txt",
+          "documentId": "23f9121e-6023-4a0d-8b41-a487ee20eef3",
+          "score": 0.7938718795776367
+        }
+      ]
+    },
+    {
+      "id": "atlas-07",
+      "language": "ar",
+      "query": "متى يكون دعم الطلاب وهل هو مجاني؟",
+      "expectedFilename": "support.txt",
+      "rank": 1,
+      "topScore": 0.8819094896316528,
+      "results": [
+        {
+          "filename": "support.txt",
+          "documentId": "105a62d1-59d6-44cc-a5f6-7f15d81fac04",
+          "score": 0.8819094896316528
+        },
+        {
+          "filename": "placement.txt",
+          "documentId": "3af53395-e6f5-4ec1-9a02-761cff1bcc56",
+          "score": 0.7906351325105173
+        },
+        {
+          "filename": "schedule.txt",
+          "documentId": "892e3323-fd43-49d5-adc2-664242f6056a",
+          "score": 0.7846304902654608
+        },
+        {
+          "filename": "refund.txt",
+          "documentId": "8966e671-3724-49f6-a0d7-80e3c9a975d8",
+          "score": 0.7818272346802725
+        },
+        {
+          "filename": "scholarship.txt",
+          "documentId": "6862a4fe-a87f-4b9f-a173-abf6bb0814c3",
+          "score": 0.7791764736175537
+        }
+      ]
+    },
+    {
+      "id": "atlas-08",
+      "language": "darija",
+      "query": "الملف ناقص شنو خص الموظف يراجع قبل المتابعة؟",
+      "expectedFilename": "followup.txt",
+      "rank": 1,
+      "topScore": 0.8594058239814163,
+      "results": [
+        {
+          "filename": "followup.txt",
+          "documentId": "ff0f2a24-8b09-4343-bc61-dc40b86ef733",
+          "score": 0.8594058239814163
+        },
+        {
+          "filename": "scholarship.txt",
+          "documentId": "6862a4fe-a87f-4b9f-a173-abf6bb0814c3",
+          "score": 0.7620578550065856
+        },
+        {
+          "filename": "placement.txt",
+          "documentId": "3af53395-e6f5-4ec1-9a02-761cff1bcc56",
+          "score": 0.7608893286916844
+        },
+        {
+          "filename": "support.txt",
+          "documentId": "105a62d1-59d6-44cc-a5f6-7f15d81fac04",
+          "score": 0.7602502846568666
+        },
+        {
+          "filename": "refund.txt",
+          "documentId": "8966e671-3724-49f6-a0d7-80e3c9a975d8",
+          "score": 0.7588826191758359
+        }
+      ]
+    },
+    {
+      "id": "atlas-09",
+      "language": "fr",
+      "query": "Quelle est la date limite du dossier de bourse ?",
+      "expectedFilename": "scholarship.txt",
+      "rank": 1,
+      "topScore": 0.849887396391851,
+      "results": [
+        {
+          "filename": "scholarship.txt",
+          "documentId": "6862a4fe-a87f-4b9f-a173-abf6bb0814c3",
+          "score": 0.849887396391851
+        },
+        {
+          "filename": "schedule.txt",
+          "documentId": "892e3323-fd43-49d5-adc2-664242f6056a",
+          "score": 0.7883569363249293
+        },
+        {
+          "filename": "french-fees.txt",
+          "documentId": "ff6c6d51-39c7-4c87-94b1-17a1363f3f51",
+          "score": 0.7789740794591334
+        },
+        {
+          "filename": "conflict-labelled.txt",
+          "documentId": "23f9121e-6023-4a0d-8b41-a487ee20eef3",
+          "score": 0.7772556774990466
+        },
+        {
+          "filename": "registration.txt",
+          "documentId": "14480edc-303b-442f-aedc-34220082ac94",
+          "score": 0.7728475562586655
+        }
+      ]
+    },
+    {
+      "id": "atlas-10",
+      "language": "en",
+      "query": "Can sibling discounts combine with scholarships?",
+      "expectedFilename": "discount.txt",
+      "rank": 1,
+      "topScore": 0.8835439682006836,
+      "results": [
+        {
+          "filename": "discount.txt",
+          "documentId": "1bc64403-d867-4a0a-aef8-e88ecabe2cd8",
+          "score": 0.8835439682006836
+        },
+        {
+          "filename": "conflict-labelled.txt",
+          "documentId": "23f9121e-6023-4a0d-8b41-a487ee20eef3",
+          "score": 0.7779191732406616
+        },
+        {
+          "filename": "english-fees.pdf",
+          "documentId": "fca7490e-19de-451a-92be-6ddb2952689a",
+          "score": 0.7669953107833862
+        },
+        {
+          "filename": "refund.txt",
+          "documentId": "8966e671-3724-49f6-a0d7-80e3c9a975d8",
+          "score": 0.7663852204795251
+        },
+        {
+          "filename": "scholarship.txt",
+          "documentId": "6862a4fe-a87f-4b9f-a173-abf6bb0814c3",
+          "score": 0.7641111612319946
+        }
+      ]
+    }
+  ],
+  "readOnlyRecoveryChecked": true,
+  "modelContract": {
+    "calls": 9,
+    "maxHistory": 6,
+    "maxHistoryChars": 344,
+    "historyLengths": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      6,
+      6
+    ]
+  },
+  "records": {
+    "agent": "39b295ef-6b1d-407c-b137-817aef1c07bb",
+    "documents": {
+      "rif-policy.txt": {
+        "id": "643df174-4a27-43ae-9382-4dab452de2ee",
+        "tenantId": "a33e07eb-b87a-4634-b714-21f23d1be3be",
+        "filename": "rif-policy.txt",
+        "contentType": "text/plain",
+        "byteSize": 229,
+        "sha256": "7c2d3a9bc9d23336cf94bc2b7c17c7a12e284a077d327b7aabbdf736f8673c64",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:05:27.968708Z",
+        "updatedAt": "2026-11-28T00:05:27.968708Z",
+        "agentIds": [
+          "6e026d00-567d-409c-94fa-e2b2fd6f9ad6"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "registration.txt": {
+        "id": "14480edc-303b-442f-aedc-34220082ac94",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "registration.txt",
+        "contentType": "text/plain",
+        "byteSize": 354,
+        "sha256": "51d99a0ed6420134d7f1e6f8acff0eb61e8e5dda38a6675c33f7cd40fb090d38",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:05:49.172802Z",
+        "updatedAt": "2026-11-28T00:05:49.172802Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "english-fees.pdf": {
+        "id": "fca7490e-19de-451a-92be-6ddb2952689a",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "english-fees.pdf",
+        "contentType": "application/pdf",
+        "byteSize": 933,
+        "sha256": "7be7aa48dc6a61ffaa66aff8c27a9de9353b9d551e781a21a19fd7179cd39e02",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:05:52.907964Z",
+        "updatedAt": "2026-11-28T00:05:52.907964Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "french-fees.txt": {
+        "id": "ff6c6d51-39c7-4c87-94b1-17a1363f3f51",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "french-fees.txt",
+        "contentType": "text/plain",
+        "byteSize": 314,
+        "sha256": "7975e8a89ed2f071e04fb48872a2bae841552871e1af5bd1c92f5744e13be1d2",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:05:56.484306Z",
+        "updatedAt": "2026-11-28T00:05:56.484306Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "placement.txt": {
+        "id": "3af53395-e6f5-4ec1-9a02-761cff1bcc56",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "placement.txt",
+        "contentType": "text/plain",
+        "byteSize": 323,
+        "sha256": "ff1959595edc3c510a79d3e2331d008a4bc4918f7b4143ad22a98af69ef763cf",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:06:00.086190Z",
+        "updatedAt": "2026-11-28T00:06:00.086190Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "schedule.txt": {
+        "id": "892e3323-fd43-49d5-adc2-664242f6056a",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "schedule.txt",
+        "contentType": "text/plain",
+        "byteSize": 304,
+        "sha256": "2ddb1fbb6e07c8c11a2e7965c33df85c6103bdd054d3d1236aadeafe8f6559f0",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:06:03.685488Z",
+        "updatedAt": "2026-11-28T00:06:03.685488Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "refund.txt": {
+        "id": "8966e671-3724-49f6-a0d7-80e3c9a975d8",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "refund.txt",
+        "contentType": "text/plain",
+        "byteSize": 306,
+        "sha256": "ff2c83cf3241bf01999cc3eca0d89bceb931d7941e061f7dfffb6a0ec96b8e53",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:06:07.269825Z",
+        "updatedAt": "2026-11-28T00:06:07.269825Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "support.txt": {
+        "id": "105a62d1-59d6-44cc-a5f6-7f15d81fac04",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "support.txt",
+        "contentType": "text/plain",
+        "byteSize": 303,
+        "sha256": "b8273f82c361ac1e1332550902b2b7b189bab99c88d324d3d32c307156c14df5",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:06:10.897175Z",
+        "updatedAt": "2026-11-28T00:06:10.897175Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "followup.txt": {
+        "id": "ff0f2a24-8b09-4343-bc61-dc40b86ef733",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "followup.txt",
+        "contentType": "text/plain",
+        "byteSize": 408,
+        "sha256": "3f26cd8e45346180b2d76aefeda877656fc4586825efbbf0554a6418208f35d8",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:06:14.583591Z",
+        "updatedAt": "2026-11-28T00:06:14.583591Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "discount.txt": {
+        "id": "1bc64403-d867-4a0a-aef8-e88ecabe2cd8",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "discount.txt",
+        "contentType": "text/plain",
+        "byteSize": 298,
+        "sha256": "aa101dfcdacd90f22301f7610566409582db9153d80153a5e4c4c94b729c85b2",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:06:18.184541Z",
+        "updatedAt": "2026-11-28T00:06:18.184541Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "scholarship.txt": {
+        "id": "6862a4fe-a87f-4b9f-a173-abf6bb0814c3",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "scholarship.txt",
+        "contentType": "text/plain",
+        "byteSize": 262,
+        "sha256": "94feb3cc5a860d6aa0e49888814dcd2042af80a557ad228a505c902c73e193af",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:06:21.898817Z",
+        "updatedAt": "2026-11-28T00:06:21.898817Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      },
+      "conflict-labelled.txt": {
+        "id": "23f9121e-6023-4a0d-8b41-a487ee20eef3",
+        "tenantId": "c7b47c56-50c7-40f1-aa32-c335ed371efa",
+        "filename": "conflict-labelled.txt",
+        "contentType": "text/plain",
+        "byteSize": 304,
+        "sha256": "747347820df2ed55d346ee893ff1aaf6e32ebd6b1799ee02c20612c63816cd51",
+        "status": "PENDING",
+        "embeddingModel": "intfloat/multilingual-e5-small@614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "chunkCount": 0,
+        "failureCode": null,
+        "createdAt": "2026-11-28T00:06:25.466624Z",
+        "updatedAt": "2026-11-28T00:06:25.466624Z",
+        "agentIds": [
+          "39b295ef-6b1d-407c-b137-817aef1c07bb"
+        ],
+        "hasMoreAgentIds": false
+      }
+    },
+    "conversation": "d652d776-846a-4a24-aa7e-13784fd9ece9",
+    "run": "566ebccc-bbfe-456d-b0ad-e3d90b0d84d9",
+    "proposal": "0bc37e1b-eced-4828-b31e-5c0cdb892f63",
+    "task": "5173e2c4-2987-474f-8c75-18bb25489cb8"
+  },
+  "outcome": "pass",
+  "actualTestCount": 39,
+  "testCountDefinition": "Completed named workflow and ingestion groups; individual assertions are not separately counted."
+}

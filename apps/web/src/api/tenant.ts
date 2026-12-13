@@ -1,5 +1,10 @@
 import { ApiClient } from "./client";
 import {
+  multiAgentContract,
+  toolDemoContract,
+  toolDescriptionContract,
+  array,
+  providerStatusContract,
   memberContract,
   invitationContract,
   issuedContract,
@@ -28,12 +33,44 @@ export type ManualInput = {
   };
   rationale: string;
 };
+export type ToolDemoInput = {
+  query: string;
+  unitFee?: string;
+  applicants?: number;
+  approvedProposalId?: string;
+  requestId?: string;
+};
 export class TenantApi {
   readonly client: ApiClient;
   readonly base: string;
   constructor(client: ApiClient, tenant: string) {
     this.client = client;
     this.base = `/api/v1/tenants/${uuid(tenant)}`;
+  }
+  providerStatus(signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/settings/provider`,
+      providerStatusContract,
+      { signal },
+    );
+  }
+  saveProvider(apiKey: string, signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/settings/provider`,
+      providerStatusContract,
+      {
+        method: "PUT",
+        json: { apiKey },
+        signal,
+      },
+    );
+  }
+  removeProvider(signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/settings/provider`,
+      providerStatusContract,
+      { method: "DELETE", signal },
+    );
   }
   agents(page = 0, status = "", signal?: AbortSignal) {
     return this.client.request(
@@ -106,11 +143,37 @@ export class TenantApi {
       { method: remove ? "DELETE" : "POST", signal },
     );
   }
-  search(agent: string, query: string, signal?: AbortSignal) {
+  tools(agent: string, signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/agents/${uuid(agent)}/tools`,
+      array(toolDescriptionContract, 3),
+      { signal },
+    );
+  }
+  multiAgent(agent: string, question: string, signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/agents/${uuid(agent)}/multi-agent-demo`, multiAgentContract,
+      { method: "POST", json: { question }, signal },
+    );
+  }
+  toolDemo(agent: string, input: ToolDemoInput, signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/agents/${uuid(agent)}/tool-demo`,
+      toolDemoContract,
+      { method: "POST", json: input, signal },
+    );
+  }
+  search(
+    agent: string,
+    query: string,
+    signal?: AbortSignal,
+    mode: "DENSE" | "LEXICAL" | "HYBRID" = "DENSE",
+    rerank = false,
+  ) {
     return this.client.request(
       `${this.base}/agents/${uuid(agent)}/knowledge/search`,
       searchContract,
-      { method: "POST", json: { query, topK: 5 }, signal },
+      { method: "POST", json: { query, topK: 5, mode, rerank }, signal },
     );
   }
   run(agent: string, message: string, signal?: AbortSignal) {

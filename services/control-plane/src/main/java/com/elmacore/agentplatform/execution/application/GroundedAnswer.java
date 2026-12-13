@@ -19,7 +19,7 @@ public final class GroundedAnswer {
  public static RunResult result(UUID run,UUID agent,long duration,ExecutionRuntime.Response output,Context context){
   try{validate(output,context.sources().keySet());}
   catch(RunFailure invalid){
-   if(output!=null&&ExecutionRuntime.MODEL.equals(output.modelId())&&output.usage()!=null&&!invalidUsage(output.usage().inputTokens(),1000000)&&!invalidUsage(output.usage().outputTokens(),800))throw new RunFailure(invalid.code(),invalid.status(),run,output.modelId(),output.usage());
+   if(output!=null&&com.elmacore.agentplatform.execution.application.ExecutionModels.supported(output.modelId())&&output.usage()!=null&&!invalidUsage(output.usage().inputTokens(),1000000)&&!invalidUsage(output.usage().outputTokens(),800))throw new RunFailure(invalid.code(),invalid.status(),run,output.modelId(),output.usage());
    throw invalid;
   }
   return new RunResult(run,agent,"SUCCEEDED",output.answer(),output.sourceIds().stream().distinct().map(context.sources()::get).toList(),output.usage(),duration,null,output.modelId());
@@ -28,7 +28,7 @@ public final class GroundedAnswer {
         if(output==null || output.answer()==null || output.answer().isBlank() || output.answer().codePointCount(0,output.answer().length())>6000
                 || output.answer().indexOf(0)>=0 || !java.nio.charset.StandardCharsets.UTF_8.newEncoder().canEncode(output.answer())
                 || output.sourceIds()==null || output.sourceIds().isEmpty() || output.sourceIds().size()>6
-                || output.sourceIds().stream().anyMatch(s->!allowed.contains(s)) || !ExecutionRuntime.MODEL.equals(output.modelId())
+                || output.sourceIds().stream().anyMatch(s->!allowed.contains(s)) || !com.elmacore.agentplatform.execution.application.ExecutionModels.supported(output.modelId())
                 || output.usage()==null || invalidUsage(output.usage().inputTokens(),1000000) || invalidUsage(output.usage().outputTokens(),800))
             throw new RunFailure("INVALID_MODEL_OUTPUT",502);
     }

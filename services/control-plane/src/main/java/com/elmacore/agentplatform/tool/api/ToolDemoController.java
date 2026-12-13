@@ -18,7 +18,7 @@ public class ToolDemoController {
     private final ToolDemo demo;
     private final ObjectMapper mapper;
     public ToolDemoController(ToolDemo demo,ObjectMapper mapper) {this.demo=demo;this.mapper=mapper;}
-    public record Input(String query,String unitFee,int applicants,UUID approvedProposalId) {
+    public record Input(String query,String unitFee,Integer applicants,UUID approvedProposalId,UUID requestId) {
         @Override public String toString() {return "ToolDemoInput[redacted]";}
     }
     @PostMapping(value="/api/v1/tenants/{tenantId}/agents/{agentId}/tool-demo",consumes=MediaType.APPLICATION_JSON_VALUE)
@@ -30,18 +30,19 @@ public class ToolDemoController {
         tools.jackson.databind.JsonNode json;
         try {json=mapper.readTree(bytes);}
         catch(tools.jackson.core.JacksonException invalid) {throw new IllegalArgumentException("Invalid demo JSON");}
-        if(json==null || !json.isObject() || !json.path("query").isTextual() || !json.path("unitFee").isTextual()
-            || !json.path("applicants").isIntegralNumber() || !json.path("applicants").canConvertToInt()
+        if(json==null || !json.isObject() || !json.path("query").isTextual() || (json.hasNonNull("unitFee") && !json.path("unitFee").isTextual())
+            || (json.hasNonNull("applicants") && (!json.path("applicants").isIntegralNumber() || !json.path("applicants").canConvertToInt()))
+            || (json.hasNonNull("unitFee") != json.hasNonNull("applicants"))
             || (json.hasNonNull("approvedProposalId") && !json.path("approvedProposalId").isTextual()))
             throw new IllegalArgumentException("Invalid demo request");
         Input input;
         try {input=mapper.treeToValue(json,Input.class);}
         catch(tools.jackson.core.JacksonException invalid) {throw new IllegalArgumentException("Invalid demo fields");}
         var context=new TypedToolRegistry.Context(UUID.fromString(jwt.getSubject()),tenantId,agentId,
-            UUID.fromString(org.slf4j.MDC.get("correlation_id")));
+            UUID.fromString(org.slf4j.MDC.get("correlation_id")),input.requestId()==null?UUID.randomUUID():input.requestId());
         try {
             return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(
-                demo.run(context,input.query(),new Calculation(input.unitFee(),input.applicants()),input.approvedProposalId()));
+                demo.run(context,input.query(),input.unitFee()==null?null:new Calculation(input.unitFee(),input.applicants()),input.approvedProposalId()));
         } catch(org.springframework.dao.DataAccessException | org.springframework.transaction.TransactionException failure) {
             throw new com.elmacore.agentplatform.tool.domain.ToolFailure("tool_persistence_failure",500);
         }

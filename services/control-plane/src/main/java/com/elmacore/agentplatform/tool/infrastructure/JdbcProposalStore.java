@@ -36,6 +36,15 @@ public final class JdbcProposalStore implements ProposalStore {
         jdbc.update("INSERT INTO platform.tool_proposals(id,tenant_id,agent_id,created_by,tool_name,tool_version,arguments,rationale,payload_digest,correlation_id) VALUES(?,?,?,?,?,1,?::jsonb,?,?,?)",id,tenant,agent,creator,payload.toolName(),args,payload.rationale(),digest,correlation);
         return get(tenant,id,null,false);
     }
+    @Override public Proposal insertOnce(UUID tenant,UUID agent,UUID creator,UUID id,ToolPayload payload,String digest,UUID correlation) {
+        transaction();
+        jdbc.update("INSERT INTO platform.tool_proposals(id,tenant_id,agent_id,created_by,tool_name,tool_version,arguments,rationale,payload_digest,correlation_id) VALUES(?,?,?,?,?,1,?::jsonb,?,?,?) ON CONFLICT(id) DO NOTHING",
+            id,tenant,agent,creator,payload.toolName(),mapper.writeValueAsString(payload.arguments()),payload.rationale(),digest,correlation);
+        var existing=get(tenant,id,creator,false);
+        if(!existing.agentId().equals(agent) || !existing.payload().equals(payload) || !existing.payloadDigest().equals(digest))
+            throw new ToolFailure("request_id_conflict",409);
+        return existing;
+    }
     @Override public Proposal get(UUID tenant,UUID id,UUID creator,boolean lock){
         transaction();var args=new ArrayList<Object>(List.of(tenant,id));String sql=SELECT+" AND p.id=?";
         if(creator!=null){sql+=" AND p.created_by=?";args.add(creator);}if(lock)sql+=" FOR UPDATE OF p";

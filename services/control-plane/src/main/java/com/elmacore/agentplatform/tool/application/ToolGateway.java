@@ -31,6 +31,12 @@ public final class ToolGateway {
         return tx.execute(scope,()->{draft(scope.tenantId(),agent);return store.insert(scope.tenantId(),agent,scope.userId(),id,payload,Proposal.digest(id,scope.tenantId(),agent,scope.userId(),payload,1),correlation);});
     }
     public Proposal submit(UUID user,UUID tenant,UUID agent,ToolPayload payload,UUID correlation){return create(scope(user,tenant,true),agent,UUID.randomUUID(),payload,correlation);}
+    public Proposal submitOnce(UUID user,UUID tenant,UUID agent,UUID requestId,ToolPayload payload,UUID correlation) {
+        var scope=scope(user,tenant,true);registry.required(payload.toolName(),ToolPayload.VERSION);
+        java.util.Objects.requireNonNull(requestId);
+        return tx.execute(scope,()-> {draft(tenant,agent);return store.insertOnce(tenant,agent,user,requestId,payload,
+            Proposal.digest(requestId,tenant,agent,user,payload,ToolPayload.VERSION),correlation);});
+    }
     public Proposal generate(UUID user,UUID tenant,UUID agent,String intent,UUID correlation){
         ToolPayload.text(intent,1000);var scope=scope(user,tenant,false);
         tx.execute(scope,()->draft(tenant,agent));admission.acquire();

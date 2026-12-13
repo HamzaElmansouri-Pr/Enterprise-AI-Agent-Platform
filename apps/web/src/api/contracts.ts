@@ -273,3 +273,28 @@ export const toolDemoContract = object({
   status: choice("PENDING_APPROVAL", "APPROVED", "REJECTED", "EXECUTING", "SUCCEEDED", "FAILED"),
 });
 export type ToolDemoResult = ReturnType<typeof toolDemoContract>;
+
+const specialistFindingContract = object({ text, sourceIds: array(text, 3) });
+export const multiAgentContract = object({
+  workflow: object({
+    requestId: uuid,
+    mode: choice("DETERMINISTIC"),
+    researcherOutput: array(specialistFindingContract, 3),
+    analystOutput: object({ findings: array(specialistFindingContract, 3), uncertainty: array(text, 3) }),
+    reviewerFeedback: object({ verdict: choice("PASS", "NEEDS_REVISION"), issues: array(text, 6) }),
+    finalAnswer: text,
+    sourceIds: array(text, 3),
+    complete: bool,
+    revisionCount: integer,
+    currentStep: choice("END"),
+    trace: array(object({ role: choice("Researcher", "Analyst", "Reviewer"), revision: integer, status: text, sourceIds: array(text, 9) }), 5),
+  }),
+  citations: (value: unknown) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) invalid();
+    const entries = Object.entries(value as Record<string, unknown>);
+    if (entries.length > 3 || entries.some(([id]) => !/^S[1-3]$/.test(id))) invalid();
+    return Object.fromEntries(entries.map(([id, citation]) => [id, citationContract(citation)]));
+  },
+  durationMs: integer,
+});
+export type MultiAgentResult = ReturnType<typeof multiAgentContract>;

@@ -9,6 +9,7 @@ import { Executions } from "../features/executions/Executions";
 import { Approvals } from "../features/approvals/Approvals";
 import { Conversations } from "../features/conversations/Conversations";
 import { Team } from "../features/team/Team";
+import { MultiAgentDemo } from "../features/executions/MultiAgentDemo";
 import { ToolDemo } from "../features/tools/ToolDemo";
 import { Tasks } from "../features/admissions/Tasks";
 import { ProviderSettings } from "../features/settings/ProviderSettings";
@@ -24,6 +25,7 @@ const pages = [
   ["conversations", "Conversations", "09"],
   ["settings", "Settings", "10"],
   ["tools", "Three-tool demo", "11"],
+  ["multi-agent", "Multi-Agent Demo", "12"],
 ];
 export function Console({
   onContext,
@@ -136,6 +138,8 @@ export function Console({
               onAcknowledge={onAcknowledge}
               pending={pendingTurns}
             />
+          ) : page === "multi-agent" ? (
+            <MultiAgentDemo api={api} />
           ) : page === "tools" && manager ? (
             <ToolDemo api={api} />
           ) : page === "settings" && manager ? (

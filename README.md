@@ -230,3 +230,12 @@ existing human-approved follow-up action. A fixed, explicitly simulated plan rea
 and creates exactly one task after a different manager approves. Calls, arguments,
 results and approval status are visible. No paid API or database migration.
 [Reproduce the offline demo and inspect its actual trace](docs/tasks/EAAP-018.md).
+
+## Multi-agent orchestration — EAAP-019
+
+**Multi-Agent Demo** runs a real LangGraph: Researcher → Analyst → Reviewer, with
+at most one revision for invalid or missing citations. It reuses authorized dense
+knowledge search and original source identities. The three roles are explicitly
+deterministic simulation; real model collaboration is deferred. The console shows
+each contribution, uncertainty, the final cited answer and an execution timeline.
+[Run the offline demo and inspect successful/rejected-citation traces](docs/tasks/EAAP-019.md).

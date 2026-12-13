@@ -5,8 +5,8 @@ import { TenantApi } from "../api/tenant";
 import { WorkflowBuilder } from "../features/workflows/WorkflowBuilder";
 import { defaultWorkflow } from "../features/workflows/model";
 import { agent, page, response, tenant } from "./fixtures";
-import recordedRevision from "../../../../docs/tasks/evidence/eaap-019/revision.json";
-import recordedDemo from "../../../../docs/tasks/evidence/eaap-019/demo.json";
+import recordedRevision from "./fixtures/multi-agent-revision.json";
+import recordedDemo from "./fixtures/multi-agent-demo.json";
 
 beforeEach(() => {
   localStorage.clear();

@@ -9,7 +9,7 @@ import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.*;
 
-public final class HttpExecutionRuntime implements ExecutionRuntime, com.elmacore.agentplatform.conversation.application.ConversationRuntime {
+public final class HttpExecutionRuntime implements ExecutionRuntime, com.elmacore.agentplatform.execution.application.MultiAgentRuntime, com.elmacore.agentplatform.conversation.application.ConversationRuntime {
     private final URI uri;
     private String expectedModel=ExecutionRuntime.MODEL;
     private final String secret;
@@ -27,11 +27,11 @@ public final class HttpExecutionRuntime implements ExecutionRuntime, com.elmacor
         if(!secret.isEmpty() && (secret.length()<32 || secret.length()>128 || secret.codePoints().anyMatch(c->c<33 || c>126)))throw new IllegalArgumentException("Invalid execution secret");
         if(!List.of("http","https").contains(uri.getScheme()) || uri.getHost()==null || uri.getUserInfo()!=null || uri.getQuery()!=null || uri.getFragment()!=null)throw new IllegalArgumentException("Invalid runtime address");
     }
-    @Override public Response execute(ExecutionRuntime.Request body){return execute(body,"");}
-    @Override public Response converse(com.elmacore.agentplatform.conversation.application.ConversationRuntime.Request body){return converse(body,"");}
-    @Override public Response execute(ExecutionRuntime.Request body,String credential){return exchange(body,uri,128*1024,credential);}
-    @Override public Response converse(com.elmacore.agentplatform.conversation.application.ConversationRuntime.Request body,String credential){return exchange(body,URI.create(uri.toString()+"/conversation"),256*1024,credential);}
-    private Response exchange(Object body,URI target,int maxBytes,String credential) {
+    @Override public ExecutionRuntime.Response execute(ExecutionRuntime.Request body){return execute(body,"");}
+    @Override public ExecutionRuntime.Response converse(com.elmacore.agentplatform.conversation.application.ConversationRuntime.Request body){return converse(body,"");}
+    @Override public ExecutionRuntime.Response execute(ExecutionRuntime.Request body,String credential){return exchange(body,uri,128*1024,credential);}
+    @Override public ExecutionRuntime.Response converse(com.elmacore.agentplatform.conversation.application.ConversationRuntime.Request body,String credential){return exchange(body,URI.create(uri.toString()+"/conversation"),256*1024,credential);}
+    private ExecutionRuntime.Response exchange(Object body,URI target,int maxBytes,String credential) {
         if(secret.isEmpty())throw new RunFailure("MODEL_UNAVAILABLE",503);
         com.elmacore.agentplatform.execution.infrastructure.ProviderHeaders.validate(expectedModel,credential);
         CompletableFuture<HttpResponse<byte[]>> pending=null;
@@ -69,10 +69,30 @@ public final class HttpExecutionRuntime implements ExecutionRuntime, com.elmacor
                 var value=json.path("usage").path(field);
                 if(value.isMissingNode() || !(value.isNull() || (value.isIntegralNumber() && value.canConvertToInt())))throw new RunFailure("INVALID_MODEL_OUTPUT",502);
             }
-            return mapper.treeToValue(json,Response.class);
+            return mapper.treeToValue(json,ExecutionRuntime.Response.class);
         } catch(TimeoutException error){throw new RunFailure("PROVIDER_TIMEOUT",504);}
         catch(InterruptedException error){Thread.currentThread().interrupt();throw new RunFailure("RUNTIME_UNAVAILABLE",503);}
         catch(tools.jackson.core.JacksonException|ExecutionException error){throw new RunFailure("RUNTIME_UNAVAILABLE",502);}
+        finally {if(pending!=null && !pending.isDone())pending.cancel(true);}
+    }
+    @Override public com.elmacore.agentplatform.execution.application.MultiAgentRuntime.Response orchestrate(
+            com.elmacore.agentplatform.execution.application.MultiAgentRuntime.Request body) {
+        if(secret.isEmpty())throw new RunFailure("RUNTIME_UNAVAILABLE",503);
+        CompletableFuture<HttpResponse<byte[]>> pending=null;
+        try {
+            byte[] bytes=mapper.writeValueAsBytes(body);
+            if(bytes.length>16384)throw new RunFailure("CONTEXT_LIMIT",400);
+            var request=HttpRequest.newBuilder(URI.create(uri.toString()+"/multi-agent"))
+                .timeout(Duration.ofSeconds(15)).header("Content-Type","application/json")
+                .header("X-Execution-Secret",secret).POST(HttpRequest.BodyPublishers.ofByteArray(bytes)).build();
+            pending=client.sendAsync(request,info->new BoundedBody());
+            var response=pending.get(15,TimeUnit.SECONDS);
+            if(response.statusCode()==503 || response.statusCode()==401)throw new RunFailure("RUNTIME_UNAVAILABLE",503);
+            if(response.statusCode()!=200)throw new RunFailure("RUNTIME_FAILURE",502);
+            return mapper.readValue(response.body(),com.elmacore.agentplatform.execution.application.MultiAgentRuntime.Response.class);
+        }catch(TimeoutException error){throw new RunFailure("PROVIDER_TIMEOUT",504);}
+        catch(InterruptedException error){Thread.currentThread().interrupt();throw new RunFailure("RUNTIME_UNAVAILABLE",503);}
+        catch(tools.jackson.core.JacksonException|ExecutionException error){throw new RunFailure("RUNTIME_FAILURE",502);}
         finally {if(pending!=null && !pending.isDone())pending.cancel(true);}
     }
     private static boolean validToken(tools.jackson.databind.JsonNode n,int max) {return n.isNull() || (n.isIntegralNumber() && n.canConvertToInt() && n.intValue()>=0 && n.intValue()<=max);}

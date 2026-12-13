@@ -7,7 +7,7 @@ import org.springframework.core.*;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
-@RestControllerAdvice(assignableTypes={ToolController.class,ToolDemoController.class,ToolCallsController.class})
+@RestControllerAdvice(assignableTypes={ToolController.class,ToolDemoController.class,ToolCallsController.class,com.elmacore.agentplatform.execution.api.MultiAgentController.class})
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class ToolErrors {
     public record Error(String code,String failureClass){}

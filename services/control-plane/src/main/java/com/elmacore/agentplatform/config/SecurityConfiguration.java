@@ -49,6 +49,7 @@ public class SecurityConfiguration {
                 paths.matcher(HttpMethod.DELETE,"/api/v1/tenants/*/members/*"));
         var toolWrites = new OrRequestMatcher(
                 paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tools/calls"),
+                paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/multi-agent-demo"),
                 paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tool-demo"),
                 paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tool-proposals"),
                 paths.matcher(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tool-proposals/generate"),
@@ -89,7 +90,7 @@ public class SecurityConfiguration {
                         .requestMatchers(HttpMethod.POST, "/api/v1/tenants/*/agents/*/runs").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/tenants/*/agents/*/runs/*").authenticated()
                         .requestMatchers(HttpMethod.GET,"/api/v1/tenants/*/agents/*/tools").authenticated()
-                        .requestMatchers(HttpMethod.POST,"/api/v1/tenants/*/agents/*/tools/calls","/api/v1/tenants/*/agents/*/tool-demo","/api/v1/tenants/*/agents/*/tool-proposals","/api/v1/tenants/*/agents/*/tool-proposals/generate","/api/v1/tenants/*/tool-proposals/*/approve","/api/v1/tenants/*/tool-proposals/*/reject","/api/v1/tenants/*/tool-proposals/*/execute").authenticated()
+                        .requestMatchers(HttpMethod.POST,"/api/v1/tenants/*/agents/*/multi-agent-demo","/api/v1/tenants/*/agents/*/tools/calls","/api/v1/tenants/*/agents/*/tool-demo","/api/v1/tenants/*/agents/*/tool-proposals","/api/v1/tenants/*/agents/*/tool-proposals/generate","/api/v1/tenants/*/tool-proposals/*/approve","/api/v1/tenants/*/tool-proposals/*/reject","/api/v1/tenants/*/tool-proposals/*/execute").authenticated()
                         .requestMatchers(HttpMethod.GET,"/api/v1/tenants/*/tool-proposals","/api/v1/tenants/*/tool-proposals/*","/api/v1/tenants/*/admissions/followup-tasks").authenticated()
                         .anyRequest().denyAll())
                 // Only approved stateless login/agent/knowledge writes are exempt: authentication uses bearer

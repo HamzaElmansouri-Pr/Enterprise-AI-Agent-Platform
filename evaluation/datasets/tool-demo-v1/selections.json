@@ -1,0 +1,5 @@
+[
+  {"toolId":"knowledge.search","toolVersion":1,"requestId":"01800000-0000-4000-8000-000000000001","arguments":{"query":"registration"}},
+  {"toolId":"utility.calculate","toolVersion":1,"requestId":"01800000-0000-4000-8000-000000000002","arguments":{"operation":"MULTIPLY","left":"250","right":"3"}},
+  {"toolId":"admissions.create_followup_task","toolVersion":1,"requestId":"01800000-0000-4000-8000-000000000003","arguments":{"payload":{"toolName":"admissions.create_followup_task","arguments":{"title":"Review registration estimate","description":"Synthetic estimate: 250 MAD x 3 applicants = 750 MAD. Verify authorized source evidence.","priority":"NORMAL"},"rationale":"Deterministic offline tool-selection fixture, not a model output."}}}
+]

@@ -1,5 +1,8 @@
 import { ApiClient } from "./client";
 import {
+  toolDemoContract,
+  toolDescriptionContract,
+  array,
   providerStatusContract,
   memberContract,
   invitationContract,
@@ -28,6 +31,13 @@ export type ManualInput = {
     priority: "LOW" | "NORMAL" | "HIGH";
   };
   rationale: string;
+};
+export type ToolDemoInput = {
+  query: string;
+  unitFee?: string;
+  applicants?: number;
+  approvedProposalId?: string;
+  requestId?: string;
 };
 export class TenantApi {
   readonly client: ApiClient;
@@ -130,6 +140,20 @@ export class TenantApi {
       `${this.base}/knowledge/documents/${uuid(document)}/agents/${uuid(agent)}`,
       documentContract,
       { method: remove ? "DELETE" : "POST", signal },
+    );
+  }
+  tools(agent: string, signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/agents/${uuid(agent)}/tools`,
+      array(toolDescriptionContract, 3),
+      { signal },
+    );
+  }
+  toolDemo(agent: string, input: ToolDemoInput, signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/agents/${uuid(agent)}/tool-demo`,
+      toolDemoContract,
+      { method: "POST", json: input, signal },
     );
   }
   search(

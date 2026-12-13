@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 
 public interface ProposalStore {
     Proposal insert(UUID tenant,UUID agent,UUID creator,UUID id,ToolPayload payload,String digest,UUID correlation);
+    Proposal insertOnce(UUID tenant,UUID agent,UUID creator,UUID id,ToolPayload payload,String digest,UUID correlation);
     Proposal get(UUID tenant,UUID id,UUID visibleCreator,boolean lock);
     List<Proposal> list(UUID tenant,UUID visibleCreator,int limit,long offset);
     void decide(UUID tenant,Proposal proposal,UUID actor,boolean approve,String reason,UUID correlation);

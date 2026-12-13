@@ -63,7 +63,6 @@ class KnowledgeIngestionIT {
             }
         }
     }
-    @AfterAll static void cleanup()throws Exception {deleteKeys();}
     String path(UUID t){return "/api/v1/tenants/"+t+"/knowledge/documents";}
     String search(UUID t,UUID a){return "/api/v1/tenants/"+t+"/agents/"+a+"/knowledge/search";}
     String bearer(UUID user){return "Bearer "+tokens.issue(user);}

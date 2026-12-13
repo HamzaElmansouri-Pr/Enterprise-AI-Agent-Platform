@@ -245,3 +245,31 @@ export const providerStatusContract = object({
   updatedAt: nullable(date),
 });
 export type ProviderStatus = ReturnType<typeof providerStatusContract>;
+
+export const toolDescriptionContract = object({
+  name: text,
+  version: integer,
+  description: text,
+  readOnly: bool,
+  approvalRequired: bool,
+  approvalPolicy: text,
+  timeoutMs: integer,
+});
+export const toolDemoContract = object({
+  planning: choice("DETERMINISTIC_NO_LLM"),
+  traceId: uuid,
+  steps: array(object({
+    tool: text,
+    toolVersion: (v: unknown) => v === undefined ? 1 : integer(v),
+    status: text,
+    durationMs: number,
+    states: (v: unknown) => v === undefined ? [] : array(text, 8)(v),
+    proposedArguments: (v: unknown) => v ?? null,
+  }), 3),
+  passages: array(matchContract, 3),
+  total: text,
+  proposalId: uuid,
+  taskId: nullable(uuid),
+  status: choice("PENDING_APPROVAL", "APPROVED", "REJECTED", "EXECUTING", "SUCCEEDED", "FAILED"),
+});
+export type ToolDemoResult = ReturnType<typeof toolDemoContract>;

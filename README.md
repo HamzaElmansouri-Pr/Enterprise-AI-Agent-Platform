@@ -1,5 +1,9 @@
 # Enterprise AI Agent Platform
 
+An AI engineering **portfolio showcase**, not a production SaaS. From EAAP-018
+onward, each milestone delivers a small working demo, minimal UI and focused
+offline tests while preserving existing security controls.
+
 AI agent orchestration and management platform. The Spring control plane provides tenant-authorized agents, knowledge ingestion/retrieval, controlled LangGraph question answering and human-approved tool execution. EAAP-008 adds the functional React tenant operations console: login, tenant verification, agents, documents/search, single-turn execution, proposals/approvals and follow-up tasks. See [console setup and walkthrough](docs/engineering/web-console-operations.md) and [ADR 0007](docs/architecture/decisions/0007-tenant-operations-console.md). EAAP-009 adds invite-only accounts and Team & Access membership administration; see [tenant access operations](docs/engineering/tenant-access-operations.md) and [ADR 0008](docs/architecture/decisions/0008-tenant-invitations-and-access-management.md). EAAP-010 adds private persistent multi-turn conversations with bounded history and durable request-id replay protection; see [conversation operations](docs/engineering/conversation-operations.md). Unrestricted public signup, external business integrations, billing and production hosting remain outside scope.
 
 ## Run the complete local project
@@ -216,3 +220,13 @@ python3 -m evaluation.advanced_rag --model-dir /path/to/prepared/e5-model \
 Existing documents are preserved by a forward expression-index migration.
 Execution/conversation retrieval can opt into hybrid with
 `KNOWLEDGE_EXECUTION_RETRIEVAL_MODE=HYBRID`; citation validators remain unchanged.
+
+## Three typed tools — EAAP-018
+
+The **Ask an agent → Show simulated tool workflow** view (also **Three-tool demo**)
+connects dense `knowledge.search`, four-operation `utility.calculate`, and the
+existing human-approved follow-up action. A fixed, explicitly simulated plan reads
+250 MAD and 3 applicants from a synthetic admission document, calculates 750 MAD,
+and creates exactly one task after a different manager approves. Calls, arguments,
+results and approval status are visible. No paid API or database migration.
+[Reproduce the offline demo and inspect its actual trace](docs/tasks/EAAP-018.md).

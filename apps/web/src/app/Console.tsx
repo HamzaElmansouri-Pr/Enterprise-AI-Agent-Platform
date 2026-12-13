@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import type { ApiClient } from "../api/client";
 import type { TenantContext } from "../api/contracts";
 import { TenantApi } from "../api/tenant";
@@ -13,6 +13,7 @@ import { MultiAgentDemo } from "../features/executions/MultiAgentDemo";
 import { ToolDemo } from "../features/tools/ToolDemo";
 import { Tasks } from "../features/admissions/Tasks";
 import { ProviderSettings } from "../features/settings/ProviderSettings";
+const WorkflowBuilder = lazy(() => import("../features/workflows/WorkflowBuilder").then((module) => ({ default: module.WorkflowBuilder })));
 const pages = [
   ["dashboard", "Overview", "01"],
   ["agents", "Agents", "02"],
@@ -26,6 +27,7 @@ const pages = [
   ["settings", "Settings", "10"],
   ["tools", "Three-tool demo", "11"],
   ["multi-agent", "Multi-Agent Demo", "12"],
+  ["workflows", "Workflow Builder", "13"],
 ];
 export function Console({
   onContext,
@@ -138,6 +140,8 @@ export function Console({
               onAcknowledge={onAcknowledge}
               pending={pendingTurns}
             />
+          ) : page === "workflows" ? (
+            <Suspense fallback={<p role="status">Loading workflow editor…</p>}><WorkflowBuilder api={api} /></Suspense>
           ) : page === "multi-agent" ? (
             <MultiAgentDemo api={api} />
           ) : page === "tools" && manager ? (

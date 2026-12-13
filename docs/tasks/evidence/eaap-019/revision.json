@@ -1,0 +1,49 @@
+{
+  "mode": "DETERMINISTIC",
+  "scenario": "Invalid S99 citation rejected, then one permitted revision",
+  "trace": [
+    {
+      "role": "Researcher",
+      "revision": 0,
+      "status": "knowledge.search",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "role": "Analyst",
+      "revision": 0,
+      "status": "DETERMINISTIC",
+      "sourceIds": [
+        "S99"
+      ]
+    },
+    {
+      "role": "Reviewer",
+      "revision": 0,
+      "status": "NEEDS_REVISION",
+      "sourceIds": []
+    },
+    {
+      "role": "Analyst",
+      "revision": 1,
+      "status": "DETERMINISTIC",
+      "sourceIds": [
+        "S1"
+      ]
+    },
+    {
+      "role": "Reviewer",
+      "revision": 1,
+      "status": "PASS",
+      "sourceIds": []
+    }
+  ],
+  "revisionCount": 1,
+  "complete": true,
+  "finalAnswer": "Admission requirements: passport and transcript.\nRegistration fee (MAD): 250 per applicant.\nApplicant preparation: bring original documents and a completed application. [S1]\nUncertainty: Deterministic extracts; policy completeness and factual correctness are unverified.",
+  "sourceIds": [
+    "S1"
+  ],
+  "limitation": "Citation membership validation does not prove factual correctness."
+}

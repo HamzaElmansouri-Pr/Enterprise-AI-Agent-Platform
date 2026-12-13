@@ -14,6 +14,7 @@ import org.springframework.core.env.Environment;
 @Configuration(proxyBeanMethods=false)
 @ConditionalOnWebApplication(type=ConditionalOnWebApplication.Type.SERVLET)
 public class ExecutionWiring {
+    @Bean MultiAgentDemo multiAgentDemo(com.elmacore.agentplatform.tool.application.TypedToolRegistry tools,HttpExecutionRuntime runtime,ExecutionAdmission admission) {return new MultiAgentDemo(tools,runtime,admission);}
     @Bean ExecutionAdmission executionAdmission(){return new ExecutionAdmission();}
     @Bean RunStore runStore(DataSource source,ObjectMapper mapper){return new JdbcRunStore(source,mapper);}
     @Bean HttpExecutionRuntime executionRuntime(Environment env,ObjectMapper mapper) {

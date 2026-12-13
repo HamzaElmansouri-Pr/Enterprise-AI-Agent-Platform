@@ -84,3 +84,5 @@ EAAP-000–013 are accepted. [Implementation and verification evidence](EAAP-014
 - [EAAP-017 — Advanced RAG retrieval](EAAP-017.md): stacked on unmerged EAAP-016; independent review required.
 
 - [EAAP-018 — Three typed tools and deterministic demo](EAAP-018.md): portfolio MVP; pending independent review.
+
+- [EAAP-019 — Multi-agent orchestration MVP](EAAP-019.md): real bounded LangGraph, deterministic specialists; stacked on EAAP-018, pending independent review.

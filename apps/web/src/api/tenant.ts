@@ -1,5 +1,6 @@
 import { ApiClient } from "./client";
 import {
+  multiAgentContract,
   toolDemoContract,
   toolDescriptionContract,
   array,
@@ -147,6 +148,12 @@ export class TenantApi {
       `${this.base}/agents/${uuid(agent)}/tools`,
       array(toolDescriptionContract, 3),
       { signal },
+    );
+  }
+  multiAgent(agent: string, question: string, signal?: AbortSignal) {
+    return this.client.request(
+      `${this.base}/agents/${uuid(agent)}/multi-agent-demo`, multiAgentContract,
+      { method: "POST", json: { question }, signal },
     );
   }
   toolDemo(agent: string, input: ToolDemoInput, signal?: AbortSignal) {

@@ -86,3 +86,5 @@ EAAP-000–013 are accepted. [Implementation and verification evidence](EAAP-014
 - [EAAP-018 — Three typed tools and deterministic demo](EAAP-018.md): portfolio MVP; pending independent review.
 
 - [EAAP-019 — Multi-agent orchestration MVP](EAAP-019.md): real bounded LangGraph, deterministic specialists; stacked on EAAP-018, pending independent review.
+
+- [EAAP-020 — Visual Workflow Builder MVP](EAAP-020.md): local layout editing and validation over the existing fixed EAAP-019 runtime; pending review.

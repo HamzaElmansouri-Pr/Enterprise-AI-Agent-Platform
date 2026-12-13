@@ -239,3 +239,12 @@ knowledge search and original source identities. The three roles are explicitly
 deterministic simulation; real model collaboration is deferred. The console shows
 each contribution, uncertainty, the final cited answer and an execution timeline.
 [Run the offline demo and inspect successful/rejected-citation traces](docs/tasks/EAAP-019.md).
+
+## Visual Workflow Builder — EAAP-020
+
+**Workflow Builder** provides a draggable React Flow canvas, display-label editing,
+validated tenant-local save/load and JSON import/export. Only the supported
+Researcher → Analyst → Reviewer template can run through the existing EAAP-019
+API. Returned citations, verdict and timeline appear beside completed-node highlights.
+Layouts do not change the fixed deterministic backend or enable arbitrary execution.
+[Demo, schema, focused checks and limitations](docs/tasks/EAAP-020.md).

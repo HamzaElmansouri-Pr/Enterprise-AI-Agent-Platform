@@ -223,9 +223,10 @@ Execution/conversation retrieval can opt into hybrid with
 
 ## Three typed tools — EAAP-018
 
-The **Three-tool demo** screen connects `knowledge.search`, decimal multiplication
-through `utility.calculate`, and the existing human-approved follow-up action.
-A deterministic plan searches a synthetic registration document, calculates
-250 × 3 = 750 MAD, and creates one follow-up only after a separate manager approves.
-No LLM, paid API, new approval system or database migration.
-[Reproduce the demo and inspect its actual trace](docs/tasks/EAAP-018.md).
+The **Ask an agent → Show simulated tool workflow** view (also **Three-tool demo**)
+connects dense `knowledge.search`, four-operation `utility.calculate`, and the
+existing human-approved follow-up action. A fixed, explicitly simulated plan reads
+250 MAD and 3 applicants from a synthetic admission document, calculates 750 MAD,
+and creates exactly one task after a different manager approves. Calls, arguments,
+results and approval status are visible. No paid API or database migration.
+[Reproduce the offline demo and inspect its actual trace](docs/tasks/EAAP-018.md).

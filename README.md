@@ -1,12 +1,93 @@
 # Enterprise AI Agent Platform
 
-An AI engineering **portfolio showcase**, not a production SaaS. From EAAP-018
-onward, each milestone delivers a small working demo, minimal UI and focused
-offline tests while preserving existing security controls.
+An AI engineering portfolio workbench demonstrating **evidence-based RAG,
+bounded LangGraph orchestration and human-approved tool execution**.
+Built to make the architecture, controls and measurable limitations visible.
+This is a portfolio showcase, not a production enterprise SaaS.
 
-AI agent orchestration and management platform. The Spring control plane provides tenant-authorized agents, knowledge ingestion/retrieval, controlled LangGraph question answering and human-approved tool execution. EAAP-008 adds the functional React tenant operations console: login, tenant verification, agents, documents/search, single-turn execution, proposals/approvals and follow-up tasks. See [console setup and walkthrough](docs/engineering/web-console-operations.md) and [ADR 0007](docs/architecture/decisions/0007-tenant-operations-console.md). EAAP-009 adds invite-only accounts and Team & Access membership administration; see [tenant access operations](docs/engineering/tenant-access-operations.md) and [ADR 0008](docs/architecture/decisions/0008-tenant-invitations-and-access-management.md). EAAP-010 adds private persistent multi-turn conversations with bounded history and durable request-id replay protection; see [conversation operations](docs/engineering/conversation-operations.md). Unrestricted public signup, external business integrations, billing and production hosting remain outside scope.
+![EAAP dashboard — live authorized records alongside labeled offline evidence](docs/images/dashboard.png)
 
-## Run the complete local project
+## Capabilities
+
+- **RAG with evidence:** local multilingual E5 embeddings, pgvector, lexical/hybrid
+  retrieval, citations and a reproducible retrieval benchmark.
+- **Structured tools:** a small typed registry with `knowledge.search`,
+  `utility.calculate` and one existing internal follow-up action.
+- **Human approval:** independent manager review, payload digest binding and
+  idempotent execution through Spring's existing Tool Gateway.
+- **LangGraph orchestration:** Researcher → Analyst → Reviewer with explicit
+  state, bounded revision and an inspectable execution timeline.
+- **Visual workflows:** edit and save a three-role layout locally, then execute
+  the existing fixed graph; presentation settings never authorize actions.
+- **Security boundaries:** authenticated tenant membership, application-owned
+  authorization, PostgreSQL RLS, private conversations and bounded execution.
+
+**Simulation boundary:** multi-agent specialist responses and the three-tool plan
+are deterministic simulations. Retrieval, arithmetic, authorization, approval and
+internal task execution are real. Citation PASS checks source IDs, not truth.
+Real-model quality and production operations remain unverified.
+
+## Running application gallery
+
+Actual 1440px browser captures from the synthetic local tenant; no mocked HTTP
+responses or paid model calls. The dashboard marks live API records, a bundled
+recorded demo session and offline benchmark results separately.
+
+| Agent configurations | Cited knowledge retrieval |
+| --- | --- |
+| ![Four synthetic agent configurations](docs/images/agents.png) | ![Real dense retrieval over synthetic admission documents](docs/images/knowledge-rag.png) |
+| Approved tool execution | Deterministic multi-agent workflow |
+| ![Three real tools and an independently approved follow-up task](docs/images/tool-calling.png) | ![Researcher, Analyst, Reviewer and cited answer](docs/images/multi-agent.png) |
+
+<details>
+<summary>Visual workflow builder — saved layout and completed graph</summary>
+
+![Three-role visual workflow with actual fixed-graph execution](docs/images/workflow-builder.png)
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI[React / TypeScript console] --> CP[Spring control plane]
+    CP --> DB[(PostgreSQL + pgvector / tenant RLS)]
+    CP --> RT[FastAPI + LangGraph runtime]
+    RT --> TG[Spring Tool Gateway]
+    TG --> AP[Independent human approval]
+    AP --> TASK[Idempotent internal follow-up task]
+    RT --> E5[Local E5 embeddings]
+    RT --> MODEL[Controlled model provider / optional]
+```
+
+Spring owns authorization, persistence and state-changing actions. Python owns
+bounded graph execution and provider adapters. The browser never makes security
+decisions or receives internal service secrets. See the
+[architecture records](docs/architecture/decisions/) and
+[security standards](docs/engineering/).
+
+## Stack and structure
+
+- Java 21, Spring Boot 4.2.0 / Spring Framework 7.1.0, Maven 3.9.11 via Maven Wrapper 3.3.4.
+- Python 3.12, FastAPI 0.165.0, LangGraph 1.2.24, uv 0.13.9.
+- React 19.3.1, TypeScript 6.0.3, Vite 8.3.8, Node 22, npm.
+- PostgreSQL 17 with pgvector 0.8.7, Docker Compose, GitHub Actions.
+
+```text
+apps/web/                     React + TypeScript application
+services/control-plane/       Spring Boot application and security configuration
+services/agent-runtime/       FastAPI entry point, routes, settings, and tests
+infrastructure/docker/        Container versions and development operations
+docs/architecture/            Logical boundaries and architecture records
+docs/engineering/             Coding, security, testing, and Git standards
+docs/tasks/                   Task inventory and delivery evidence
+.github/workflows/ci.yaml     Independent Java, Python, and frontend checks
+compose.yaml                  Four-service development environment
+```
+
+Follow [AGENTS.md](AGENTS.md), the [architecture foundation](docs/architecture/README.md), [EAAP-001 notes](docs/tasks/EAAP-001.md), and [database operations](docs/engineering/database-operations.md). Exact direct dependencies are pinned in `pom.xml` and `pyproject.toml`/`package.json`; Python and npm transitive resolutions are committed in `uv.lock` and `package-lock.json`. Java dependencies/plugins use Spring Boot's pinned parent management, including JPA, Flyway 11.7.2, PostgreSQL JDBC 42.7.12, and Testcontainers 1.21.4; Maven has no native npm-style lockfile. EAAP-012 pins focused managed security overrides for Jackson 2.21.7, Tomcat 10.1.59, JDBC 42.7.12 and Log4j2 2.25.5; see the operational threat model for advisory scope and remaining Spring support decisions.
+
+## Quick start
 
 With Docker Engine, the modern Compose plugin, and Buildx installed, verify:
 
@@ -32,219 +113,105 @@ Open the frontend at http://127.0.0.1:4173 and Java health at http://127.0.0.1:8
 
 Knowledge processing is opt-in: prepare the pinned local model and internal secret, then use `compose.knowledge.yaml` together with signing configuration. Follow the [exact knowledge setup commands](docs/engineering/knowledge-operations.md); baseline startup keeps the worker disabled.
 
-## Stack and structure
+## Optional synthetic showcase
 
-- Java 21, Spring Boot 4.2.0 / Spring Framework 7.1.0, Maven 3.9.11 via Maven Wrapper 3.3.4.
-- Python 3.12, FastAPI 0.165.0, LangGraph 1.2.24, uv 0.13.9.
-- React 19.3.1, TypeScript 6.0.3, Vite 8.3.8, Node 22, npm.
-- PostgreSQL 17 with pgvector 0.8.7, Docker Compose, GitHub Actions.
-
-```text
-apps/web/                     React + TypeScript application
-services/control-plane/       Spring Boot application and security configuration
-services/agent-runtime/       FastAPI entry point, routes, settings, and tests
-infrastructure/docker/        Container versions and development operations
-docs/architecture/            Logical boundaries and architecture records
-docs/engineering/             Coding, security, testing, and Git standards
-docs/tasks/                   Task inventory and delivery evidence
-.github/workflows/ci.yaml     Independent Java, Python, and frontend checks
-compose.yaml                  Four-service development environment
-```
-
-Follow [AGENTS.md](AGENTS.md), the [architecture foundation](docs/architecture/README.md), [EAAP-001 notes](docs/tasks/EAAP-001.md), and [database operations](docs/engineering/database-operations.md). Exact direct dependencies are pinned in `pom.xml` and `pyproject.toml`/`package.json`; Python and npm transitive resolutions are committed in `uv.lock` and `package-lock.json`. Java dependencies/plugins use Spring Boot's pinned parent management, including JPA, Flyway 11.7.2, PostgreSQL JDBC 42.7.12, and Testcontainers 1.21.4; Maven has no native npm-style lockfile. EAAP-012 pins focused managed security overrides for Jackson 2.21.7, Tomcat 10.1.59, JDBC 42.7.12 and Log4j2 2.25.5; see the operational threat model for advisory scope and remaining Spring support decisions.
-
-## Prerequisites
-
-For host development: **JDK** 21 (including `javac`, with `JAVA_HOME` set correctly), Python 3.12, uv 0.13.9, Node.js 22.12 or newer within major 22, and npm. Initial dependency downloads require network access. Maven is downloaded and checksum-verified by the wrapper; no global Maven install is needed. On POSIX systems install `unzip` and `sha256sum` or `shasum` so the wrapper validates the pinned ZIP archive. Commands below assume a POSIX shell; Windows can use `mvnw.cmd` for Maven.
-
-For containers: Docker Engine and Docker Compose v2 or newer with Buildx support. No host Java/Python/Node is required for Compose. Allow build-time headroom on a 16 GB RAM development machine; configured runtime memory caps total 2 GiB, excluding Docker/build overhead.
-
-## Start applications on the host
-
-Run each in a separate terminal from the repository root:
+First enable authentication, local E5 knowledge processing and internal execution:
+follow [authentication setup](docs/engineering/authentication-operations.md),
+[knowledge setup](docs/engineering/knowledge-operations.md) and
+[execution setup](docs/engineering/agent-execution-operations.md). No paid provider key
+is needed for the seed or deterministic demos. Keep signing keys and internal
+secrets outside source control. Start the configured stack:
 
 ```sh
-cd services/control-plane
-./mvnw spring-boot:run
+docker compose -f compose.yaml -f compose.auth.yaml -f compose.knowledge.yaml \
+  -f compose.execution.yaml up -d --build --wait
+# Install the existing pinned Python development environment once:
+(cd services/agent-runtime && uv sync --locked)
+# Explicit opt-in; refuses non-loopback targets:
+services/agent-runtime/.venv/bin/python -m showcase.seed --allow-local-demo --write-snapshot
+# Repeat the same command: record identities and counts must remain unchanged.
 ```
+
+This creates **EAAP Showcase v1 · synthetic**, four agents (Admissions Assistant,
+Researcher, Analyst, Reviewer), three admission documents, nine knowledge
+associations, two proposals and one approved task. The Reviewer has no knowledge:
+its durable example run fails with `INSUFFICIENT_KNOWLEDGE` before model dispatch.
+The successful example is the approved deterministic tool execution, not a fake
+successful LLM run. Workflow results remain transient; the dashboard bundles an
+explicitly labeled capture of actual operation timestamps and durations.
+
+Generated owner/reviewer login details and stable record IDs are in the
+owner-readable file `~/.local/state/eaap-showcase/v1.json`, outside the repository.
+Use its `ownerEmail`/`ownerPassword` to sign in and choose the synthetic organization.
+Never publish that file. No credentials appear in the screenshots.
+
+Reruns reuse the dedicated demo tenant and verify stable record counts. Avoid
+manual record creation in that tenant while checking idempotency. For a fresh
+fixture use `--instance v2`; this creates a separate tenant and preserves existing
+data. There is intentionally no destructive database reset command. Do not run
+this optional operator command against a shared or production environment.
+
+To recapture the gallery with an already installed Playwright environment:
 
 ```sh
-cd services/agent-runtime
-uv sync --locked
-uv run --locked uvicorn agent_runtime.main:app --host 127.0.0.1 --port 8000 --no-server-header --no-proxy-headers
+# In a separate terminal; Node 22 and npm ci in apps/web are prerequisites:
+npm --prefix apps/web run dev -- --host 127.0.0.1 --port 5173 --strictPort
+# Set EAAP_PLAYWRIGHT_PACKAGE to the absolute package.json containing
+# @playwright/test and install its Chromium browser if not already available.
+node showcase/capture.mjs
 ```
+
+The default Playwright package path matches this workspace's existing EAAP-015
+browser installation. The capture uses actual UI requests and replays the seeded
+approved proposal, so it does not create another task.
+
+## Reproduce the demos
+
+1. **Knowledge search:** select Admissions Assistant; search “admission requirements
+   registration” in Dense mode. Inspect original document/chunk citations.
+2. **Three-tool demo:** select the same agent and use “admission registration”.
+   Enter `proof.proposalId` from the protected seed file to replay the existing
+   approval. Result: **250 MAD × 3 = 750 MAD**, same task identity.
+   To demonstrate a new approval, prepare a new proposal and ask the synthetic
+   reviewer account to approve it in a separate browser session before execution.
+3. **Multi-Agent Demo:** run the default admissions question. Inspect each role,
+   Reviewer PASS, cited answer and bounded revision timeline.
+4. **Workflow Builder:** move a role, save, reset and load the local layout; select
+   Admissions Assistant and run. The fixed LangGraph executes and three nodes turn
+   green. Layout changes do not change the execution topology.
+
+## Retrieval benchmark
+
+[EAAP-017 report](evaluation/reports/eaap-017-advanced-rag/report.md) uses 48 synthetic
+queries (44 labeled), local E5 and PostgreSQL. Published MRR: dense **0.890**,
+lexical **0.760**, hybrid **0.859**, hybrid with coverage reranking **0.866**.
+Hybrid did not improve aggregate MRR; dense remains the default. This corpus does
+not establish general retrieval quality or live-model answer quality. Dashboard
+bars reproduce these results; they are not current tenant telemetry.
+
+See [evaluation runners](evaluation/), the
+[EAAP-021 delivery report](docs/tasks/EAAP-021.md) and
+[browser evidence](docs/tasks/evidence/eaap021/browser.json).
+
+## Validation and maturity
 
 ```sh
-cd apps/web
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
+npm --prefix apps/web run build
+npm --prefix apps/web run lint
+npm --prefix apps/web test
+services/agent-runtime/.venv/bin/python -m pytest showcase/tests -q
+services/agent-runtime/.venv/bin/ruff check showcase
 ```
 
-The Java server uses port 8080 (`PORT` overrides it). Python defaults to production-safe settings: debug and documentation routes are disabled, no CORS middleware is installed, and `APP_ENV` accepts only `development`, `test`, `production`, or explicit `pilot`. `APP_ENV` defaults to `production`; local Compose sets `development` without enabling debug or docs. Health checks do not require PostgreSQL or credentials.
+The showcase has focused offline tests, a real browser walkthrough and existing
+Spring/PostgreSQL/LangGraph integration checks. It adds no analytics backend,
+schema migrations or security bypasses. Counts use bounded authorized pages;
+“+” means more records exist. Workflow layouts are browser-local, traces are
+transient, and recorded dashboard activity is a bundled public synthetic fixture,
+not a tenant history feed. Only light theme styling is supplied. Hosted LLM
+execution is optional and not validated by this showcase.
 
-| Component | Host URL | Expected result |
-| --- | --- | --- |
-| Control plane | `http://127.0.0.1:8080/actuator/health` | `{"status":"UP"}` |
-| Agent runtime | `http://127.0.0.1:8000/health` | `{"status":"ok","service":"agent-runtime"}` |
-| Frontend dev server | `http://127.0.0.1:5173` | Tenant operations login |
-| Frontend Compose preview | `http://127.0.0.1:4173` | Built tenant operations console |
-
-Spring permits anonymous `GET /actuator/health` and JSON `POST /api/v1/auth/login`; tenant context and agent configuration routes require a valid bearer and live membership. OWNER/ADMIN manage agent configurations; MEMBER has read access. Unspecified paths remain denied. See [authentication operations](docs/engineering/authentication-operations.md). Security filters and CSRF protection remain enabled, no development user is generated, and health details/other Actuator endpoints are not exposed.
-
-## Environment configuration
-
-Copy `.env.example` to the ignored root `.env` and set four different unique **local development** passwords: `POSTGRES_PASSWORD`, `MIGRATION_DB_PASSWORD`, `DB_PASSWORD`, and `IDENTITY_OPERATOR_DB_PASSWORD`. The example intentionally has no passwords. Do not commit `.env` or use these development settings in production. The regular control plane receives only `DB_PASSWORD`; bootstrap/migration credentials are never embedded in application images. Python/frontend receive no database credentials.
-
-`POSTGRES_USER` and `POSTGRES_DB` default to `eaap_dev`. This is the local database bootstrap account; ordinary Java runtime uses `eaap_runtime` and one-shot migrations use `eaap_migration`; offline identity bootstrap uses `eaap_identity_operator`. `DB_URL` configures the host Java JDBC URL (Compose supplies its internal PostgreSQL DNS address). Hibernate cannot create schemas, Flyway is disabled during normal startup, and the connection pool has a zero idle minimum. `APP_ENV` configures the Python environment label. Host commands read process environment; they do not automatically load the root `.env`.
-
-The browser uses relative `/api/v1/` paths through Vite's fixed Spring proxy: host development to `127.0.0.1:8080`, web container to `control-plane:8080`. No browser API URL or secret is required. Tokens stay in memory; reload requires login. Old VITE API URL settings are unused. See [console operations](docs/engineering/web-console-operations.md).
-
-## Docker Compose
-
-```sh
-cp .env.example .env
-# Edit .env and set all four distinct passwords before continuing.
-docker compose config --quiet
-docker compose up -d --wait postgres
-docker compose build control-plane
-# Administrator-only pgvector provisioning is required before V4.
-docker compose exec -T postgres sh -c 'exec psql -X -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /opt/eaap/knowledge-extension.sql'
-# Export MIGRATION_DB_PASSWORD from your local secret source, without echoing it.
-docker compose run --rm --no-deps -e MIGRATION_DB_PASSWORD control-plane --spring.profiles.active=migration
-docker compose up --build --wait
-docker compose ps
-docker compose logs --tail=100
-docker compose down
-```
-
-Use either host servers or Compose to avoid port conflicts. All published development ports bind to `127.0.0.1`; PostgreSQL has no published host port. Services share Compose's default network and resolve each other by service name. Browser requests stay on the web origin; the web proxy reaches Spring using Compose DNS. Process health intentionally does not depend on database startup or migration state. Data persists in the `postgres-data` named volume when containers stop; do not remove the volume unless intentionally discarding local data. Existing EAAP-001 volumes need explicit [role provisioning](docs/engineering/database-operations.md) before migration; initialization scripts never reset them automatically.
-
-See [container operations](infrastructure/docker/README.md) for exact image versions, health checks, resource caps, and pgvector verification. Vite preview serves the built frontend for local development only; production hosting is outside this task.
-
-## Validation and CI
-
-```sh
-cd services/control-plane
-./mvnw -B -ntp verify
-```
-
-```sh
-cd services/agent-runtime
-uv sync --locked
-uv run --locked ruff check .
-uv run --locked ruff format --check .
-uv run --locked pytest
-```
-
-```sh
-cd apps/web
-npm ci
-npm run lint
-npm run typecheck
-npm test
-npm run build
-```
-
-Java `verify` requires Docker: it covers HTTP security/liveness with an unavailable database, then agent configuration/lifecycle/concurrency, login/JWT/membership/bootstrap and Flyway/schema/role/RLS behavior using a disposable Testcontainers PostgreSQL instance. No development data is used. The migration and isolation design is recorded in [ADR 0001](docs/architecture/decisions/0001-postgresql-tenant-isolation.md). Python tests cover response/schema, hidden docs, safe settings, and lack of permissive CORS. Vitest exercises login, tenant isolation in UI state, feature interactions and approval safeguards using test-only HTTP fixtures and jsdom.
-
-GitHub Actions runs these components independently with read-only repository permissions, immutable action SHAs, and no deployment or paid API calls. See [EAAP-001 evidence](docs/tasks/EAAP-001.md) and [EAAP-002 evidence](docs/tasks/EAAP-002.md) for executed checks and limitations; a workflow definition alone is not evidence of passing CI.
-
-Controlled agent execution (EAAP-006): [local provider setup, API checks and failure diagnosis](docs/engineering/agent-execution-operations.md). Hosted execution is opt-in; no API key is needed for startup or automated tests.
-
-Trusted tool approval (EAAP-007): [offline two-account proposal, review and task execution](docs/engineering/tool-approval-operations.md). Manual proposals need no paid model; self-approval is prohibited.
-
-Agent evaluation (EAAP-011): [synthetic benchmark CLI](evaluation/README.md) and [operations](docs/engineering/agent-evaluation-operations.md). Offline runs measure actual local embeddings/pgvector and deterministic boundaries. Hosted quality requires a separate explicitly authorized, bounded experiment; no paid calls occur in CI.
-
-## Opt-in secure pilot and recovery
-
-EAAP-012 adds a separate HTTPS pilot profile with file-delivered secrets, private dependency networks and authenticated encrypted logical backup/restore. Start with [pilot operations](docs/engineering/pilot-deployment-operations.md), [recovery](docs/engineering/backup-and-disaster-recovery.md), [operational threat model](docs/security/operational-threat-model.md) and [privacy proposal](docs/security/data-retention-and-privacy.md). The normal development commands above retain their behavior. This foundation is pending architect acceptance and does not authorize a public deployment.
-
-EAAP-013 documents the supported Spring upgrade and layered login protection in [identity ingress operations](docs/engineering/identity-ingress-operations.md). The pilot keeps forwarded-header trust disabled; see [delivery evidence](docs/tasks/EAAP-013.md).
-
-## Synthetic business validation
-
-EAAP-015 adds authenticated, bounded organization discovery and a first-use guide.
-After signing in, choose an organization by name and current role; the server
-still verifies membership before entry. Manual tenant UUID entry remains a support
-fallback. Apply V9 offline before using this version; do not edit earlier
-migrations or use development data as acceptance fixtures.
-See [onboarding operations](docs/engineering/onboarding-and-tenant-operations.md),
-[ADR0014](docs/architecture/decisions/0014-guided-onboarding-and-tenant-discovery.md),
-[privacy lifecycle design](docs/security/privacy-lifecycle-implementation-plan.md),
-[human usability protocol](docs/product/human-usability-test-plan.md),
-[hosted-quality plan](docs/product/hosted-quality-evaluation-plan.md) and
-[EAAP-015 evidence](docs/tasks/EAAP-015.md). The studies are prepared, not executed;
-no paid inference is authorized by this milestone.
-
-EAAP-014 adds the fictional Atlas Learning Center scenario: [reproducible HTTPS browser operations](docs/engineering/business-pilot-operations.md), [usability and product gaps](docs/product/pilot-usability-assessment.md), [architecture boundaries](docs/architecture/decisions/0013-business-pilot-and-product-validation.md) and [delivery evidence](docs/tasks/EAAP-014.md). It uses disposable tenant data, actual local semantic retrieval and explicitly synthetic model responses; it does not establish hosted answer quality or human usability.
-
-
-## Tenant Gemini configuration
-
-EAAP-016 now uses **Gemini 3.1 Flash-Lite** with tenant-specific encrypted keys.
-Sign in, select your organization, then open **Settings** as OWNER/ADMIN to save
-or replace its API key. Saved keys are never returned to the browser; saving does
-not invoke the model. Deliberate agent requests send authorized context to Google
-and may incur charges.
-
-Use the [Gemini operations runbook](docs/engineering/gemini-operations.md) to
-configure the external master key and the opt-in `compose.gemini.yaml` overlay.
-V11 is required. Existing authorization, knowledge, conversation privacy, quotas,
-citations and separate-manager approval remain in force. The default without
-this overlay remains the existing explicitly configured provider.
-
-See [ADR 0016](docs/architecture/decisions/0016-tenant-gemini-credentials.md) and
-[EAAP-016 evidence](docs/tasks/EAAP-016.md). Live Gemini acceptance and delivery
-remain pending. The earlier [Ollama operations](docs/engineering/local-ollama-operations.md)
-and [ADR 0015](docs/architecture/decisions/0015-local-ollama-inference.md) preserve
-the unsuccessful local-model investigation; no new local model is downloaded.
-
-## Advanced RAG
-
-Knowledge Search supports **Dense** (the preserved default), **Lexical** (PostgreSQL
-full text) and **Hybrid** (bounded reciprocal rank fusion). Optional deterministic
-token coverage reranking preserves original citation identity; neural reranking is
-deferred. All modes enforce current membership, agent associations and FORCE RLS.
-No additional search service or paid API is needed. The existing console shows
-retrieval mode, ranking, original source/chunk IDs and measured search latency.
-
-[EAAP-017](docs/tasks/EAAP-017.md) records the architecture, actual core-v1 quality
-and latency comparisons, regressions, security evidence and synthetic demonstration.
-Reproduce with existing pinned local E5 assets:
-
-```sh
-python3 -m evaluation.advanced_rag --model-dir /path/to/prepared/e5-model \
-  --output /tmp/advanced-rag-demo
-```
-
-Existing documents are preserved by a forward expression-index migration.
-Execution/conversation retrieval can opt into hybrid with
-`KNOWLEDGE_EXECUTION_RETRIEVAL_MODE=HYBRID`; citation validators remain unchanged.
-
-## Three typed tools — EAAP-018
-
-The **Ask an agent → Show simulated tool workflow** view (also **Three-tool demo**)
-connects dense `knowledge.search`, four-operation `utility.calculate`, and the
-existing human-approved follow-up action. A fixed, explicitly simulated plan reads
-250 MAD and 3 applicants from a synthetic admission document, calculates 750 MAD,
-and creates exactly one task after a different manager approves. Calls, arguments,
-results and approval status are visible. No paid API or database migration.
-[Reproduce the offline demo and inspect its actual trace](docs/tasks/EAAP-018.md).
-
-## Multi-agent orchestration — EAAP-019
-
-**Multi-Agent Demo** runs a real LangGraph: Researcher → Analyst → Reviewer, with
-at most one revision for invalid or missing citations. It reuses authorized dense
-knowledge search and original source identities. The three roles are explicitly
-deterministic simulation; real model collaboration is deferred. The console shows
-each contribution, uncertainty, the final cited answer and an execution timeline.
-[Run the offline demo and inspect successful/rejected-citation traces](docs/tasks/EAAP-019.md).
-
-## Visual Workflow Builder — EAAP-020
-
-**Workflow Builder** provides a draggable React Flow canvas, display-label editing,
-validated tenant-local save/load and JSON import/export. Only the supported
-Researcher → Analyst → Reviewer template can run through the existing EAAP-019
-API. Returned citations, verdict and timeline appear beside completed-node highlights.
-Layouts do not change the fixed deterministic backend or enable arbitrary execution.
-[Demo, schema, focused checks and limitations](docs/tasks/EAAP-020.md).
+For detailed operations see [the console guide](docs/engineering/web-console-operations.md),
+[tenant access](docs/engineering/tenant-access-operations.md),
+[conversations](docs/engineering/conversation-operations.md),
+[database roles](docs/engineering/database-operations.md) and [AGENTS.md](AGENTS.md).

@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-12-14T10:24:55.849Z",
+  "origin": "http://127.0.0.1:5173",
+  "viewport": {
+    "width": 1440,
+    "height": 1080
+  },
+  "images": [
+    "dashboard.png",
+    "agents.png",
+    "knowledge-rag.png",
+    "tool-calling.png",
+    "multi-agent.png",
+    "workflow-builder.png"
+  ],
+  "checks": [
+    "authenticated real tenant",
+    "agent detail navigation",
+    "live dense retrieval",
+    "idempotent approved tool replay: 750 MAD",
+    "deterministic multi-agent PASS",
+    "workflow local save/reset/load",
+    "fixed workflow execution: three completed nodes",
+    "390px dashboard has no horizontal overflow"
+  ],
+  "pageErrors": [],
+  "mockedRoutes": false,
+  "paidModelCalls": 0
+}

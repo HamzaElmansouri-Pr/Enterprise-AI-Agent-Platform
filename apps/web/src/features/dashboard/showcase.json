@@ -1,0 +1,44 @@
+{
+  "capturedAt": "2026-12-14T09:07:50.563890+00:00",
+  "instance": "v1",
+  "events": [
+    {
+      "label": "Knowledge search",
+      "at": "2026-12-14T09:07:49.149087+00:00",
+      "durationMs": 107,
+      "status": "SUCCEEDED"
+    },
+    {
+      "label": "Tool preparation",
+      "at": "2026-12-14T09:07:49.451606+00:00",
+      "durationMs": 302,
+      "status": "SUCCEEDED"
+    },
+    {
+      "label": "Approved follow-up",
+      "at": "2026-12-14T09:07:50.005565+00:00",
+      "durationMs": 120,
+      "status": "SUCCEEDED"
+    },
+    {
+      "label": "Multi-agent workflow",
+      "at": "2026-12-14T09:07:50.291520+00:00",
+      "durationMs": 224,
+      "status": "SUCCEEDED"
+    },
+    {
+      "label": "Empty-evidence run",
+      "at": "2026-12-14T09:07:50.452537+00:00",
+      "durationMs": 161,
+      "status": "FAILED"
+    }
+  ],
+  "counts": {
+    "agents": 4,
+    "documents": 3,
+    "proposals": 2,
+    "tasks": 1
+  },
+  "workflowMode": "DETERMINISTIC_NO_LLM",
+  "totalMad": "750"
+}

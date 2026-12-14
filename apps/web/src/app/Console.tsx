@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import type { ApiClient } from "../api/client";
 import type { TenantContext } from "../api/contracts";
 import { TenantApi } from "../api/tenant";
+import { Icon } from "../components/Icon";
 import { Dashboard } from "../features/dashboard/Dashboard";
 import { Agents } from "../features/agents/Agents";
 import { Knowledge, Search } from "../features/knowledge/Knowledge";
@@ -50,6 +51,7 @@ export function Console({
 }) {
   const [pendingTurns] = useState(() => new Map<string, string>());
   const [page, setPage] = useState("dashboard");
+  const [selectedAgent, setSelectedAgent] = useState<string>();
   useEffect(() => {
     document.getElementById("workspace-main")?.focus();
   }, [page]);
@@ -65,22 +67,22 @@ export function Console({
       </a>
       <aside className="sidebar">
         <div className="wordmark">
-          <span className="brand-mark">E</span>
+          <span className="brand-mark"><Icon name="workflows" size={23} /></span>
           <div>
-            ELMA CORE<small>AGENT OPERATIONS</small>
+            EAAP<small>AI ENGINEERING WORKBENCH</small>
           </div>
         </div>
         <p className="nav-label">WORKSPACE</p>
         <nav aria-label="Workspace navigation">
           {pages
             .filter(([key]) => !["settings", "tools"].includes(key) || manager)
-            .map(([key, label, number]) => (
+            .map(([key, label]) => (
               <button
                 key={key}
                 aria-current={page === key ? "page" : undefined}
-                onClick={() => setPage(key)}
+                onClick={() => { setSelectedAgent(undefined); setPage(key); }}
               >
-                <span aria-hidden="true">{number}</span>
+                <Icon name={key} size={18} />
                 {label}
               </button>
             ))}
@@ -114,9 +116,9 @@ export function Console({
         </header>
         <main id="workspace-main" tabIndex={-1} key={page}>
           {page === "dashboard" ? (
-            <Dashboard api={api} context={context} navigate={setPage} />
+            <Dashboard api={api} context={context} navigate={(page, agentId) => { setSelectedAgent(agentId); setPage(page); }} />
           ) : page === "agents" ? (
-            <Agents api={api} manager={manager} />
+            <Agents key={selectedAgent ?? "list"} api={api} manager={manager} initialAgent={selectedAgent} />
           ) : page === "knowledge" ? (
             <Knowledge api={api} manager={manager} />
           ) : page === "search" ? (

@@ -71,6 +71,16 @@ describe("authentication and tenant lifecycle", () => {
     expect(screen.getByText("Current role:")).toBeTruthy();
     expect(fetcher.mock.calls.some(([p]) => p.endsWith("/context"))).toBe(true);
   });
+  it("opens a dashboard agent detail and sidebar Agents returns to the list", async () => {
+    override = (path) => path.endsWith("/agents/" + agent.id) ? response(agent) : undefined;
+    render(<App />);
+    await login();
+    await select();
+    fireEvent.click(screen.getByRole("button", { name: "Open Admissions Assistant" }));
+    await screen.findByRole("button", { name: "← All agents" });
+    fireEvent.click(screen.getByRole("button", { name: "Agents" }));
+    await screen.findByRole("heading", { name: "Agent configurations" });
+  });
   it("handles invalid credentials without session-expiry wording or private errors", async () => {
     override = (p) =>
       p.endsWith("/auth/login")

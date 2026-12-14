@@ -15,10 +15,10 @@ import {
   Status,
   When,
 } from "../../components/ui";
-export function Agents({ api, manager }: { api: TenantApi; manager: boolean }) {
+export function Agents({ api, manager, initialAgent }: { api: TenantApi; manager: boolean; initialAgent?: string }) {
   const [page, setPage] = useState(0),
     [status, setStatus] = useState(""),
-    [selected, setSelected] = useState<string | null>(null),
+    [selected, setSelected] = useState<string | null>(initialAgent ?? null),
     [creating, setCreating] = useState(false);
   const remote = useRemote(
     useCallback(

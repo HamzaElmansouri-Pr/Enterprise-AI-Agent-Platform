@@ -1,0 +1,30 @@
+{
+  "source": "EAAP-017 \u00b7 core-v1 \u00b7 48 queries / 44 labeled",
+  "report": "https://github.com/HamzaElmansouri-Pr/Enterprise-AI-Agent-Platform/blob/master/evaluation/reports/eaap-017-advanced-rag/report.md",
+  "rows": [
+    {
+      "mode": "dense",
+      "mrr": 0.8896464646464647,
+      "recall5": 0.9772727272727273,
+      "p95Ms": 91.00907800166169
+    },
+    {
+      "mode": "lexical",
+      "mrr": 0.7602272727272726,
+      "recall5": 0.8522727272727273,
+      "p95Ms": 32.63956799855805
+    },
+    {
+      "mode": "hybrid",
+      "mrr": 0.8589015151515151,
+      "recall5": 0.9772727272727273,
+      "p95Ms": 88.85504499994568
+    },
+    {
+      "mode": "hybrid_coverage",
+      "mrr": 0.8664772727272727,
+      "recall5": 0.9772727272727273,
+      "p95Ms": 86.56415900259162
+    }
+  ]
+}
